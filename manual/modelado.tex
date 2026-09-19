@@ -1136,12 +1136,14 @@ estos apuntes.
 \begin{enumerate}
 \item El modelo de Lotka-Volterra estudia la evolución de un sistema formado por
 dos poblaciones, una de depredadores y otra de presas que conforman un ecosistema
-cerrado.
+cerrado,
+
 \begin{align*}
 &\dot x_1 = ax_1-cx_1x_2\\
 &\dot x_2 =-bx_2 + dx_1x_2\\
 &a,b,c,d \in \mathbb{R}^+,
 \end{align*}
+
 donde $x_1$ representa la población de presas, $x_2$ la de depredadores, $a$ la
 tasa de nacimiento de las presas (que es función de la cantidad de alimento que
 reciben), $b$ es la tasa de defunción de los depredadores y $c$, $d$ modelan la
@@ -1152,27 +1154,30 @@ interacción entre los depredadores y las presas.
 $a=b=c=d=1$. Emplear para ello tanto Matlab como Simulink. Emplear distintas
 condiciones iniciales. Obtener tanto un gráfico de la evolución temporal de los
 estados como el diagrama de fases.
-\item Modificar el modelo, de modo que el parámetro $a$ pase a ser una
+\item Modificar el modelo de modo que el parámetro $a$ pase a ser una
 función periódica $a = a_0\sin(\omega t)/2+a_0/2$. Estudiar el
 efecto de la frecuencia en el modelo.
 \end{enumerate}
+
 \item El modelo de Lorenz fue propuesto en 1963 por Edward Lorenz como un
 modelo simplificado de convección atmosférica.
+
 \begin{align*}
 &\dot x_1 = \sigma (x_2 -x_1)\\
 &\dot x_2 = x_1 (\rho -x_3) - x_2\\
 &\dot x_3 = x_1x_2 -\beta x_3\\
 & \sigma, \rho, \beta \in \mathbb{R}^+
 \end{align*}
+
 Para los valores $\sigma  = 10$, $\beta = 8/3, \rho = 28$ el sistema exhibe
-soluciones caóticas; para casi todas las condiciones iniciales el sistema
+soluciones caóticas; para casi todas las condiciones iniciales, el sistema
 converge a un conjunto invariante conocido con el nombre de Atractor de Lorentz.
+
 \begin{enumerate}
-\item Utilizar tanto Matlab como  Simulink para simular el modelo de Lorenz.
-Emplear para ello los parámetros indicados más arriba.
-\item Comprobar mediante simulación,  que para $\rho < 1$, el sistema converge a
+\item Utilizar tanto Matlab como Simulink para simular el modelo de Lorenz, empleando para ello los parámetros indicados más arriba.
+\item Comprobar mediante simulación que, para $\rho < 1$, el sistema converge a
 su único  punto de equilibrio. Para $\rho = 1$ el sistema sufre una bifurcación
-de horquilla, Obtener los puntos de equilibrio del sistema y comprobarlo.
+de horquilla, obtener los puntos de equilibrio del sistema y comprobarlo.
  \end{enumerate}
  
 \item La siguiente ecuación diferencial define un modelo lineal, conocido a
@@ -1185,24 +1190,25 @@ donde $y$ es la posición del sistema, $m$ representa la masa, $c$ es un
 coeficiente de amortiguamiento, $k$ es una constante recuperadora y $F(t)$
 representa una fuerza externa. El modelo es genérico en el sentido de que
 reproduce el símil mecánico de sistemas de muy diverso tipo.
+
 \begin{enumerate}
 \item Obtener el modelo equivalente en variables de estados, de modo que una
 variable de estado sea la posición del sistema $y$ y la otra la velocidad $\dot
 y$
-\item Simular el modelo para valores $m=2.5Kg$, $c=0.6Ns/m$ y $k=0.4N/m$,
-empelando Matlab. Considerando los casos que se proponen en los siguientes apartados.
+\item Simular el modelo para valores $m=2.5$ Kg, $c=0.6$ Ns/m y $k=0.4$ N/m,
+empelando Matlab, considerando los casos que se proponen en los siguientes apartados.
 \item La señal de entrada $F$ es nula. Probar para distintos valores de las
 condiciones iniciales: $y(0) = 1$, $ \dot y(0) =0$; $y(0) = 0$, $\dot y(0) = 1$;
-$y(0) = 1$, $ \dot y(0) = 1$. Representar la evolución temporal de los estado
-durante un intervalo de $50s$.
-\item La señal de entrada es una fuerza constante de $1N$.
+$y(0) = 1$, $ \dot y(0) = 1$. Representar la evolución temporal de los estados
+durante un intervalo de $50$ s.
+\item La señal de entrada es una fuerza constante de $1$ N.
 \item \label{c} La señal de entrada  es una sinusoide de frecuencia $0.1$ rad/s.
 Representar en un mismo gráfico la evolución temporal de la señal de entrada y
-de la señal de salida en un intervalo de $200s$. ¿Qué desfase se observa entre
-la entrada y la salida para un tiempo mayor a $50s$? ¿Está estabilizada la señal
+de la señal de salida en un intervalo de $200$ s. ¿Qué desfase se observa entre
+la entrada y la salida para un tiempo mayor a $50$ s? ¿Está estabilizada la señal
 de salida?
-\item \label{d} Repetir el apartado \ref{c}), para señales sinusoidales de
-frecuencias, $0.4 rad/s$ y $1 rad/s$ ¿Cuánto tarda en estabilizarse la señal en
+\item \label{d} Repetir el apartado \ref{c}, para señales sinusoidales de
+frecuencias, $0.4$ rad/s y $1$ rad/s ¿Cuánto tarda en estabilizarse la señal en
 estos casos? ¿Qué conclusión se puede extraer del análisis de los resultados de
 estos dos últimos ejercicios?
 \end{enumerate}
@@ -1211,12 +1217,12 @@ estos dos últimos ejercicios?
 péndulo invertido sin par externo,
 \begin{enumerate}
 \item Linealizar el sistema en torno al punto de equilibrio $\theta = \pi$.
-\item simular mediante matlab tanto el sistema original como el linealizado.
+\item Simular mediante Matlab tanto el sistema original como el linealizado.
 Emplear para ello $m = g = l = b = 1$. Considerar como condiciones iniciales
-para $X_1$ distintos ángulos cada vez más alejados de $\pi$ y p $x_2 = 0$ en
+para $x_1$ distintos ángulos cada vez más alejados de $\pi$ y pon $x_2(0) = 0$ en
 todos los casos. Representar en un mismo gráfico la evolución temporal de $x_1$
 para el sistema original y el linealizado. Discutir la validez de la
-aproximación lineal  en función del las condiciones iniciales empleadas.
+aproximación lineal en función del las condiciones iniciales empleadas.
 \end{enumerate}
 
 \item Dado el sistema,
