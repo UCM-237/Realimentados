@@ -382,22 +382,22 @@ autovalores de $A$. Si $J$ no es diagonal, podremos concluir más resultados.
 Pero primero, es bueno definir algunos conceptos básicos,
 
 \begin{definition}[Multiplicidad algebraica de un autovalor]
-Dado una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
+Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
 algebraica de un autovalor $\lambda$ de la matriz $A$ al número de veces que
-dicho autovalor aparece como raíz del polinomio, $P_A(s)$, característico de
-$A$. 
+dicho autovalor aparece como raíz del polinomio característico de
+$A$, $P_A(s)$. 
 \qed
 \end{definition}
 
 \begin{definition}[Multiplicidad geométrica de un autovalor]
-Dado una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
-geométrica un autovalor $\lambda$ de la matriz $A$ al número de autovectores
-linealmente independientes asociados a dicho autovector $\lambda$. 
+Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
+geométrica de un autovalor $\lambda$ de la matriz $A$ al número de autovectores
+linealmente independientes asociados a dicho autovalor $\lambda$. 
 \qed
 \end{definition}
 
-Podemos ahora determinar los bloques de Jordan que tendrá la forma normal de
-Jordan de una matriz,
+Podemos determinar ahora los bloques de Jordan que tendrá la forma normal de
+Jordan de una matriz:
 \begin{itemize}
 \item El numero de bloques de Jordan asociados con un autovalor $\lambda$ debe
 ser igual a la multiplicidad geométrica de $\lambda$
@@ -409,15 +409,16 @@ su multiplicidad geométrica es 2
 \item Autovalores con multiplicidad algebráica tres pueden dar lugar a 1 bloque
 $3\times 3$ si su multiplicidad geométrica es 1, o un bloque $2\times 2$ y otro
 bloque $1\times 1$ si su multiplicidad geométrica es 2, o a un tres bloques
-$1\times 1$ si su multiplicidad geométrica 3, etc, etc....
+$1\times 1$ si su multiplicidad geométrica 3.
+\item etc, etc$\ldots$
 \end{itemize}
 
 Podemos volver ahora al cálculo de $\exp(At)$ para el caso en que su forma de
 Jordan no es una matriz diagonal. De acuerdo con la ecuación (\ref{eq:
-expAJordan}),  deberíamos calcular la exponencial de cada unos de su bloques
-$\exp(J_it)$. El cálculo es tedioso; implica obtener una expresión para las
-potencias $J^k$ de los bloques de Jordan, sustituir los valores en la serie de
-Taylor de  $\exp(J_i)t$ y simplificar el resultado. A continuación tenéis el
+expAJordan}),  deberíamos calcular la exponencial de cada uno de su bloques,
+$\exp(J_it)$. El cálculo es tedioso, pues implica obtener una expresión para las
+potencias $J_i^k$ de los bloques de Jordan, sustituir dichos valores en la serie de
+Taylor de $\exp(J_i)t$ y simplificar el resultado. A continuación tenéis el
 resultado de la expresión de $\exp(J_it)$ para un bloque de Jordan genérico
 $J_i$,
 
@@ -439,34 +440,35 @@ $J_i$,
 \end{equation}
 
 So observamos los elementos de $e^{J_it}$, es fácil sacar conclusiones sobre la
-estabilidad del sistema $\dot x = Ax$. 
+estabilidad del sistema $\dot x = Ax$:
+
 \begin{enumerate}
-\item Cuando todos los autovalores de $A$ tienen parte real estrictamente
+\item Cuando todos los autovalores de $A$, $\lambda_i$, tienen parte real estrictamente
 negativa, todos los $e^{J_it} \rightarrow 0$ cuando $t \rightarrow \infty$. Por
-tanto, el sistema es estable
+tanto, el sistema es estable.
 \item Cuando todos los autovalores de $A$ tiene parte real negativa o cero y
-todos los bloque de Jordan correspondientes a autovalores con parte real cero
+todos los bloques de Jordan correspondientes a autovalores con parte real cero
 tienen tamaño $1\times 1$, $e^{J_it}$ permanece acotado cuando $t \rightarrow
-\infty$. Se dice entonces que el sistema es marginalmente estable
+\infty$. Se dice entonces que el sistema es marginalmente estable.
 \item Cuando al menos un autovalor de $A$ tiene parte real positiva, o parte
-real cero con un bloque de Jordan y tamaño mayor que $1\times 1$ entonces
+real cero con un bloque de Jordan de tamaño mayor que $1\times 1$, entonces
 $e^{J_it} \rightarrow \infty$ cuando $t \rightarrow \infty$. Por tanto, el
 sistema es inestable.
 \end{enumerate}
 
-\section{Linearización de sistemas en el espacio de estados}\label{sec: linear}
+\section{Linealización de sistemas en el espacio de estados}\label{sec: linear}
 Desafortunadamente, es realmente difícil (cuando no imposible) calcular una
-solución analítica para $x(t)$ e $y(t)$ para un sistema arbitrario $\Sigma$ como
-en (\ref{eq: sigma}). No obstante, hemos visto que sí se puede calcular una
+solución analítica para $x(t)$ e $y(t)$ para un sistema arbitrario $\Sigma$, como el de
+ (\ref{eq: sigma}). No obstante, hemos visto que sí se puede calcular una
 solución analítica para $x(t)$ e $y(t)$ cuando $\Sigma$ es un sistema invariante
 en el tiempo, continuo y lineal en el espacio de estados.
 
-Será de gran utilidad encontrar una relación entre ambos sistemas.
-
-Si $f(x,u)$ y $g(x,u)$ son reales analíticas en un entorno a un punto específico
+\paragraph{}
+Será de gran utilidad entonces encontrar una relación entre ambos tipos de sistemas. Si $f(x,u)$ y $g(x,u)$ son reales y analíticas en un entorno de un punto específico
 $(x^*,u^*)$, entonces podemos trabajar con aproximaciones de Taylor de $f(x,u)$
 y $g(x,u)$ en ese mismo entorno. Cuando nos quedamos en orden uno en la
-aproximación es lo que se conoce como \emph{linearización}.
+aproximación es lo que se conoce como \emph{linealización}.
+
 \begin{equation}
 	\Sigma := \left.\begin{cases}
 	\dot x(t) =& f(x(t),u(t)) \\ y(t) =& g(x(t),u(t))
@@ -478,7 +480,9 @@ aproximación es lo que se conoce como \emph{linearización}.
 	\delta y(t) &= C\delta x(t) + D\delta u(t)
 	\end{cases}, \nonumber
 \end{equation}
-donde
+
+donde las matrices que aparecen en el sistema \emph{linealizado} son los jacobianos de los campos vectoriales:
+
 \begin{align}
 	A &= \begin{bmatrix}
 		\frac{\partial f_1}{\partial x_1} & \dots & \frac{\partial f_1}{\partial x_n} \\
@@ -503,13 +507,13 @@ donde
 \end{align}
 Informalmente, estamos calculando la sensibilidad (hasta primer orden) de $f$ y
 $g$ cuando hacemos una variación pequeña de $x$ y $u$ alrededor de $(x^*,u^*)$.
-Como de pequeña ha de ser esa variación depende del sistema $\Sigma$. En
-particular, cuando diseñemos controladores basados en linearizar alrededor de un
-punto, daremos cotas para $\delta x$ y $\delta u$ de tal manera que el
+Cómo de pequeña ha de ser esa variación depende del sistema $\Sigma$. En
+particular, cuando diseñemos controladores basados en linealizar alrededor de un
+punto, daremos cotas para $\delta x$ y $\delta u$ de forma que el
 controlador pueda garantizar estabilidad.
 
-\begin{example}[Linearización del péndulo invertido]
-Más adelante, veremos que podemos diseñar una entrada de control $u(t)$, i.e.,
+\begin{example}[Linealización del péndulo invertido]
+Más adelante, veremos que podemos diseñar una entrada de control $u(t)$, es decir,
 una señal que ha de seguir el torque $T$ en (\ref{eq: f}) de tal manera que
 $\theta$ y $\dot\theta$ converjan a unos valores constantes o trayectorias
 deseadas.
@@ -518,19 +522,21 @@ Por ejemplo, vamos a fijar un punto constante de interés $x^* =
 \begin{bmatrix}\theta^* \\ 0\end{bmatrix}$, por lo que la velocidad angular se
 marca a cero. Esta situación corresponde a una situación de equilibrio para el
 ángulo $\theta$. Para hallar el $u^*(t)$ en (\ref{eq: f}) necesario para tal
-equilibrio necesitamos que
+equilibrio, necesitamos que
 $\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\theta \\ \dot\theta
 \end{bmatrix}\right) = \begin{bmatrix}0 \\ 0 \end{bmatrix}$. Una inspección a la
 dinámica (\ref{eq: dyn}) nos responde que
+
 \begin{equation}
 	u^* = T^* = -\frac{g}{l}\sin\theta^*,
 \end{equation}
+
 por ejemplo, para una posición totalmente vertical correspondiente a $\theta^* =
-0$ tenemos que $T^*=0$, i.e., $x^* = \begin{bmatrix}0\\0\end{bmatrix}$ y $u^* =
+0$ tenemos que $T^*=0$ y entonces $x^* = \begin{bmatrix}0\\0\end{bmatrix}$ y $u^* =
 0$.
 
 El cálculo de las matrices $A,B,C,$ y $D$ son los Jacobianos de $(\ref{eq: f})$
-y $(\ref{eq: g})$, i.e.,
+y $(\ref{eq: g})$, por lo que,
 
 \begin{align}
 \frac{\partial f_1}{\partial x_1} &= 0 \nonumber \\
@@ -543,12 +549,15 @@ y $(\ref{eq: g})$, i.e.,
 \frac{\partial g_1}{\partial x_2} &= 0 \nonumber \\
 \frac{\partial g_1}{\partial u_1} &= 0, \nonumber
 \end{align}
-por lo que podemos llegar a
+
+llegamos entonces a que,
+
 \begin{align}
 	\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix}\right) &= \begin{bmatrix}0 & 1 \\ \frac{g}{l}\cos\theta & -\frac{b}{ml^2} \end{bmatrix}_{|_{\theta=\theta^*}} \begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + \begin{bmatrix}0 \\ 1 \end{bmatrix} \delta T \nonumber \\
 		\delta y &= \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + 0 \, \delta T,
 \end{align}
-para modelar una aproximación a la dinámica de $x(t)$ y la salida $y(t)$
+
+modelan una aproximación a la dinámica de $x(t)$ y la salida $y(t)$
 alrededor de los puntos $x^*$ y $u^*$.
 
 \qed
