@@ -305,7 +305,7 @@ Para que sea cierto, debemos tener
 	\label{eq: ve}
 \end{equation}
 
-donde $v(\tau) = u(\tau) - \bar u(\tau)$. Vamos a ver la energía asociada a
+donde $v(\tau) = u(\tau) - \bar u(\tau)$. Veamos la energía asociada a
 $\bar u$
 
 \begin{align}
@@ -320,52 +320,58 @@ energía que $u(t)$, como esperábamos ver.
 \subsection{Matriz de controlabilidad para un sistema lti}
 
 Consideremos un sistema lineal (\ref{eq: linsys}) con $A$ y $B$ con coeficientes
-constantes.
+constantes. El teorema de Cayley-Hamilton nos permite escribir
 
-El teorema de Cayley-Hamilton nos permite escribir
 \begin{equation}
 	e^{At} = \sum_{i=0}^{n-1}\alpha_i(t)A^i, \quad \forall t\in\mathbb{R},
 \end{equation}
+
 para algunas funciones escalares apropiadas $\alpha_i(t)$. Tenemos también que
 si $A$ y $B$ tienen coeficientes constantes, entonces
+
 \begin{align}
 	x_1 &= \int_{0}^{t_0-t_1} e^{At}Bu(t) dt \nonumber \\
 	&= \sum_{i=0}^{n-1} A^iB \Big(\int_{0}^{t_1-t_0}\alpha_i(t)u(t)dt \Big) \nonumber \\
 	&= \mathcal{C} \begin{bmatrix}\int_{0}^{t_1-t_0}\alpha_0(t)u(t)dt \\ \vdots \\ \int_{0}^{t_1-t_0} \alpha_{n-1}(t)u(t)dt \end{bmatrix},
 \end{align}
+
 donde
+
 \begin{equation}
 \mathcal{C}:=\begin{bmatrix}B & AB & A^2B & \cdots & A^{n-1}B
-\end{bmatrix}_{n\times (kn)},
+\end{bmatrix}_{n\times (nk)},
 	\label{eq: conmat}
 \end{equation}
-es la llamada matrix de controlabilidad del sistema lti.
+
+es la llamada \emph{matriz de controlabilidad} del sistema lti.
+
 \begin{remark}Observa que $\mathcal{C}[t_0,t_1]$ y $\mathcal{C}$  son diferentes
 objetos. El primero es un (sub)espacio, mientras que el segundo es una matriz.
 \end{remark}
 
-Observa que acabamos de probar que la imagen de $\mathcal{C}$ es la misma que la
+Nótese que acabamos de probar que la imagen de $\mathcal{C}$ es la misma que la
 imagen de $W_R(t_0,t_1)$. La siguiente afirmación más general puede probarse
 también:
+
 \begin{theorem}
 	\label{thm: spcon}
-Dados dos instantes de tiempo $t_0, t_1$, con $t_1 > t_0$, tenemos que
+Dados dos instantes de tiempo $t_0$ y  $t_1$, con $t_1 > t_0$, tenemos que
 	\begin{equation}
 		\mathcal{R}[t_0,t_1] = \text{Im}\{W_R(t_0,t_1)\} = \text{Im}\{\mathcal{C}\} = \text{Im}\{W_C(t_0,t_1)\} = \mathcal{C}[t_0,t_1],
 	\end{equation}
 \end{theorem}
 
 Podemos extraer dos importantes consecuencias del Teorema \ref{thm: spcon} para
-sistemas lti. ¡Observa que $\text{Im}\{\mathcal{C}\}$ no depende de ninguna
-variable tiempo!
+sistemas lti, ambas basadas en el hecho de que $\text{Im}\{\mathcal{C}\}$ no depende de ninguna
+variable temporal:
 
 \begin{enumerate}
 	\item \emph{Reversibilidad temporal}: Si uno puede alcanzar $x_1$ desde el
 	origen, entonces uno puede alcanzar el origen desde $x_1$. Es decir, los
 	subespacios de alcanzabilidad y controlabilidad son el mismo subespacio.
 	\item \emph{Escalado de tiempo}: La alcanzabilidad y la controlabilidad no
-	dependen del tiempo. Si uno puede transferir el estado de $x_0$ and $x_1$ en
-	$t$ segundos, entonces también puedes hacerlo en $\bar t \neq t$ segundos.
+	dependen del tiempo. Si uno puede transferir el estado de $x_0$ al $x_1$ en
+	$t$ segundos, entonces también puede hacerlo en $\bar t \neq t$ segundos.
 \end{enumerate}
 
 \begin{definition}
@@ -377,7 +383,7 @@ variable tiempo!
 
 \begin{definition}
 	\label{def: con}
-	Dados dos instantes de tiempo $t_1 > t_0$, el par del sistema (\ref{eq:
+	Dados dos instantes de tiempo $t_1 > t_0 \geq 0$, el par del sistema (\ref{eq:
 	linsys}) se dice \emph{controlable} en $[t_0, t_1]$ si $\mathcal{C}[t_0,t_1]
 	= \mathbb{R}^n$. Es decir, si podemos alcanzar el origen partiendo desde
 	cualquier estado en tiempo finito.
@@ -393,36 +399,41 @@ con el Teorema \ref{thm: spcon}:
 
 El siguiente teorema se puede comprobar numéricamente a partir de los siguientes
 resultados.
+
 \begin{theorem}
 	\label{thm: atbt}
-	El par (constante) $(A,B)$ es controlable si y solo si no existe ningún
-	autovector de $A^T$ en el kernel de $B^T$.
+	El par (de matrices constantes) $(A,B)$ es controlable si y solo si no existe ningún
+	autovector de $A^T$ en el kernel de $B^T$. Es decir, el par $(A,B)$ es controlable $\iff \nexists v$ tal que
+	$A^Tv = \lambda v$ y $B^Tv = 0$.
 \end{theorem}
+
 El siguiente teorema es una reescritura del anterior.
+
 \begin{theorem}
-El par (constante) $(A,B)$ es controlable si y solo si el rango de
+El par (de matrices constantes) $(A,B)$ es controlable si y solo si el rango de
 $\begin{bmatrix}A-\lambda I & B\end{bmatrix}$ es $n$.
 \end{theorem}
 
 \begin{remark}
 	Observa que el tener un sistema asintóticamente estable no implica el tener
-	un sistema lti controlable. Por ejemplo, 
+	un sistema lti controlable. Por ejemplo, para el sistema 
+
 \begin{equation}
-	\dot x = \begin{bmatrix}-3 & 0 \\ 0 & -7\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u, \quad x\in\mathbb{R}^2, u\in\mathbb{R}.
+	\dot x = \begin{bmatrix}-3 & 0 \\ 0 & -7\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u, \quad x\in\mathbb{R}^2, u\in\mathbb{R},
 \end{equation}
-	El kernel de $B^T$ es generado por $\begin{bmatrix}1 \\ 0\end{bmatrix}$, el
+	Tenemos que el kernel de $B^T$ es generado por $\begin{bmatrix}1 \\ 0\end{bmatrix}$, el
 	cual es proporcional a un autovector de $A = A^T$. Entonces, el sistema no
-	es controlable acorde al teorema \ref{thm: atbt}. Observa, que no tenemos
+	es controlable según el teorema \ref{thm: atbt}. Observa que no tenemos
 	autoridad ninguna sobre $x_1$ a través de $u$. Sin embargo, es
-	asintóticamente estable. Uno puede ver que $x_{\{1,2\}}(t) \to 0$ según
+	asintóticamente estable. Uno puede ver que $x_{\{1,2\}}(t) \to 0$ para
 	$t\to\infty$ cuando $u = 0$. Recuerda que la controlabilidad trata de
 	transferir estados en \textbf{tiempo finito}.
 \end{remark}
 
 El siguiente teorema solo se aplica cuando $A$ es una matriz de estabilidad.
 \begin{theorem}\label{TLY} (Test de Lyapunov para la controlabilidad.) Si $A$ es
-una matriz de estabilidad, el par (constante) $(A,B)$ es controlable si y solo
-sí existe una única solución definida positiva $W$ para la siguiente ecuación de
+una matriz de estabilidad, entonces el par (de matrices constantes) $(A,B)$ es controlable si y solo
+si existe una única solución definida positiva, $W$, para la siguiente ecuación de
 Lyapunov:
 	\begin{equation}
 		AW+WA^T = -BB^T
