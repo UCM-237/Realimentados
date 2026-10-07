@@ -449,49 +449,53 @@ Teorema \ref{TLY}}
 Si el par $(A,B)$ es controlable, entonces el par $(\mu I-A,B)$ también lo es.
 Esto puede probarse empleando el test de autovectores, ya que $A^T$ y $-\mu
 I-A^T$ comparten los mismos autovalores,
+
 \begin{equation*}
-	A^Tx = \lambda x \iff (-\mu - A^T)x = (-\mu -\lambda )x
+	A^Tx = \lambda x \iff (-\mu I - A^T)x = (-\mu -\lambda )x
 \end{equation*}
 
-Mediante una elección adecuada de $\mu$, siempre podemos hacer que $(-\mu -
-A^T)$ sea una matriz de estabilidad y, por tanto, que $(-\mu -A)$ también lo
+Mediante una elección adecuada de $\mu$, siempre podemos hacer que $(-\mu I -
+A^T)$ sea una matriz de estabilidad y, por tanto, que $(-\mu I -A)$ también lo
 sea.
 
-Supongamos que efectivamente elegimos $\mu$ suficientemente grande de modo  que
-$(-\mu -A)$ es una matriz de estabilidad. Entonces, por el test de Lyapunov
+\paragraph{}
+Supongamos que, efectivamente, elegimos un $\mu$ lo suficientemente grande como para que
+$(-\mu I -A)$ sea una matriz de estabilidad. Entonces, por el test de Lyapunov
 sabemos que debe existir una matriz $W$ que satisface la ecuación
 \begin{equation}
 	(-\mu I - A)W + W(-\mu I -A)^T = BB^T \Rightarrow AW + WA^T - BB^T =-2\mu W
 \end{equation}
 
-Si multiplicamos a ambos lados por $P := W^{-1}$.
+Si multiplicamos a ambos lados por $P := W^{-1}$, obtenemos
 
 \begin{equation*}
 	PA +A^TP -PBB^TP = -2\mu P,
 \end{equation*}
-y, definiendo $K =\frac{1}{2}B^TP$, podemos reescribirla como,
+
+y, definiendo $K =\frac{1}{2}B^TP$, podemos reescribirla como
 
 \begin{equation}
 	P(A-BK)+(A-BK)^TP = -2\mu P
 \end{equation}
 
 Pero esta ecuación es precisamente la del test de estabilidad de Lyapunov. Que
-se satisface si $\mu >0$, ya que $p \succ 0$.
+se satisface si $\mu >0$, ya que $P \succ 0$ por definición.
 
-Si elegimos una entrada para nuestro sistema de la forma $-Kx$, 
+\paragraph{}
+Si elegimos una entrada para nuestro sistema de la forma $u=-Kx$, 
 
 \begin{equation*}
 \dot x = Ax - bKx \rightarrow \dot x = (A - BK)x
 \end{equation*}
 
-Se estabiliza asintóticamente. Se dice que la entrada se \emph{realimenta} de
+Entonces este se estabiliza asintóticamente. Se dice que la entrada se \emph{realimenta} de
 los estados del sistema, y el procedimiento se conoce como estabilización por
 realimentación de estados. 
 
 \subsection{Test de Lyapunov para la estabilización de un sistema lti}
 \begin{definition}
 	Si el sistema (\ref{eq: linsys}) es lti, entonces es estabilizable si existe
-	una entrada $u(t)$ para cualquier $x(0)$ tal que $x(t)\to 0$ as
+	una entrada $u(t)$ para cualquier $x(0)$ tal que $x(t)\to 0$ cuando
 	$t\to\infty$.
 \end{definition}
 Esta definición es una versión de \emph{sistema controlable} pero para tiempo
@@ -508,91 +512,116 @@ Dicho de otra manera, la proyección de $x(t)$ sobre el espacio generado por los
 autovectores de $A^T$ asociados a autovalores con parte real negativa van a cero
 sin necesidad de la \emph{asistencia} de ninguna entrada. Entonces, la entrada
 $u(t)$ debe asistir a las proyecciones de $x(t)$ en el resto de autovectores de
-$A^T$. Por ejemplo,
+$A^T$. Por ejemplo, para el sistema
 
 \begin{equation}
 	\dot x = \begin{bmatrix}-3 & 0 \\ 0 & 7\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u, \quad x\in\mathbb{R}^2, u\in\mathbb{R},
 \end{equation}
-mientras que no tenemos ninguna \emph{autoridad} sobre $x_1(t)$, podemos emplear
-$u(t)$ para lleva a $x_2(t)$ a cero de tal manera que $x(t)\to 0$ según
+
+aunque no tenemos ninguna \emph{autoridad} sobre $x_1(t)$, podemos emplear
+$u(t)$ para llevar a $x_2(t)$ a cero, de forma que $x(t)\to 0$ para
 $t\to\infty$.
+
 \begin{theorem}
 	Si el sistema (\ref{eq: linsys}) es lti, entonces es estabilizable si y solo
-	si hay una matriz positiva definida $P$ a la siguiente desigualdad
+	si hay una matriz positiva definida $P$ que satisface la siguiente desigualdad
 	\begin{equation}
 	AP + PA^T - BB^T \prec 0
 		\label{eq: lb}
 	\end{equation}
 \end{theorem}
+
 \begin{proof}
 	Solo vamos a ver una dirección de la prueba. No confundir (\ref{eq: lb}) con
 	la ecuación de Lyapunov\footnote{Observa el orden de las matrices
 	traspuestas, y observa también el signo de $-BB^T$ si comparas las dos
 	ecuaciones.} $PA+A^TP \prec 0$ en (\ref{eq: lya}).
 
-Conisdera $x$ como un autovector asociado al autovalor $\lambda$ de $A^T$ con
+\paragraph{}
+Considera $x$ como un autovector asociado al autovalor $\lambda$ de $A^T$, con
 parte real no negativa. Entonces,
-	\begin{equation}
-	x^*(AP+PA^T)x < x^*BB^Tx = ||B^Tx||^2,
-		\label{eq: aux}
-	\end{equation}
-	donde $x^*$ es el complejo conjugado de $x$. Pero el lado izquierdo de
-	(\ref{eq: aux}) es igual a 
-	\begin{equation}
-		(A^T(x^*)^T)^TPx + x^*PA^Tx = \lambda^*x^*Px + \lambda x^*Px = 2\text{Real}\{\lambda\}x^*Px.
-	\end{equation}
-	Como $P$ es positiva definida, y $\text{Real}\{\lambda\} \geq 0$, podemos
-	concluir que 
+
 \begin{equation}
-0 \leq 2\text{Real}\{\lambda\}x^*Px < ||B^Tx||^2,
+x^*(AP+PA^T)x < x^*BB^Tx = ||B^Tx||^2,
+	\label{eq: aux}
 \end{equation}
+
+donde $x^*$ es el complejo conjugado y traspuesto de $x$. Pero el lado izquierdo de
+(\ref{eq: aux}) es igual a 
+
+\begin{equation}
+	(A^T(x^*)^T)^TPx + x^*PA^Tx = \lambda^*x^*Px + \lambda x^*Px = 2\text{Re}\{\lambda\}x^*Px.
+\end{equation}
+
+Como $P$ es positiva definida, y $\text{Re}\{\lambda\} \geq 0$, podemos
+concluir que 
+
+\begin{equation}
+0 \leq 2\text{Re}\{\lambda\}x^*Px < ||B^Tx||^2,
+\end{equation}
+
 y por tanto $x$ debe pertenecer al kernel de $B$, si no tendríamos que 
+
 \begin{equation}
 0 \leq 2\text{Real}\{\lambda\}x^*Px < 0,
 \end{equation}
-y eso no es posible.
+
+y eso no es posible por hipótesis.
 \end{proof}
 
 \subsection{Controlador por realimentación de estados}\label{sec: realk}
-Realimentación de estados implica el escoger una señal de entrada que dependa
+Realimentación de estados implica escoger una señal de entrada que dependa
 únicamente de los estados del sistema, es decir, diseñar una
+
 \begin{equation}
 u(t) = -Kx(t),
 	\label{eq: kx}
 \end{equation}
-donde $K\in\mathbb{R}^{n\times k}$, tal que $x(t) \to 0$ en (\ref{eq: linsys})
-exponencialmente rápido según $t\to\infty$.
 
-Define la ganancia matriz de control
+donde $K\in\mathbb{R}^{k\times n}$ y es tal que $x(t) \to 0$
+exponencialmente rápido en (\ref{eq: linsys}) cuando $t\to\infty$.
+
+\paragraph{}
+Define la matriz de control de ganancia como
+
 \begin{equation}
 	K:=\frac{1}{2}B^TP^{-1}, \label{eq: K}
 \end{equation}
+
 donde $P$ se calcula en (\ref{eq: lb}) si y solo si un sistema lti es
 estabilizable. Por lo tanto, podemos rescribir (\ref{eq: lb}) como
+
 \begin{equation}
 	(A - \frac{1}{2}BB^TP^{-1})P + P(A - \frac{1}{2}BB^TP^{-1})^T = (A-BK)P+P(A-BK)^T \prec 0,
 \end{equation}
+
 y multiplicando a la izquierda y derecha por $Q:=P^{-1}$ tenemos que
 \begin{equation}
 	Q(A-BK)+(A-BK)^TQ \prec 0,
 \end{equation}
+
 la cual es una ecuación de Lyapunov. Por lo tanto, podemos concluir que $(A-BK)$
 tiene todos sus autovalores \emph{estables}, esto es, si uno escoge la entrada
+
 \begin{equation}
 	u = -Kx = -\frac{1}{2}B^TP^{-1}x, \label{eq: conK}
 \end{equation}
+
 en el sistema lti estabilizable, entonces $x(t) \to 0$ exponencialmente rápido
-según $t\to\infty$.
+para $t\to\infty$.
 
-Encontrar la matrix $P$ en (\ref{eq: K}) requiere resolver la \emph{linear
+\paragraph{}
+Encontrar la matriz $P$ en (\ref{eq: K}) requiere resolver la \emph{linear
 matrix inequality} (LMI) en (\ref{eq: lb}). Para ello existen herramientas
-numéricas \emph{LMI solvers} disponibles en Matlab o Python.
+numéricas, como \emph{LMI solvers} disponibles en Matlab o Python.
 
+\paragraph{}
 Si el sistema lti es controlable (recordemos que es más restrictivo que
 estabilizable), la matriz $K$ en (\ref{eq: kx}) puede explotar el Teorema
 \ref{thm: atbt}. Es decir, podemos encontrar una matriz $K$ tal que $(A-BK)$
 tenga sus autovalores donde nosotros queramos por diseño. Por ejemplo, a través
 del Teorema de Ackermann.
+
 \begin{theorem}
 	\label{thm: ack}
 	Si el sistema lti es controlable, entonces $(A-BK)$ tiene como autovalores
@@ -600,10 +629,11 @@ del Teorema de Ackermann.
 	\begin{equation}
 		K = \begin{bmatrix}0 & \dots & 0 & 0 & 1\end{bmatrix}\mathcal{C}^{-1} \Delta(A),
 	\end{equation}
-	en donde $\mathcal{C}$ es la matrix de controlabilidad (\ref{eq: conmat}) y
-	$\Delta$ es el polinomio característico que satisface $\Lambda$.
+	donde $\mathcal{C}$ es la matriz de controlabilidad (\ref{eq: conmat}) y
+	$\Delta (A)$ es el polinomio característico que satisface $A$.
 \end{theorem}
-Obviamente, al requerir la inversa de la matriz de contolabilidad, se requiere
+
+Obviamente, al requerir la inversa de la matriz de controlabilidad, se requiere
 por tanto que $\mathcal{C}$ sea de rango máximo. Es decir, el sistema lti ha de
 ser controlable para poder aplicar el Teorema \ref{thm: ack}.
 
