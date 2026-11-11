@@ -861,60 +861,77 @@ $(A-BK)$ y $(A-LC)$ son matrices diseñadas para tener todos sus autovalores con
 negativa.
 
 \section{Regulador cuadrático lineal o LQR}
-Si el par $(A,B)$ es controlable, entonces hemos visto que podemos colocar los
-autovalores de $(A-BK)$ donde queramos. Entonces uno podría preguntarse ¿cuál es
-el mejor lugar para los autovalores?
+Hemos visto que si el par $(A,B)$ es controlable, entonces podemos colocar los
+autovalores de $(A-BK)$ donde queramos. Uno podría preguntarse entonces, ¿Cuál es
+el mejor lugar para esos autovalores?
 
+\paragraph{}
 El \emph{mejor} lugar responde al siguiente criterio de diseño. Considera que
 tenemos la siguiente salida de interés
+
 \begin{equation}
 	z(t) = G x(t) + H u(t) \label{eq: z}.
 \end{equation}
-Por supuesto $z(t)\in\mathbb{R}^l$ puede ser la señal de salida $y(t)$, pero no
+
+Por supuesto que $z(t)\in\mathbb{R}^l$ puede ser la señal de salida $y(t)$, pero no
 tiene por qué. En particular, debemos distinguir que $y(t)$ la usaremos para
-alimentar el estimador/controlador, y $z(t)$ la usaremos para optimizar nuestro
+alimentar el estimador/controlador, y que $z(t)$ la usaremos para optimizar nuestro
 criterio sobre \emph{el mejor} lugar para los autovalores de $(A-BK)$.
 
+\paragraph{}
 El problema LQR está definido de la siguiente manera:
+
 \begin{problem}
-	Encontrar una entrada $u(t), t\in[0,\infty)$ que minimice la siguiente
+	Encontrar una entrada $u(t),\ \text{con } t\in[0,\infty)$, que minimice la siguiente
 	función de coste
+
 \begin{equation}
 	J := \int_0^\infty z(t)^T \bar Q z(t) + \rho \, u(t)^T \bar R u(t) dt,
 	\label{eq: J}
 \end{equation}
+
 	donde $\bar Q\in\mathbb{R}^{l\times l}$ y $\bar R\in\mathbb{R}^{m\times m}$
-	son matrices positivas definidas, y $\rho$ es una constante positiva para
+	son matrices definidas positivas y $\rho\in\mathbb{R}$ es una constante positiva para
 	relativizar ambos términos en (\ref{eq: J}).
 \end{problem}
 
-Como $z = Gx + Hu$, entonces $J$ puede ser rescrito como
+Como $z = Gx + Hu$, entonces $J$ puede ser reescrita como
+
 \begin{equation}
 	J := \int_0^\infty x(t)^T Q x(t) + \, u(t)^T R u(t) + 2x(t)^T N u(t)dt,
 	\label{eq: J2},
 \end{equation}
-donde $Q = G^T\bar Q G$, $R = H^T\bar QH + \rho \bar R$, y $N = G^T\bar Q H$.
 
+donde $Q = G^T\bar Q G$, $R = H^T\bar QH + \rho \bar R$ y $N = G^T\bar Q H$.
+
+\paragraph{}
 Observa como $\bar Q$, $\bar R$ y $\rho$ determinan como de importante es el
 minimizar los elementos de $z$ y $u$.
 
+\paragraph{}
 Si somos capaces de encontrar una matriz positiva definida $P$ tal que satisface
-la \emph{ecuación algebraica de Ricatti}
+la \emph{ecuación algebraica de Ricatti} (ARE)
+
 \begin{equation}
 	A^TP + PA + Q - (PB + N)R^{-1}(B^TP + N^T) = 0,
 \end{equation}
+
 entonces
+
 \begin{theorem}
-	Si $A - BR^{-1}(B^TP+N^T)$ es una matriz de estabilidad. Entonces, la señal
+	Si $A - BR^{-1}(B^TP+N^T)$ es una matriz de estabilidad, resulta que la señal
 	de entrada
+
 	\begin{equation}
 	u(t) = -R^{-1}(B^TP+N^T) x(t),
 	\end{equation}
+
 	minimiza $J$, es más, $J = x(0)^T P x(0)$.
 \end{theorem}
 
 La \emph{regla de Bryson} nos orienta para unos valores razonables de $\bar Q$ y
-$\bar R$:
+$\bar R$
+
 \begin{align}
 	\bar Q_{ii} &= \frac{1}{\text{valor máximo aceptable de}\, z_i^2} \nonumber \\
 	\bar R_{jj} &= \frac{1}{\text{valor máximo aceptable de}\, u_j^2}. \nonumber
