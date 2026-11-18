@@ -1,6 +1,6 @@
-PWD c:\Users\maria\Ucm\GradoFisica\4toDeCarrera\PrimerCuatrimestre\SitemasDinamicos_Realimentacion\RealimentadosGit\Realimentados\manual
+PWD c:\Users\maria\Ucm\GradoFisica\4toDeCarrera\PrimerCuatrimestre\SistemasDinamicos_Realimentacion\RealimentadosGit\Realimentados\manual
 INPUT C:\Users\maria\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\maria\Ucm\GradoFisica\4toDeCarrera\PrimerCuatrimestre\SitemasDinamicos_Realimentacion\RealimentadosGit\Realimentados\manual\realimentados.tex
+INPUT c:\Users\maria\Ucm\GradoFisica\4toDeCarrera\PrimerCuatrimestre\SistemasDinamicos_Realimentacion\RealimentadosGit\Realimentados\manual\realimentados.tex
 OUTPUT realimentados.log
 INPUT C:\Users\maria\AppData\Local\Programs\MiKTeX\tex\latex\base\book.cls
 INPUT C:\Users\maria\AppData\Local\Programs\MiKTeX\tex\latex\base\book.cls

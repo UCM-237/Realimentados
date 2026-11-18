@@ -332,21 +332,21 @@ frontera de $B_r$. Pero en este punto $V(p) \ge \alpha > \beta$, lo que estaría
 en contradicción con la definición de $\Omega_\beta$. 
 
 \paragraph{}
-El conjunto $\Omega_\beta$ tiene la propiedad, de que cualquier trayectoria del
-sistema que empiece en $\Omega_\beta$  en $t=0$ permanecerá en $\Omega_\beta\
+El conjunto $\Omega_\beta$ tiene la propiedad de que cualquier trayectoria del
+sistema que empiece en $\Omega_\beta$  en $t=0$, permanecerá en $\Omega_\beta\
 \forall t \geq 0$; ya que, de acuerdo con \ref{eq: lyap2}
 
 \begin{equation*}
 \dot V \leq 0 \Rightarrow V(x(t)) \leq V(x(0)) \leq \beta, \forall t \geq 0.
 \end{equation*}
 
-Como $V(x)$ es continua y $V(0) = 0$
+Como $V(x)$ es continua y $V(0) = 0$,
 
 \begin{equation*}
 \exists \delta > 0\  |\  \|x\| \leq \delta \Rightarrow V(x) < \beta,
 \end{equation*}
 
-lo que implica que,
+lo que implica que
 
 \begin{equation*}
 B_\delta \subset \Omega_\beta \subset B_r
@@ -370,19 +370,19 @@ est}).
 \paragraph{}
 Si además suponemos que se cumple \ref{eq: lyap3}, para demostrar que el sistema
 es asintóticamente estable, debemos probar que $x \to 0$ cuando $t \to \infty$.
-Condición que podemos reformular como, $\forall a >0, \exists T>0\ | \ \|x(t)\|
+Condición que podemos reformular como: $\forall a >0, \exists T>0\ | \ \|x(t)\|
 < a \ \forall t>T$. Pero, si repetimos nuestro razonamiento anterior, dado un
 valor $a>0$ siempre podremos encontrar un $b>0$ para el que se cumpla que $
 \Omega_b \subset B_a$. Por tanto, es suficiente probar que $V$ alcanza el valor
 $0$ si nos movemos a lo largo de las trayectorias del sistema, $\lim_{t \to
-0}V(x(t))=0$. Sabemos que $V(x(t))$ es monótona decreciente a lo largo de las
+\infty}V(x(t))=0$. Sabemos que $V(x(t))$ es monótona decreciente a lo largo de las
 trayectorias, y que está acotada inferiormente por cero
 
 \begin{equation}
-\lim_{t \to 0}V(x(t))=c \geq 0.
+\lim_{t \to \infty}V(x(t))=c \geq 0.
 \end{equation}
 
-Debemos demostrar que, si se cumple \ref{eq: lyap3}, entonces $c=0$. Vamos a demostrarlo
+Debemos demostrar que si se cumple \ref{eq: lyap3}, entonces $c=0$. Vamos a demostrarlo
 por contradicción, suponiendo que $c>0$. Por continuidad de la función $V(x)$,
 $\exists d>0\ | \ B_d \subset \Omega_c$ pero entonces el límite $V(x(t))\to c>0$
 implica que las trayectorias $x(t)$ se quedan fuera de la bola $B_d, \forall t
@@ -402,7 +402,7 @@ Algunas observaciones:
 \begin{itemize}
 \item Una función continua y diferenciable $V(x)$ que cumple las condiciones
 \ref{eq: lyap1} y \ref{eq: lyap2} recibe el nombre de función de Lyapunov.
-\item La derivada $\dot V$, definida en la ecuación (\ref{eq: dlyap}) recibe el
+\item La derivada $\dot V$, definida en la ecuación (\ref{eq: dlyap}), recibe el
 nombre de derivada de Lyapunov o derivada de Lie.
 \item Una función $V(x)$ que satisface $V(0)=0$ y $V(x)>0$ para $x\neq 0$ en
 $D$, (\ref{eq: lyap1}), se dice que es definida positiva en $D$. Si solo
@@ -411,16 +411,16 @@ positiva en $D$.
 \item Una función que cumple que $-V(x)$ es definida positiva/semidefinida
 positiva en $D$, se dice que es definida negativa/semidefinida negativa en $D$.
 Podríamos por tanto reescribir el teorema de Lyapunov (\ref{thm: lyap1})
-diciendo que el origen es un punto de equilibrio estable, para un sistema
+diciendo que el origen es un punto de equilibrio estable para un sistema
 dinámico si existe una función diferenciable definida positiva $V(x)$ tal que
-$\dot V(x)$ es semidefinida negativa, y es asintóticamente estable si $\dot
+$\dot V(x)$ es semidefinida negativa y es asintóticamente estable si $\dot
 V(x)$ es definida negativa.
 \item El teorema de Lyapunov  puede aplicarse a un sistema siempre que
 encontremos una función $V(x)$ que satisfaga las condiciones del teorema con
 independencia de que conozcamos o no la solución del sistema.
 \item El teorema de Lyapunov aporta condiciones suficientes para la estabilidad
-de un sistema; el hecho de no ser capaz de encontrar una función de Lyapunov
-para un sistema dado, no implica necesariamente que este sea inestable. Solo
+de un sistema, el hecho de no ser capaz de encontrar una función de Lyapunov
+para un sistema dado no implica necesariamente que este sea inestable. Solo
 muestra que no se puede establecer la estabilidad del sistema mediante la
 función elegida.
 \item Además, no es constructivo; indica que si existe una función de Lyapunov
@@ -428,15 +428,17 @@ para el sistema, éste es estable, pero no indica cómo construir dicha función
 \end{itemize}
 
 El hecho de que no exista un método sistemático de determinar una función de
-Lyapunov para un sistema, hace que sea preciso en muchos casos probar con
-funciones 'candidatas' y comprobar sin cumplen las condiciones del teorema. Como
-idea general, en sistemas mecánicos y eléctricos una buena función candidata
+Lyapunov para un sistema hace que sea preciso en muchos casos probar con
+funciones ``candidatas'' y comprobar sin cumplen las condiciones del teorema. Como
+idea general, en sistemas mecánicos y eléctricos, una buena función candidata
 suele ser la energía del sistema. Una clase general de funciones para las que es
 fácil comprobar si son definidas positivas o no, lo constituyen las funciones
 cuadráticas,
+
 \begin{equation}
 V(x) = x^TPx = \sum_{i=1}^n \sum_{j=1}^n p_{ij}x_ix_j
 \end{equation}
+
 Donde $P$ es una matriz simétrica. $V(x)$ es entonces definida (semidefinida)
 positiva si todos los autovalores de $P$ son positivos (no negativos) o, lo que
 es equivalente, si todos los menores principales de $P$ son positivos.
@@ -445,32 +447,40 @@ es equivalente, si todos los menores principales de $P$ son positivos.
 Volvamos de nuevo al ejemplo del péndulo invertido. Tomamos como punto de
 partida las ecuaciones (\ref{eq:pi1}), (\ref{eq:pi2}) propuestas en el capítulo
 anterior,
+
 \begin{align*}
 \dot x_1 = &x_2 \\ 
 \dot x_2 = &\frac{g}{l}\sin x_1 - \frac{b}{ml}x_2 
 \end{align*}
+
 No tiene demasiado sentido estudiar la estabilidad del punto $(0,0)$, sabemos
 que no es estable y por tanto será imposible encontrar para él una función de
 Lyapunov válida. Podemos probar con el punto $(\pi,0)$ que sabemos que sí es
 estable. Para poder aplicar el método de Lyapunov necesitamos desplazar el punto
 de equilibrio al origen; $z_1=x_1-\pi,z_2=x_2$. Con lo que las ecuaciones del
-sistema quedan,
+sistema quedan
+
 \begin{align*}
 \dot z_1 = &z_2 \\ 
 \dot z_2 = &-\frac{g}{l}\sin z_1 - \frac{b}{ml}z_2 
 \end{align*}
+
 Podemos emplear como función tentativa de Lyapunov la ``energía" del sistema,
+
 \begin{equation*}
 V(x) = \frac{1}{2}z_2^2 + \frac{g}{l}\left(1-\cos(z_1)\right)
 \end{equation*}
+
 Donde el término correspondiente a la ``energía potencial" se ha obtenido
 integrando el par de fuerza debido a la gravedad,
+
 \begin{equation*}
 -\int_0^{z_1}-\frac{g}{l}\sin(\zeta_1)d\zeta_1 =  \frac{g}{l}\left(1-\cos(z_1)\right)
 \end{equation*}
 
-Calculamos ahora la derivada de Lee para el péndulo invertido y la función
+Calculamos ahora la derivada de Lie para el péndulo invertido y la función
 elegida $V$,
+
 \begin{equation*}
 \dot V = \nabla V(x) \cdot f(x) = \begin{bmatrix}
 \frac{g}{l}\sin(z_1) & z_2
@@ -486,34 +496,43 @@ V(z)=0$ a lo largo de todo el eje $z_2=0$, con independencia del valor que tome
 $z_1$, por tanto solo podemos afirmar que el punto de equilibrio $z=(0,0)
 \rightarrow x=(\pi,0)$ es estable. Sin embargo, si miramos el diagrama de fase
 de la figura \ref{fig:piphp} observamos que el sistema es asintóticamente
-estable. La función de Lyapunov elegida, no nos permite comprobarlo.
+estable. La función de Lyapunov elegida no nos permite comprobarlo.
 
+\paragraph{}
 Podemos probar a modificar nuestra función de Lyapunov, sustituyendo la
 expresión de la energía cinética, por una forma cuadrática sobre ambas variables
 de estado:
+
 \begin{equation*}
 V(z) = \frac{1}{2} z^TPz+ \frac{g}{l}\left(1-\cos(z_1)\right)
 \end{equation*}
-Donde,
+
+Donde
+
 \begin{equation*}
 P = \begin{bmatrix}
 p_{11} & p_{12}\\ p_{12} & p_{22}
 \end{bmatrix},
 \end{equation*}
+
 es una matriz simétrica definida positiva. Si calculamos ahora la derivada de
-Lee,
+Lie,
+
 \begin{equation*}
 \dot V =\left(p_{12}-\frac{b}{lm}p_{22}\right)z_2^2+ \left(p_{11}-\frac{b}{lm}p_{12} \right) z_1z_2 + (1 -p_{22})\frac{g}{l} z_2\sin(z_1) + p_{12}\frac{g}{l} z_1\sin(z_1)
 \end{equation*}
+
 Podemos aprovechar la libertad que nos da poder elegir los elementos de $P$ para
-eliminar los términos cruzados de la derivada de Lee, que contribuyen a que
+eliminar los términos cruzados de la derivada de Lie, que contribuyen a que
 quede indefinido el signo. Si hacemos $p_{11} = \frac{b}{lm}p_{12}$ y
 $p_{22}=1$,
+
 \begin{equation*}
 \dot V =\left(p_{12}-\frac{b}{lm}\right)z_2^2-p_{12}\frac{g}{l} z_1\sin(z_1)
 \end{equation*}
+
 Necesitamos imponer condiciones adicionales  para asegurar que la matriz $P$ es
-definida positiva. Necesitamos que $p_{11}>0$ y que $\det(P)>0$, si sustituimos
+definida positiva. Para ello elegimos $p_{11}>0$ y $\det(P)>0$, si sustituimos
 por los valores que ya hemos elegido,
 
 \begin{equation*}
@@ -526,13 +545,14 @@ p_{12} & 1
 Debemos, por tanto, tomar $p_{12}$ en el intervalo,$0<p_{12}< \frac{b}{lm}$. Si
 elegimos por ejemplo $p_{12} =  \frac{b}{2lm}$, obtenemos para la derivada de
 Lie,
+
 \begin{equation*}
 \dot V =-\frac{b}{2lm}z_2^2-\frac{bg}{2l^2m}z_1 \sin(z_1)
 \end{equation*}
 
 Si tomamos un intervalo $D=\left\{x \in \mathbb{R}^2 \ | \ |x_1|<\pi \right\}$,
 la derivada de Lie es siempre negativa y, por tanto, podemos concluir que el
-origen es asintóticamente estable. Es interesante remarcar en este punto, que el
+origen es asintóticamente estable. Es interesante remarcar en este punto que el
 teorema nos asegura la estabilidad asintótica del origen, pero no nos dice nada
 de su dominio de atracción.
 
