@@ -182,7 +182,7 @@ Para un motor de corriente continua, la velocidad de giro del motor está direct
 \paragraph{Variación del sentido de giro: Puente en H.}
 Para controlar el sentido de giro del motor es habitual emplear un circuito conocido como puente en H. La figura \ref{f8} muestra el esquema de un puente en H, construido a partir de transistores. La configuración del circuito, --con el motor situado en el centro de una H formado por los cuatro transistores-- es la que da origen a su nombre.
 
-El funcionamiento es sencillo de entender: los transistores actúan como interruptores de modo que si suministramos una tensión de referencia a las puertas G1 y G4 manteniendo a tierra G2 y G3, circulará corriente entre $V+$ y tierra, cruzando el motor desde el terminal izquierdo al derecho, haciendo girar al motor en un sentido. Si, por el contrario, damos tensión a G2 y G3, manteniendo G1 y G2 a tierra, la corriente atravesará el motor desde el terminal derecho al izquierdo, haciendo girar el motor en sentido contrario. Los diodos tiene por objeto proteger el motor durante la conmutación de una situación a otra\footnote{El funcionamiento real y el papel de los diodos es un poco más complejo. Aquí solo se han expuesto las ideas más básicas.}. 
+El funcionamiento es sencillo de entender: los transistores actúan como interruptores de modo que si suministramos una tensión de referencia a las puertas G1 y G4 manteniendo a tierra G2 y G3, circulará corriente entre $V+$ y tierra, cruzando el motor desde el terminal izquierdo al derecho, haciendo girar al motor en un sentido. Si, por el contrario, damos tensión a G2 y G3, manteniendo G1 y G4 a tierra, la corriente atravesará el motor desde el terminal derecho al izquierdo, haciendo girar el motor en sentido contrario. Los diodos tiene por objeto proteger el motor durante la conmutación de una situación a otra\footnote{El funcionamiento real y el papel de los diodos es un poco más complejo. Aquí solo se han expuesto las ideas más básicas.}. 
 \begin{figure}
 \centering
 \begin{circuitikz}
@@ -239,7 +239,7 @@ Pero antes de seguir adelante, examinemos la figura \ref{f10}. En la parte super
 
 Como se ha indicado anteriormente, en nuestro caso, vamos a usar ambos puentes a la vez para alimentar al mismo motor. Para ello,  (figura \ref{f10}) es preciso colocar el \emph{jumper} de modo paralelo \emph{Parallel mode jumper} en la posición PAR. Esto permite controlar a la vez los dos puentes con una sola señal para el sentido de giro y una sola señal de PWM.
 
-Nuestro motor deberá ir conectado a la placa de modo de las salidas $V1$ tanto del puente A como del B estén conectadas al  cable rojo ($V+$) del motor y las salidas $V2$ estén conectadas al cable negro ($V-$) del motor. 
+Nuestro motor deberá ir conectado a la placa de modo que las salidas $A1$ y $B1$ estén conectadas al  cable rojo ($V+$) del motor y las salidas $A2$ y $B2$ estén conectadas al cable negro ($V-$) del motor. 
 
 Por último debemos hablar de los pines de la placa desde los que controlaremos la dirección y la velocidad del motor. Se trata de las entradas lógicas de la tarjeta.  En el esquema de la figura \ref{f10}, se han marcado cuatro pines. Los dos en rojo ENA y ENB, Habilitan el puente en H A y el puente en H B, respectivamente. Ambos deberán recibir un $1$ lógico desde las correspondientes salidas de la placa del microcontrolador (ver sección \ref{sec_mic}). El pin marcado en azul PWMA representa la entrada de la señal de PWM necesaria para controlar el puente A. Dado que hemos colocado el \emph{jumper} en la posición paralelo, esta señal activará a la vez tanto al puente A como al puente B. Esta señal será también enviada desde la placa del microcontrolador. 
 \begin{figure}
@@ -247,7 +247,7 @@ Por último debemos hablar de los pines de la placa desde los que controlaremos 
 \includegraphics[scale=0.65]{IHM15A1.jpg}
 
 \includegraphics[scale=0.55]{IHM15A1E1.png}
-\caption{Placa de expansión, X-NUCLEO-IHM04A1}\label{f10}
+\caption{Placa de expansión, X-NUCLEO-IHM15A1}\label{f10}
 \end{figure}
 Por último, la entrada marcada en verde como PHA, permite cambiar el par de puertas G1-G4 ó G2-G3 por las que se introduce la señal de PWM, cambiando de este modo el sentido de giro del motor. Para hacerlo girar en un sentido, debemos enviar desde la salida correspondiente de la placa del microcontrolador un $0$ lógico, para invertir el sentido de giro, deberemos enviar un $1$.
 
@@ -301,7 +301,7 @@ Por último necesitamos seleccionar unos pines a los que conectar las salidas de
 \caption{Esquema de la conexión de una resistencia de \emph{pull-up} (izquierda) y de la de una resistencia de \emph{pull-down} (derecha)}\label{f13}
 \end{figure}
 
-Un último detalle para terminar con la descripción del \emph{Hardware}. La señal de PWM con la que se activan los puentes en H, desde la placa de desarrollo, debe tener un valor de 0 bien definido. De no ser así, podría suceder que, al parar el motor, éste siguiera moviéndose por encontrar un valor de entrada distinto de 0 e interpretarlo como un 1 lógico. Para asentar bien el valor de cero, se conectará el pin PB4 a una resistencia de \emph{pull-down}. El esquema de dicha conexión se ha representado en la figura \ref{f13} (derecha). Su funcionamiento es análogo al descrito antes para la resistencia de \emph{pull-up}. Simplemente que ahora el objetivo es asegurar un valor 0 (tierra) cuando el transistor correspondiente esté en corte.
+Un último detalle para terminar con la descripción del \emph{Hardware}. La señal de PWM con la que se activan los puentes en H, desde la placa de desarrollo, debe tener un valor de 0 bien definido. De no ser así, podría suceder que, al parar el motor, éste siguiera moviéndose por encontrar un valor de entrada distinto de 0 e interpretarlo como un 1 lógico. Para asentar bien el valor de cero, se conectará el pin PA6 a una resistencia de \emph{pull-down}. El esquema de dicha conexión se ha representado en la figura \ref{f13} (derecha). Su funcionamiento es análogo al descrito antes para la resistencia de \emph{pull-up}. Simplemente que ahora el objetivo es asegurar un valor 0 (tierra) cuando el transistor correspondiente esté en corte.
 
 La figura \ref{f14} muestra una imagen del montaje completo incluyendo el motor, el sistema de control y una placa de inserción. En la imagen puede verse un cable rojo y uno negro que salen de la parte inferior del conector verde de la placa de potencia. Dichos conectores deben conectarse a los terminales + (rojo) y - (negro) de una fuente de alimentación que suministre 12 V. 
 
@@ -511,11 +511,11 @@ Al ejecutar el programa, éste crea una instancia (objeto) de la clase \texttt{M
 \paragraph{Comunicación con la placa st a través de un puerto serie.} 
 En primer lugar, trata de levantar las comunicaciones con la placa a través de un puerto serie. Este puerto está emulado sobre el puerto USB de la placa. Es preciso, por tanto, tener conectada la placa a un puerto USB del ordenador.
 
-\begin{lstlisting}[language=Python, caption=Cabecera y primeras líneas de (\texttt{Motor.h})]
+\begin{lstlisting}[language=Python, caption=Cabecera y primeras líneas de (\texttt{Motor.py})]
 import serial
 import struct
 import csv
-import sysEs
+import sys
 import time
 import collections
 from datetime import datetime
@@ -529,7 +529,7 @@ BAUDIOS = 115200
 
 \end{lstlisting}\label{Motor1}
 
-El listado \ref{Motor1}, muestra las primeras líneas de código del programa. En la línea 12, se indica el puerto serie al que se ha conectado la placa. El valor que aparece por defecto \texttt{'/dev/ttyACM0'}, es el estándar para una máquina con sistema operativo linux. De todos modos, es buena práctica tras conectar la placa comprobar que existe el fichero texttt{ttyACM0} en el directorio texttt{/dev}. Si estamos trabajando bajo Windows, deberemos comprobar a qué puerto \texttt{COM0, COM1, etc.} se ha conectado la placa y cambiar en la línea 12 el valor que aparece.
+El listado \ref{Motor1}, muestra las primeras líneas de código del programa. En la línea 12, se indica el puerto serie al que se ha conectado la placa. El valor que aparece por defecto \texttt{'/dev/ttyACM0'}, es el estándar para una máquina con sistema operativo linux. De todos modos, es buena práctica tras conectar la placa comprobar que existe el fichero \texttt{ttyACM0} en el directorio \texttt{/dev}. Si estamos trabajando bajo Windows, deberemos comprobar a qué puerto \texttt{COM0, COM1, etc.} se ha conectado la placa y cambiar en la línea 12 el valor que aparece.
 
 En la línea 14 aparece la velocidad de comunicación en baudios. El valor que presenta, 115200 se ha ajustado para que coincida con el valor definido por el software de la placa ST. Ambos valores deben ser iguales.
 
@@ -684,7 +684,7 @@ La ecuación anterior la podríamos reescribir como un modelo en representación
 
 \begin{align}
 \dot{\theta}(t) &= \omega(t)\\
-\dot{\omega}(t) &=-\frac{1}{J}\left(\mu+\frac{a^2}{R+R_0}\right)\omega(t)+\frac{1}{J}\frac{aK_a}{(R+R_0)}e(t)-\frac{1}{J}T_L(t)\\
+\dot{\omega}(t) &=-\frac{1}{J}\left(\mu+\frac{a^2}{R+R_0}\right)\omega(t)+\frac{1}{J}\frac{aK_A}{(R+R_0)}e(t)-\frac{1}{J}T_L(t)\\
 \end{align}
 
 
@@ -771,16 +771,16 @@ A = \begin{bmatrix}
 
 El sistema tiene un polo real negativo y un polo en el origen. Lo que corresponde al comportamiento físico observable. Si suministramos una entrada escalón (Vref = cte) el motor se mueve indefinidamente con velocidad constante. 
 
-\paragraph{Realimentación de estados.} Podemos empezar por diseñar un controlador por realimentación de estados, para mover los polos del sistema.  Podemos emplear para calcular las ganancias de la realimentación cualquiera de las funciones definidas en Matlab o en el módulo control de Python para este propósito: \texttt{acker} o \texttt{place}. Aunque teóricamente los polos pueden situarse en cualquier lugar del semiplano negativo complejo, hay que tener en cuenta que cuanto más a la izquierda los situemos más grande será el valor de la variable (Vref) demandada por el motor durante el transitorio. Por otro lado, si elegimos polos cercanos al eje imaginario, la respuesta del sistema puede ser muy lenta  y demandar tensiones tan bajas que el motor real entre en su zona muerta y no alcance el estado estacionario. Un posible ajuste inicia puede ser situar ambos polos relativamente cerca del valor $p$ obtenido para el polo $p$ del motor durante la identificación realizada en las prácticas anteriores. Por ejemplo podemos calcular cuáles serían las ganancias $k = [k_1, k_2]$ de la realimentación de estados si situamos los polos en $p_1 = 0.5p$ y $p_2 = 0.5p$\footnote{Si colocamos ambos polos en la misma posición será preciso emplear \texttt{acker} para obtener las ganancias}. Podemos además obtener la evolución de los estados si partimos del modelo de motor ideal que diseñamos en la práctica anterior.  
+\paragraph{Realimentación de estados.} Podemos empezar por diseñar un controlador por realimentación de estados, para mover los polos del sistema.  Podemos emplear para calcular las ganancias de la realimentación cualquiera de las funciones definidas en Matlab o en el módulo control de Python para este propósito: \texttt{acker} o \texttt{place}. Aunque teóricamente los polos pueden situarse en cualquier lugar del semiplano negativo complejo, hay que tener en cuenta que cuanto más a la izquierda los situemos más grande será el valor de la variable (Vref) demandada por el motor durante el transitorio. Por otro lado, si elegimos polos cercanos al eje imaginario, la respuesta del sistema puede ser muy lenta  y demandar tensiones tan bajas que el motor real entre en su zona muerta y no alcance el estado estacionario. Un posible ajuste inicia puede ser situar ambos polos relativamente cerca del valor $p$ obtenido para el polo $p$ del motor durante la identificación realizada en las prácticas anteriores. Por ejemplo podemos calcular cuáles serían las ganancias $k = [k_1, k_2]$ de la realimentación de estados si situamos los polos en $p_1 = -0.5p$ y $p_2 = -0.5p$\footnote{Si colocamos ambos polos en la misma posición será preciso emplear \texttt{acker} para obtener las ganancias}. Podemos además obtener la evolución de los estados si partimos del modelo de motor ideal que diseñamos en la práctica anterior.  
 
-La figura \ref{f31b} muestra los resultados de un ejemplo de dicho sistema. Se ha considerado la posición inicial del motor $x_1 = 2^o$ y la velocidad inicial $x_2= 1^o/s$.  Los valores $K_e = 2600$ y $p = 50$ se han tomado aproximados y  no tienen por qué corresponder con los del motor estimado en la práctica anterior. La señal $u$ representaría en este modelo el voltaje Vref suministrado al motor. La realimentación de estados diseñada es capaz de llevar el motor a su posición cero, como era de esperar. Dado que hemos fijado la entrada a cero, la realimentación de estados está respondiendo exclusivamente a los valores iniciales de los estados del sistema.
+La figura \ref{f31b} muestra los resultados de un ejemplo de dicho sistema. Se ha considerado la posición inicial del motor $x_1 = 2^o$ y la velocidad inicial $x_2= 1^o/s$.  Los valores $K_e = 2600$ y $p = 55$ se han tomado aproximados y  no tienen por qué corresponder con los del motor estimado en la práctica anterior. La señal $u$ representaría en este modelo el voltaje Vref suministrado al motor. La realimentación de estados diseñada es capaz de llevar el motor a su posición cero, como era de esperar. Dado que hemos fijado la entrada a cero, la realimentación de estados está respondiendo exclusivamente a los valores iniciales de los estados del sistema.
 \begin{figure}
 \centering
 \includegraphics[scale=0.6]{motor_controlado.eps}
 \caption{Control por realimentación de estados para el motor ideal}\label{f31b}
 \end{figure}
 
-\paragraph{Diseño de un  estimador} Como ya hemos visto en prácticas anteriores, de las dos variables de estado que definen nuestro sistema, la velocidad resulta difícil de precisar, sobre todo cuando el motor acelera o frena. Se hace, por tanto, necesario diseñar un sistema que emplee realimentación de estados estimados. Para diseñarlo, gracias al principio de separación, podemos calcular la ganancia $L$ del estimador, empleando de nuevo  \texttt{acker} o \texttt{place} y conservar las ganancias $K$ obtenidas para la realimentación de estados. Podemos colocar los polos del estimador a la izquierda del polo $p$ del motor, por ejemplo $p_{e1} = 1.2p$ y $p_{e2} = 1.2p $. Podemos ahora repetir la simulación, empleando la realimentación de los estados estimados en lugar de los estados reales. 
+\paragraph{Diseño de un  estimador} Como ya hemos visto en prácticas anteriores, de las dos variables de estado que definen nuestro sistema, la velocidad resulta difícil de precisar, sobre todo cuando el motor acelera o frena. Se hace, por tanto, necesario diseñar un sistema que emplee realimentación de estados estimados. Para diseñarlo, gracias al principio de separación, podemos calcular la ganancia $L$ del estimador, empleando de nuevo  \texttt{acker} o \texttt{place} y conservar las ganancias $K$ obtenidas para la realimentación de estados. Podemos colocar los polos del estimador a la izquierda del polo $-p$ del motor, por ejemplo $p_{e1} = -1.2p$ y $p_{e2} = -1.2p $. Podemos ahora repetir la simulación, empleando la realimentación de los estados estimados en lugar de los estados reales. 
 
 \begin{align}
 \begin{bmatrix}
@@ -801,11 +801,11 @@ LC & A-LC
 k_e\\
 0\\
 k_e
-\end{bmatrix}V(t)\\ \label{eq502}\\
-V(t) &= K\cdot\begin{bmatrix}
+\end{bmatrix}V(t) \label{eq502}\\
+V(t) &= -K\cdot\begin{bmatrix}
 \hat{\theta}\\
 \hat{\omega}
-\end{bmatrix} + F\cdot \theta_d\\
+\end{bmatrix} + F_c\cdot \theta_d\\
 y &= \begin{bmatrix}
 1& 0
 \end{bmatrix}\cdot\begin{bmatrix}
@@ -821,7 +821,7 @@ y &= \begin{bmatrix}
 \end{align}
 
 La estructura del estimador, corresponde al modelo completo en variables de estado. 
-Las matrices $A$, $B$, $C$ corresponden a las matrices del sistema (motor ideal), $K = [K_1,K_2]$, corresponden al vector de ganancias de la realimentación de estados, obtenidas anteriormente, y $L = [L_1,L_2]^T$ es el vector de ganancias del estimador.  Al modelo se le ha añadido una ganancia de entrada a la que se ha dado valor $1$. Corresponde al valor de la ganancia $F_c$ de acción directa y $\theta_d$ representa un valor de consigna deseado para la posición angular del motor. \footnote{Para que la acción directa (\emph{{feedforward}}) lleve el motor a la posición indicada por el valor deseado, $\theta = theta_d$, Es preciso ajustar el valor de $F_c$,
+Las matrices $A$, $B$, $C$ corresponden a las matrices del sistema (motor ideal), $K = [K_1,K_2]$, corresponden al vector de ganancias de la realimentación de estados, obtenidas anteriormente, y $L = [L_1,L_2]^T$ es el vector de ganancias del estimador. Nótese el signo menos en la ley de control $V = -K\hat{\mathbf{x}}+\dots$: las funciones \texttt{acker} y \texttt{place} devuelven la ganancia $K$ que sitúa los autovalores de $A-BK$ en las posiciones deseadas. Al modelo se le ha añadido una ganancia de entrada $F_c$, que corresponde a la acción directa (\emph{feedforward}), y $\theta_d$ representa un valor de consigna deseado para la posición angular del motor. \footnote{Para que la acción directa (\emph{{feedforward}}) lleve el motor a la posición indicada por el valor deseado, $\theta = \theta_d$, es preciso ajustar el valor de $F_c$,
 \begin{equation}
 	F_c = (C(BK-A)^{-1}B)^{-1}
 \end{equation}
@@ -833,7 +833,7 @@ Pero para un sistema real, este ajuste solo es exacto si el modelo es perfecto.
 \caption{Realimentación de estados estimados para el motor ideal y acción feedforward. La entrada es un escalón de valor 40 grados}\label{f32}
 \end{figure}
 
-La figura \ref{f32} muestra la evolución de los estados del sistema así como la de los estados estimados, para una entrada escalón de valor $\theta_d = 40^o$. Puede observarse como el motor se estabiliza, y como los estados estimados convergen a  los reales antes de alcanzar el estado final. Lógicamente, se podría acelerar dicha convergencia, desplazando los polos del estimador más a la izquierda.  También se observa como el valor final de la posición del eje del motor alcanza los $40^o$ deseados. Hemos ajustadp $F$, para que esto ocurra. Sin embargo, este ajuste es muy sensible a errores en los valores de los parámetros que definen el modelo, por eso, para controlar el motor real, añadimos al sistema control integral.
+La figura \ref{f32} muestra la evolución de los estados del sistema así como la de los estados estimados, para una entrada escalón de valor $\theta_d = 40^o$. Puede observarse como el motor se estabiliza, y como los estados estimados convergen a  los reales antes de alcanzar el estado final. Lógicamente, se podría acelerar dicha convergencia, desplazando los polos del estimador más a la izquierda.  También se observa como el valor final de la posición del eje del motor alcanza los $40^o$ deseados. Hemos ajustado $F_c$ para que esto ocurra. Sin embargo, este ajuste es muy sensible a errores en los valores de los parámetros que definen el modelo, por eso, para controlar el motor real, añadimos al sistema control integral.
 
 \begin{figure}
 \centering
@@ -852,8 +852,8 @@ Para hacerlo debemos ampliar nuestro sistema para que incluya ahora el error int
 \dot{\omega}\\
 \dot{e}
 \end{bmatrix} &= \underbrace{\begin{bmatrix}
-A & \mathbf{0} & \mathbf{0}\\
-\mathbf{0} & C & 0
+A & \mathbf{0}\\
+C & 0
 \end{bmatrix}}_{A_{int}}\cdot\begin{bmatrix}
 \theta\\
 \omega\\
@@ -866,19 +866,31 @@ k_e\\
 0\\
 0\\
 -\theta_d
-\end{bmatrix}\\ \label{eq508}\\
-V(t) &= K\cdot\begin{bmatrix}
+\end{bmatrix} \label{eq508}\\
+V(t) &= -K\cdot\begin{bmatrix}
 \theta\\
 \omega\\
 e
-\end{bmatrix}+ F\cdot \theta_d\\
+\end{bmatrix}+ F_c\cdot \theta_d\\
 y &= \begin{bmatrix}
 1& 0
 \end{bmatrix}\cdot\begin{bmatrix}
 \theta\\
 \omega
-\end{bmatrix} \\
+\end{bmatrix}
 \end{align}
+Es decir, explícitamente,
+\begin{equation*}
+A_{int} = \begin{bmatrix}
+0 & 1 & 0\\
+0 & -p & 0\\
+1 & 0 & 0
+\end{bmatrix},\quad B_{int} = \begin{bmatrix}
+0\\
+k_e\\
+0
+\end{bmatrix}
+\end{equation*}
 Podemos ahora emplear \texttt{acker} o \texttt{place} con las matrices ampliadas $A_{int}$ y $B_{int}$ Para obtener la ganancia $K$.
 
 Por último construimos nuestro sistema ampliado completo, volviendo a añadir el estimador,
@@ -909,13 +921,14 @@ k_e\\
 0\\
 0\\
 0\\
+0\\
 -\theta_d
-\end{bmatrix}\\ \label{eq513}
-V(t) &= K\cdot\begin{bmatrix}
+\end{bmatrix} \label{eq513}\\
+V(t) &= -K\cdot\begin{bmatrix}
 \hat{\theta}\\
 \hat{\omega}\\
 e
-\end{bmatrix}+ F\cdot \theta_d\\
+\end{bmatrix}+ F_c\cdot \theta_d\\
 y &= \begin{bmatrix}
 1& 0
 \end{bmatrix}\cdot\begin{bmatrix}
@@ -934,7 +947,7 @@ Con esto tendríamos nuestro motor ideal controlado en posición.
 
 La figura \ref{f33b} muestra, en las gráficas superiores, la evolución de los estados del sistema así como la de los estados estimados. 
 
-Para este ejemplo, se ha cambiado la posición de los polos. Así los polos del motor se han situado en $p_1 = -15, p_2 = -15$, el correspondiente al estado de la acción integral en $p_i = -20$ y los polos del observador en $p_{e,1} = -30, p_{e,2} = -30$. El modelo del motor sigue empleando $K_e = 2600$ y $p = 50$. La entrada escalón sigue teniendo un valor final $40^o$.
+Para este ejemplo, se ha cambiado la posición de los polos. Así los polos del motor se han situado en $p_1 = -15, p_2 = -15$, el correspondiente al estado de la acción integral en $p_i = -20$ y los polos del observador en $p_{e,1} = -30, p_{e,2} = -30$. El modelo del motor sigue empleando $K_e = 2600$ y $p = 55$. La entrada escalón sigue teniendo un valor final $40^o$.
 
 Puede observarse como, el motor consigue alcanzar la posición angular $40^o$ correspondiente al valor de referencia consignado por la entrada escalón.
 
@@ -972,8 +985,8 @@ k_e\\
 \end{bmatrix}}_{B_{int}}V(t)+ \begin{bmatrix}
 0\\
 -\omega_d
-\end{bmatrix}\\ \label{eq517}
-V(t) &= K\cdot\begin{bmatrix}
+\end{bmatrix} \label{eq517}\\
+V(t) &= -K\cdot\begin{bmatrix}
 \omega\\
 e
 \end{bmatrix}
@@ -1010,9 +1023,10 @@ k_e\\
 0\\
 0\\
 0\\
+0\\
 -\omega_d
-\end{bmatrix}\\ \label{eq519}
-V(t) &= K\cdot\begin{bmatrix}
+\end{bmatrix} \label{eq519}\\
+V(t) &= -K\cdot\begin{bmatrix}
 \hat{\omega}\\
 e
 \end{bmatrix}\\
@@ -1031,9 +1045,9 @@ y &= \begin{bmatrix}
 \end{align}
 
 Los cambios respecto al control de la posición son:
-La matriz de realimentación $K =[k_2,k_1]$ solo afecta a la velocidad y al error integral. La referencia $\omega_d$ es ahora una velocidad deseada. Seguimos empleando $C = [1,0]$ para el estimador, puesto que la salida que realmente podemos conocer del motor con cierta precisión es su posición. Pero Para el error integral, empleamos $C_v = [0,1]$ para obtener la velocidad (estimada) a partir de los estados del estimador.
+La matriz de realimentación $K =[k_2,k_i]$ solo afecta a la velocidad y al error integral. La referencia $\omega_d$ es ahora una velocidad deseada. Seguimos empleando $C = [1,0]$ para el estimador, puesto que la salida que realmente podemos conocer del motor con cierta precisión es su posición. Pero Para el error integral, empleamos $C_v = [0,1]$ para obtener la velocidad (estimada) a partir de los estados del estimador.
 
-La figura \ref{f38} muestra los resultados obtenidos para este modelo de control de la velocidad. Se han usado los mismos parámetros de antes para el modelo del motor. Los polos se han colocado en $p_2 = -15$, para la velocidad y $p_i = -20$ para el error integral. Se ha utilizado una velocidad de referencia $\omega_d = 100$ grados/s. Además, se ha eliminado completamenta el término feedforward $F$.
+La figura \ref{f38} muestra los resultados obtenidos para este modelo de control de la velocidad. Se han usado los mismos parámetros de antes para el modelo del motor. Los polos se han colocado en $p_2 = -15$, para la velocidad y $p_i = -20$ para el error integral. Se ha utilizado una velocidad de referencia $\omega_d = 100$ grados/s. Además, se ha eliminado completamente el término feedforward $F_c$.
 
 \paragraph{Práctica 4}
 \begin{enumerate}
@@ -1103,7 +1117,7 @@ y(nT) &= Cx(nT) + Du(nT) \label{eq49}
 
 Sin pérdida de generalidad podemos sustituir en las definiciones de las variables $nT$ por $n$, puesto que el periodo de muestreo solo nos indica la relación de las muestras con el instante en que se tomaron. Además, es fácil ver que la integral de la ecuación \ref{eq48} es precisamente la convolución sobre un periodo de la matriz de transición de estados con un escalón unitario. Por otro lado, esto no tiene nada de sorprendente, puesto que el retenedor convierte la señal de entrada en escalones de duración $T$. Podemos, por tanto, calcular la integral para un periodo,
 \begin{equation}
-\int_{nT}^{(n+1)T} e^{A((n+1)T-\tau)}Bd\tau = \int_0^Te^{A(T-\tau)}Bd\tau = e^{AT}\left[\int_0^Te^{-A\tau}d\tau \right]Bu(n)
+\int_{nT}^{(n+1)T} e^{A((n+1)T-\tau)}Bd\tau = \int_0^Te^{A(T-\tau)}Bd\tau = e^{AT}\left[\int_0^Te^{-A\tau}d\tau \right]B
 \end{equation}
 
 Podemos reescribir las ecuaciones \ref{eq48}, \ref{eq49} como,
@@ -1124,7 +1138,7 @@ Si la matriz $A$ es invertible, podemos calcular directamente la integral de la 
 	G = e^{AT}A^{-1}\left[I-e^{-AT}\right]B
 \end{equation*}
 
-En nuestro caso $A$ es una matriz defectiva, pero eso hace fácil el cálculo de su exponencial:
+En nuestro caso $A$ es una matriz singular (tiene un autovalor nulo), por lo que no podemos usar la expresión anterior. Sin embargo, su exponencial es fácil de calcular:
 
 \begin{equation*}
 	e^{-A\tau}=\exp\left(-\begin{bmatrix}
@@ -1137,9 +1151,9 @@ En nuestro caso $A$ es una matriz defectiva, pero eso hace fácil el cálculo de
 \end{equation*}
 Si calculamos la integral entre $0$ y $T$,
 \begin{equation*}
-	\int_0^Te^{-A\tau}d\tau = 
+	\int_0^Te^{-A\tau}d\tau =
 	\begin{bmatrix}
-		T & Tp-e^{Tp}+1)/p^2\\
+		T & (Tp-e^{Tp}+1)/p^2\\
 		0 &(e^{Tp}-1)/p
 	\end{bmatrix}
 \end{equation*}
@@ -1147,7 +1161,7 @@ Obtenemos finalmente,
 
 \begin{equation}
 	G = e^{AT}\begin{bmatrix}
-		T & Tp-e^{Tp}+1)/p^2\\
+		T & (Tp-e^{Tp}+1)/p^2\\
 		0 &(e^{Tp}-1)/p
 	\end{bmatrix}B
 \end{equation}
@@ -1164,7 +1178,7 @@ Matlab suministra el comando \texttt{c2d} que obtiene directamente la versión m
 &\lambda_i \rightarrow  \Lambda_i = e^{\lambda_iT} \label{eq416}
 \end{align}
 
-Por tanto, podemos obtener los polos del sistema discreto (muestreado) $\Lambda_i$ a partir de los polos del sistema continuo $\lambda_i$ y el tiempo de muestreo $T$. Es interesante notar cómo el carácter estable o inestable del sistema no cambia al discretizarlo, si $re\{\lambda_i\} \le 0$ entonces $|\Lambda_i| < 1$ que corresponde con la condición de estabilidad de un sistema discreto $\Lambda_i \le 1 \Rightarrow  \lim_{n\rightarrow \infty} \Lambda_i^n =0$.
+Por tanto, podemos obtener los polos del sistema discreto (muestreado) $\Lambda_i$ a partir de los polos del sistema continuo $\lambda_i$ y el tiempo de muestreo $T$. Es interesante notar cómo el carácter estable o inestable del sistema no cambia al discretizarlo, si $\mathrm{Re}\{\lambda_i\} < 0$ entonces $|\Lambda_i| = e^{\mathrm{Re}\{\lambda_i\}T} < 1$, que corresponde con la condición de estabilidad de un sistema discreto $|\Lambda_i| < 1 \Rightarrow  \lim_{n\rightarrow \infty} \Lambda_i^n =0$.
 
 Las ganancias $K$ y $L$ para el sistema discreto pueden obtenerse, igual que el caso continuo empleando \texttt{acker} o \texttt{place}: Se diseñan la posición de los polos para la planta $\lambda_{pi}$ y el observador $\lambda_{oi}$, se discretizan empleando la ecuación \ref{eq416} y se introducen en \texttt{acker} junto con las matrices del sistema discretizado:
 \begin{align*}
@@ -1174,7 +1188,7 @@ L &= \left(\text{acker}(F^T,C^T,[\Lambda_{o1}...\Lambda_{on}])\right)^T
 
 \paragraph{Discretización de la acción integral.} Debemos también discretizar la acción integral para incluirla en el controlador del motor. Si partimos de la ecuación de estado para la acción integral y la discretizamos,
 \begin{align*}
-\dot{z}(t) = C \mathbf{x}(t) - x_r \rightarrow \frac{z(n+1)-z(n)}{T}= C \mathbf{x}(n) - x_r \rightarrow z(n+1) = z(n) +TC  \mathbf{x}(n) +Tx_r
+\dot{z}(t) = C \mathbf{x}(t) - x_r \rightarrow \frac{z(n+1)-z(n)}{T}= C \mathbf{x}(n) - x_r \rightarrow z(n+1) = z(n) +TC  \mathbf{x}(n) -Tx_r
 \end{align*}
 
 Podemos emplear esta última ecuación directamente para construir el sistema ampliado,
@@ -1196,9 +1210,11 @@ G\\
 0\\
 -T
 \end{bmatrix}x_r
-\end{align}  
+\end{align}
 
-Podemos directamente emplear el sistema ampliado con la acción integral discreta para recalcular los valores de las ganancias $[K,k_i]$ empleando el mismo método descrito en el párrafo anterior.
+Podemos directamente emplear el sistema ampliado con la acción integral discreta, $F_{int} = \begin{bmatrix} F & 0\\ TC & 1\end{bmatrix}$, $G_{int} = \begin{bmatrix} G\\ 0\end{bmatrix}$, para recalcular los valores de las ganancias $[K,k_i]$ empleando el mismo método descrito en el párrafo anterior. La ley de control discreta será $u(n) = -K\mathbf{x}(n) - k_i z(n)$.
+
+Para el control de velocidad, igual que en el caso continuo, el sistema ampliado se construye solo con la ecuación de la velocidad y el error integral: $F_{int} = \begin{bmatrix} F_{22} & 0\\ T & 1\end{bmatrix}$, $G_{int} = \begin{bmatrix} G_2\\ 0\end{bmatrix}$, donde $F_{22}$ y $G_2$ son, respectivamente, el elemento $(2,2)$ de $F$ y el segundo elemento de $G$.
 
 \paragraph{Acción Directa} Una última nota para el cálculo de la acción directa para el sistema muestreado. Hemos omitido su cálculo hasta ahora, ya que, si empleamos acción integral podemos asignarle un valor arbitrario (aunque razonable) o, directamente, eliminarla. Vamos de todos modos a recordar la expresión de la acción directa para un sistema continuo y como adaptarla para una versión discretizada dicho sistema. Si llamamos $f$ a al valor de la ganancia de la acción directa necesaria para que la planta alcance el estado estacionario tendremos que,
 \begin{align}
@@ -1229,7 +1245,7 @@ Obtenemos una relación entre $f$ y $F_c$
 \begin{enumerate}
 \item Empleando el sistema de dicretación descrito, obtener modelos discretos del motor a partir de los modelos continuos empleados en la práctica anterior. Emplear para la discretización el periodo de trabajo del microcontrolador del motor real, $T=0.001s$.
 
-\item Calcular las ganacias $K_d = [k_1,k_2,k_i]$ y $L_d= [l_1,2_2]$ para un sistema de control discreto de la posición del motor. Partir de unos polos para el sistema CONTINUO colocados en $\lambda_c = [-60,-80,-15]$ para el controlador y $\lambda_o = [-120, 150]$ para el observador. Emplear \texttt{place} para colocar los polos del sistema discreto.
+\item Calcular las ganacias $K_d = [k_1,k_2,k_i]$ y $L_d= [l_1,l_2]$ para un sistema de control discreto de la posición del motor. Partir de unos polos para el sistema CONTINUO colocados en $\lambda_c = [-60,-80,-15]$ para el controlador y $\lambda_o = [-120, -150]$ para el observador. Emplear \texttt{place} para colocar los polos del sistema discreto.
 \item Calcular las ganacias $K_d = [k_2,k_i]$ para un sistema de control discreto de la velocidad del motor. Partir de unos polos para el sistema CONTINUO colocados en $\lambda_c = [-60,-15]$
 \item Usando los modelos discretos construidos comprobar que es posible estabilizar la posición en $360^o$ y la velocidad en $360$ grados/s.
 \end{enumerate}
@@ -1264,9 +1280,9 @@ Matrices\\
 Ganacias\\
 \texttt{Lp\_f32[2]} = $L$ \\
 \texttt{Kx\_pos\_f32[2]} = $[k_1,k_2]$\\
-\texttt{Kx\_vel[2]} = $[0,k_2]$\\
-\texttt{Ki\_pos\_f32[2]} = $k_{ip}$\\
-\texttt{Ki\_vel\_f32[2]} = $k_{iv}$\\
+\texttt{Kx\_vel\_f32[2]} = $[0,k_2]$\\
+\texttt{Ki\_pos\_f32} = $k_{ip}$\\
+\texttt{Ki\_vel\_f32} = $k_{iv}$\\
 
 Donde,
 
@@ -1275,7 +1291,7 @@ K &= \text{acker}(F_{int},G_{int},[\Lambda_{p1}...\Lambda_{pn}])\\
 L &= \left(\text{acker}(F^T,C^T,[\Lambda_{o1}...\Lambda_{on}])\right)^T
 \end{align*}
 
-$F_{int}$ y $G_{int}$ serán las matrices discretas ampliadas para incluir control integral. En el caso del control de posición, la matriz de ganancias obtenida con \texttt{acker} ó \texttt{place} será $K = [k_1,K_2,k_{ip}]$. En el caso del control de velocidad será $K = [k_2,k_{iv}]$.
+$F_{int}$ y $G_{int}$ serán las matrices discretas ampliadas para incluir control integral. En el caso del control de posición, la matriz de ganancias obtenida con \texttt{acker} ó \texttt{place} será $K = [k_1,k_2,k_{ip}]$. El controlador implementado en \texttt{motor.c} aplica la ley de control $u = -[k_1,k_2]\hat{\mathbf{x}} - k_{ip}z$ (o $u = -[0,k_2]\hat{\mathbf{x}} - k_{iv}z$ para la velocidad), por lo que las ganancias deben introducirse tal y como las devuelven \texttt{acker} o \texttt{place}, sin cambiarles el signo. En el caso del control de velocidad será $K = [k_2,k_{iv}]$.
 
 \paragraph{Práctica 6}
 \begin{enumerate}
@@ -1308,7 +1324,7 @@ El fenómeno que observamos se conoce con el nombre de \texttt{Windup} y se debe
 \begin{figure}
 	\centering
 		\includegraphics[width=0.6\textwidth]{rlimit.eps}
-	\caption{Mismo modelo de la figura \ref{fsepas}, pero ahora con la tensión limitada a $|V|\leq 15$ V}\label{slmt}
+	\caption{Mismo modelo de la figura \ref{fsepas}, pero ahora con la tensión limitada a $|V|\leq 12$ V}\label{slmt}
 \end{figure}
 
 
@@ -1345,7 +1361,7 @@ y este valor será el que utilizaremos, como valor de variable de estado del err
 Si reescribimos la ecuación \ref{ebarra} en forma algorítmica, propia de programación obtendríamos,
 \begin{verbatim}
 	if abs(V(n-1)) > Vmax:
-		e(n-1) = (V(N-1)-sign(V(N-1))*Vmax)/ki + e(n-1)
+		e(n-1) = (V(n-1)-sign(V(n-1))*Vmax)/ki + e(n-1)
 		V(n-1) = sign(V(n-1))*Vmax
 \end{verbatim}
 
@@ -1367,7 +1383,7 @@ De este modo, alteramos el valor de la variable de estado asociada al error inte
 \begin{figure}
 	\centering
 		\includegraphics[width=0.6\textwidth]{rawp.eps}
-	\caption{Mismo modelo de la figura \ref{fsepas}, pero ahora con la tensión limitada a $|V|\leq 15$ V y antiwindup}\label{awp}
+	\caption{Mismo modelo de la figura \ref{fsepas}, pero ahora con la tensión limitada a $|V|\leq 12$ V y antiwindup}\label{awp}
 \end{figure}
 
 \paragraph{Práctica 7 (opcional)}
