@@ -179,7 +179,7 @@ La segunda estructura \texttt{ComandoPck}, permite recibir órdenes desde el pc 
 A continuación stm32cubemx, dentro del grupo de variables privadas, ha definido unas estructuras especiales, tipo \texttt{TIM\_HandleTypeDef}, para guardar parámetros relacionados con los temporizadores (timers). Define tres; 
 
 \begin{itemize}
-	\item \texttt{htim2}. \textbf{Lectura del Encoder (TIM2):} Se configura un temporizador en modo \textit{Encoder Mode}. El hardware del STM32 se encargará automáticamente de decodificar las señales en cuadratura (Canal A y Canal B) y actualizar un registro contador (\texttt{CNT}), liberando a la CPU de esta tarea.
+	\item \texttt{htim2}. \textbf{Lectura del Encoder (TIM2):} Se configura un temporizador en modo \textit{Encoder Mode} (\texttt{TI1 and TI2}, 360 cuentas por vuelta). El hardware del STM32 se encargará automáticamente de decodificar las señales en cuadratura (Canal A y Canal B) y actualizar un registro contador (\texttt{CNT}), liberando a la CPU de esta tarea.
 	\item \texttt{htim3} \textbf{Generación de PWM (TIM3):} Se configura un temporizador para generar una señal PWM (Modulación por Ancho de Pulso).
 	\item \texttt{htim4}. \textbf{Bucle de Control (TIM4):} Un temporizador configurado para generar una interrupción periódica exacta cada 1.0ms ($T_s = 0.001\,$s). Esta interrupción garantiza que nuestro bucle de control se ejecute de forma determinista.
 \end{itemize}

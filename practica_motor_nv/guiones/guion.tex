@@ -378,7 +378,7 @@ El STM32 cuenta con periféricos de hardware dedicados (temporizadores o \textit
 
 Como se deduce de la tabla, la interacción con la planta se delega en gran medida al hardware:
 \begin{itemize}
-	\item \textbf{Lectura del Encoder (PA0 y PA1):} A diferencia de sistemas más simples donde se programan interrupciones por software para contar los pulsos, aquí conectamos las señales en cuadratura a los canales 1 y 2 del \texttt{Timer 2}. Al configurarlo en \textit{Encoder Mode}, el hardware del STM32 detecta automáticamente el sentido de giro y actualiza el registro del contador (\texttt{CNT}). Nuestro software simplemente leerá este registro cuando lo necesite.
+	\item \textbf{Lectura del Encoder (PA0 y PA1):} A diferencia de sistemas más simples donde se programan interrupciones por software para contar los pulsos, aquí conectamos las señales en cuadratura a los canales 1 y 2 del \texttt{Timer 2}. Al configurarlo en \textit{Encoder Mode} (\texttt{TI1 and TI2}), el hardware del STM32 detecta automáticamente el sentido de giro y actualiza el registro del contador (\texttt{CNT}). Nuestro software simplemente leerá este registro cuando lo necesite.
 	
 	\item \textbf{Generación de PWM (PA6):} Se conecta al canal 1 del \texttt{Timer 3}. El microcontrolador generará la señal de control de potencia (\textit{Duty Cycle}) en este pin, basándose en el valor que calculemos en nuestro bucle de control y escribamos en su registro de comparación (\texttt{CCR1}).
 	
@@ -390,7 +390,7 @@ Como se deduce de la tabla, la interacción con la planta se delega en gran medi
 Para interactuar con la planta (el motor de continua), es necesario configurar los periféricos de hardware del microcontrolador que acabamos de describir. Esta tarea se realiza mediante la herramienta gráfica \textit{STM32CubeMX}, la cual genera el código de inicialización (\textit{drivers} HAL). Los elementos fundamentales a configurar son:
 
 \begin{itemize}
-	\item \textbf{Lectura del Encoder (TIM2):} Se configura un temporizador en modo \textit{Encoder Mode}. El hardware del STM32 se encargará automáticamente de decodificar las señales en cuadratura (Canal A y Canal B) y actualizar un registro contador (\texttt{CNT}), liberando a la CPU de esta tarea.
+	\item \textbf{Lectura del Encoder (TIM2):} Se configura un temporizador en modo \textit{Encoder Mode} (\texttt{TI1 and TI2}, 360 cuentas por vuelta). El hardware del STM32 se encargará automáticamente de decodificar las señales en cuadratura (Canal A y Canal B) y actualizar un registro contador (\texttt{CNT}), liberando a la CPU de esta tarea.
 	\item \textbf{Generación de PWM (TIM3):} Se configura un temporizador para generar una señal PWM (Modulación por Ancho de Pulso) a una frecuencia superior a 10 kHz para evitar ruido audible y asegurar una dinámica fluida en el puente en H.
 	\item \textbf{Bucle de Control (TIM4):} Un temporizador configurado para generar una interrupción periódica exacta cada 1\,ms ($T_s = 0.001\,$s). Esta interrupción garantiza que nuestro bucle de control se ejecute de forma determinista.
 	\item \textbf{Comunicaciones (USART2):} Se habilita el puerto serie asíncrono configurado a 115200 baudios y con interrupciones de recepción (\texttt{RX}) habilitadas, para recibir los comandos desde nuestro ordenador (\textit{Dashboard}) en Python. 
@@ -547,7 +547,7 @@ Una vez abierto con éxito el puerto serie, El constructor del objeto \texttt{Da
 \caption{\emph{Dashboard} Para el manejo del motor } \label{f18}
 \end{figure}
 
-En la figura se pueden observar dos gráficas. La superior representa la posición angular en grados del eje del motor y la inferior la velocidad del eje del motor en vueltas por segundo, en ambos casos frente al tiempo. Se trata del tiempo en segundos medido por el reloj del microprocesador de la placa, desde que se inicia la ejecución del programa.
+En la figura se pueden observar dos gráficas. La superior representa la posición angular en grados del eje del motor y la inferior la velocidad del eje del motor en grados por segundo, en ambos casos frente al tiempo. Se trata del tiempo en segundos medido por el reloj del microprocesador de la placa, desde que se inicia la ejecución del programa.
 
 Inmediatamente debajo de las gráficas, aparecen dos filas de controles. La fila superior está compuesta por los siguientes elementos descritos de izquierda a derecha:
 
@@ -564,7 +564,7 @@ Para la fila inferior, podemos describir los siguientes seis controles,
 	\item \emph{spinbox Consigna de posición}. Permite introducir mediante el teclado o el uso de las flechas una posición angular en grados deseada a la que queremos que se estabilice la posición del eje del motor. El valor por defecto es $0^o$.
 	\item Botón \emph{Ir a posición PID}. Este botón utiliza control PID para llevar el motor a la posición indicada en el \emph{spinbox} anterior. No emplearemos este tipo de control en esta práctica
 	\item Botón \emph{Ir a posición espacio de estados}. Este botón utiliza control en variables de estados estimados y un estimador de Luemberber para llevar el motor a la posición indicada en el \emph{spinbox} anterior. Este será el tipo de control que emplearemos en la práctica, calculando previamente las ganancias necesarias.
-	\item \emph{spinbox Consigna de velocidad}. Permite seleccionar un valor para la velocidad deseada de giro del motor de modo análogo al de los \emph{spinboxes} anteriormente descritos. La velocidad se define en vueltas por segundo.
+	\item \emph{spinbox Consigna de velocidad}. Permite seleccionar un valor para la velocidad deseada de giro del motor de modo análogo al de los \emph{spinboxes} anteriormente descritos. La velocidad se define en grados por segundo.
 	\item Botón \emph{Enviar consigna de velocidad}. Al pulsarlo ajusta la velocidad del motor al valor indicado en el \emph{spinbox} anterior empleando control PID. No lo emplearemos en esta Práctica
 	\item Botón \emph{velocidad en espacio de estados} Al pulsarlo ajusta la velocidad del motor al valor indicado en el \emph{spinbox} anterior empleando control en variables de estados y un estimador de Luemberger.
 \end{enumerate}
@@ -599,16 +599,16 @@ La tabla \ref{tab:csv} muestra un ejemplo de la estructura del archivo generado.
 
 \begin{table}[h]
     \centering
-    \begin{tabular}{|c|c|c|c|}
+    \begin{tabular}{|c|c|c|c|c|}
         \hline
-        \textbf{Tiempo (s)} & \textbf{PWM (con signo)} & \textbf{Posición (grados)} & \textbf{Velocidad (grados/s)} \\
+        \textbf{Tiempo (s)} & \textbf{PWM (con signo)} & \textbf{Posición (grados)} & \textbf{Velocidad (grados/s)} & \textbf{Vel\_Estimada (grados/s)} \\
         \hline
-        1588.71 & 250 & 1 & 0.0 \\
-        1588.72 & 250 & 1 & 0.0 \\
-        1588.73 & 250 & 1 & 0.0 \\
-        1588.74 & 250 & 1 & 0.0 \\
-        1588.75 & 250 & 1 & 0.0 \\
-        ... & ... & ... & ... \\
+        1588.71 & 250 & 1 & 0.0 & 0.0 \\
+        1588.72 & 250 & 1 & 0.0 & 0.0 \\
+        1588.73 & 250 & 1 & 0.0 & 0.0 \\
+        1588.74 & 250 & 1 & 0.0 & 0.0 \\
+        1588.75 & 250 & 1 & 0.0 & 0.0 \\
+        ... & ... & ... & ... & ... \\
         \hline
     \end{tabular}
     \caption{Estructura del registro de datos del motor (muestra de las primeras filas).}
