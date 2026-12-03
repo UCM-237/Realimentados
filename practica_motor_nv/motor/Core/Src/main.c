@@ -122,7 +122,7 @@ int main(void)
   MotorControl_Init(); //Inicializar la estructura de control del motor con valores iniciales
   //Iniciar el timer en modo encoder
   HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL);
-  //Iniciar el timer en modo PWM para controlar la velocidad del motor
+  //Iniciar el timer en modo PWM para controlar la tensión que llega al (velocidad) motor
   HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
   //Iniciar el timer para medir el tiempo transcurrido
   HAL_TIM_Base_Start_IT(&htim4); 
@@ -261,7 +261,7 @@ static void MX_TIM2_Init(void)
   htim2.Init.Period = 4294967295;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-  sConfig.EncoderMode = TIM_ENCODERMODE_TI1;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12; // x4: 360 cuentas/vuelta (1 cuenta = 1 grado)
   sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
   sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
   sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
@@ -497,7 +497,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
-// 1. Callback del timer para actualizar el flag cada 10ms
+// 1. Callback del timer para actualizar el flag cada 1ms
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
   if(htim->Instance == TIM4){
     flag_timer = 1;
