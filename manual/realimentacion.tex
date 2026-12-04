@@ -25,7 +25,7 @@ El sistema $\dot x(t) = Ax(t)$
 
 Comprobando las soluciones (\ref{eq: solx})-(\ref{eq: soly}), podemos decir que si $A$ tiene coeficientes constantes y $\dot x = Ax$ es asintóticamente estable, entonces $x(t) \to \int_{t_0}^t e^{A(t-\tau)}Bu(\tau)d\tau$ según $t\to\infty$. 
 
-\subsection{Estabilidad local de sistemas linearizados}\label{lyapulin}
+\subsection{Estabilidad local de sistemas linealizados}\label{lyapulin}
 Si $x(t)$ es asintóticamente (exponencialmente) estable en $\dot x(t) = Ax(t)$, entonces, existe una única $P$ que satisface la \emph{ecuación de Lyapunov}
 \begin{equation}
 A^TP + PA = -Q, \quad \forall Q \succ 0.
@@ -69,7 +69,7 @@ lo cual significa que existe una constante $c$ y una bola $\bar B$ alrededor de 
 \begin{equation}
 	||r(x)|| \leq c||\delta x||^2, \quad x\in\bar B.
 \end{equation}
-Si el sistema linearizado es exponencialmente estable, tenemos que
+Si el sistema linealizado es exponencialmente estable, tenemos que
 \begin{equation}
 A^TP + PA = -I.
 \end{equation}
@@ -401,13 +401,13 @@ Si el sistema lti es controlable (recordemos que es más restrictivo que estabil
 	\end{equation}
 	en donde $\mathcal{C}$ es la matrix de controlabilidad (\ref{eq: conmat}) y $\Delta$ es el polinomio característico que satisface $\Lambda$.
 \end{theorem}
-Obviamente, al requerir la inversa de la matriz de contolabilidad, se requiere por tanto que $\mathcal{C}$ sea de rango máximo. Es decir, el sistema lti ha de ser controlable para poder aplicar el Teorema \ref{thm: ack}.
+Obviamente, al requerir la inversa de la matriz de controlabilidad, se requiere por tanto que $\mathcal{C}$ sea de rango máximo. Es decir, el sistema lti ha de ser controlable para poder aplicar el Teorema \ref{thm: ack}.
 
 
 \section{Observabilidad en sistemas lti}
-\subsection{Subespacio inoservable y el Gramiano de observabilidad}
+\subsection{Subespacio inobservable y el Gramiano de observabilidad}
 \begin{definition}
-	El subespacio inoservable $\mathcal{UO}$ de un sistema lti consiste en todos aquellos estados que satisfacen
+	El subespacio inobservable $\mathcal{UO}$ de un sistema lti consiste en todos aquellos estados que satisfacen
 	\begin{equation}
 	C e^{A} x_0 = 0.
 		\label{eq: ce}
@@ -568,13 +568,13 @@ donde $Q = G^T\bar Q G$, $R = H^T\bar QH + \rho \bar R$, y $N = G^T\bar Q H$.
 
 Observa como $\bar Q$, $\bar R$ y $\rho$ determinan como de importante es el minimizar los elementos de $z$ y $u$.
 
-Si somos capaces de encontrar una matriz positiva definida $P$ tal que satisface la \emph{ecuación algebraica de Ricatti}
+Si somos capaces de encontrar una matriz positiva definida $P$ que satisface la \emph{ecuación algebraica de Riccati}
 \begin{equation}
 	A^TP + PA + Q - (PB + N)R^{-1}(B^TP + N^T) = 0,
 \end{equation}
 entonces
 \begin{theorem}
-	Si $A - BR^{-1}(B^TP+N^T)$ es una matriz de estabilidad. Entonces, la señal de entrada
+	Si $A - BR^{-1}(B^TP+N^T)$ es una matriz de estabilidad, entonces la señal de entrada
 	\begin{equation}
 	u(t) = -R^{-1}(B^TP+N^T) x(t),
 	\end{equation}
@@ -613,7 +613,7 @@ El siguiente algoritmo nos permite estabilizar un punto arbitrario $x^*$ del sis
 	\item Si $(A,C)$ no es observable pero sí detectable, entonces, calcula $L$ a través del sistema dual con el test de Lyapunov para la estabilización como en (\ref{eq: K}). Recuerda, que entonces $L = K^T$.
 	\item \label{step} Si el par $(A,B)$ es controlable, entonces podemos calcular $K$ de tal manera que $(A-BK)$ sea una matriz estable. Por ejemplo, con el Teorema \ref{thm: ack}.
 	\item Si $(A,B)$ no es controlable, pero estabilizable. Entonces calcula $K$ a través del test de Lyapunov para la estabilización como en (\ref{eq: K}).
-	\item Felicidades! Escoge\footnote{Recuerda que nos referimos muchas veces a $u(t)$ como la entrada al sistema lti, para el sistema lineal no olvides que es $u(t) = u^*(t) + \delta u(t)$, i.e., para el sistema no lineal tendríamos que $u(t) = u^* -K\delta x$.}  $u(t) = -Kx(t)$ o $u(t) = -K\hat x(t)$ si has necesitado de un estimador.
+	\item ¡Felicidades! Escoge\footnote{Recuerda que nos referimos muchas veces a $u(t)$ como la entrada al sistema lti, para el sistema lineal no olvides que es $u(t) = u^*(t) + \delta u(t)$, i.e., para el sistema no lineal tendríamos que $u(t) = u^* -K\delta x$.}  $u(t) = -Kx(t)$ o $u(t) = -K\hat x(t)$ si has necesitado de un estimador.
 	\item Por último recuerda que el controlador ha sido diseñado para un sistema no lineal. Por lo que existe una región dada en (\ref{eq: Bregion}) que garantiza la convergencia. Fuera de ahí, no podemos decir nada con seguridad.
 \end{enumerate}
 
@@ -685,7 +685,7 @@ cuya dinámica viene dada por
 	\dot e_i(t) = y_2(t) - y_d + e_i(0), \quad e_i(0)\in\mathbb{R}^l,
 	\label{eq: dei}
 \end{equation}
-donde $e_i(0)$ por conveniencia tenemos la libertad de igualarla a cero. Observa que cuando $y_2 = y_d$, entonces (\ref{eq: ei}) es cero, i.e., la señal $e_i(t)$ está en equilibrio. Vamos a apilar las señales $x$ y $e_i$ y analizar su dinámica.
+donde, por conveniencia, tenemos la libertad de fijar $e_i(0)$ a cero. Observa que cuando $y_2 = y_d$, entonces (\ref{eq: ei}) es cero, i.e., la señal $e_i(t)$ está en equilibrio. Vamos a apilar las señales $x$ y $e_i$ y analizar su dinámica.
 \begin{equation}
 	\begin{bmatrix}\dot x \\ \dot e_i\end{bmatrix} = \begin{bmatrix}A & 0 \\ C_2 & 0\end{bmatrix}\begin{bmatrix}x \\ e_i\end{bmatrix} + \begin{bmatrix}B \\ 0 \end{bmatrix} u + \begin{bmatrix}0 \\ -I\end{bmatrix} y_d.
 	\label{eq: xei}
@@ -786,5 +786,3 @@ Se deja como ejercicio comprobar que si tratamos de controlar solo la posición 
 
 
  
-
-

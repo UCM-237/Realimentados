@@ -1,8 +1,8 @@
 \chapter{Introducción al control óptimo}
 \section{El Regulador Cuadrático Lineal (LQR)}
-En los capítulos anteriores hemos visto como es posible estabilizar un sistema controlable mediante realimentación de estados. Para ello es suficiente, definir una entrada $u = -Kx$ tal que el sistema en lazo cerrado $\dot x = (A-BK)x$ cumpla que $(A-BK)$ tiene todos sus autovalores en el semiplano complejo negativo. Esto nos da ---en principio--- una gran libertad para elegir la ganancia de realimentacion $K$. Debemos valorar, sin embargo, cual es el comportamiento que deseamos para el sistema realimentado. Si elegimos una ganancia $K$ que coloque los autovalores del sistema muy a la izquierda en el plano complejo, el sistema convergerá muy rápido, pero exigirá un gran esfuerzo de control. Más aún, si pensamos en sistemas reales, tenemos que contar con sus límites físicos para asegurarnos que el sistema puede responder sin llegar a la saturación o, lo que es peor, romperse. En el otro extremo, si situamos los polos muy cerca del eje imaginario, el sistema tardará mucho en estabilizarse e incluso es posible que se desestabilice, debido a las perturbaciones y errores propios de cualquier sistema real.
+En los capítulos anteriores hemos visto cómo es posible estabilizar un sistema controlable mediante realimentación de estados. Para ello es suficiente definir una entrada $u = -Kx$ tal que el sistema en lazo cerrado $\dot x = (A-BK)x$ cumpla que $(A-BK)$ tiene todos sus autovalores en el semiplano complejo negativo. Esto nos da ---en principio--- una gran libertad para elegir la ganancia de realimentación $K$. Debemos valorar, sin embargo, cuál es el comportamiento que deseamos para el sistema realimentado. Si elegimos una ganancia $K$ que coloque los autovalores del sistema muy a la izquierda en el plano complejo, el sistema convergerá muy rápido, pero exigirá un gran esfuerzo de control. Más aún, si pensamos en sistemas reales, tenemos que contar con sus límites físicos para asegurarnos que el sistema puede responder sin llegar a la saturación o, lo que es peor, romperse. En el otro extremo, si situamos los polos muy cerca del eje imaginario, el sistema tardará mucho en estabilizarse e incluso es posible que se desestabilice, debido a las perturbaciones y errores propios de cualquier sistema real.
 
-El Regulador Cuadrático Lineal, \emph{Linear Cuadratic Regulator (LQR)}, ofrece un posible método para ajustar la realimentación de un sistema lineal de acuerdo a unos criterios de optimización. El problema se puede describir de la siguiente manera:
+El Regulador Cuadrático Lineal, \emph{Linear Quadratic Regulator (LQR)}, ofrece un posible método para ajustar la realimentación de un sistema lineal de acuerdo con unos criterios de optimización. El problema se puede describir de la siguiente manera:
 
 Dado un sistema LTI
 \begin{equation*}
@@ -23,7 +23,7 @@ con lo que le ha \emph{costado} al sistema llegar al equilibrio y al término,
 \begin{equation*}
 \int_0^{\infty}u(t)^TRu(t)\ dt,
 \end{equation*} 
-con el esfuerzo de control. El objetivo de criterio empleado en LQR es tratar de minimizar ambos términos, pero como se trata de objetivos contrapuestos, la solución deberá llevarnos a una situación de equilibrio. Las matrices $Q$ y $R$ permiten equalizar dicho equilibrio: Si  $R$ es mucho más grade que $Q$, la manera más efectiva de hacer $J_{LQR}$ pequeño, es emplear una señal de control pequeña a cambio de obtener una salida larga. Sin, por el contrario hacemos $Q$ mucho mayor que $R$, acortaremos la salida a cambio de hacer más grande la señal de control. Por último el término cruzado, $x(t)^TNu(t)$ permite generalizar la forma cuadrática del criterio de optimización, no es infrecuente que se tome $N=0$. 
+con el esfuerzo de control. El objetivo del criterio empleado en LQR es tratar de minimizar ambos términos, pero como se trata de objetivos contrapuestos, la solución deberá llevarnos a una situación de equilibrio. Las matrices $Q$ y $R$ permiten ajustar el equilibrio entre ambos objetivos: si $R$ es mucho más grande que $Q$, la manera más efectiva de hacer $J_{LQR}$ pequeño es emplear una señal de control pequeña a cambio de obtener una salida larga. Si, por el contrario, hacemos $Q$ mucho mayor que $R$, acortaremos la salida a cambio de hacer más grande la señal de control. Por último, el término cruzado $x(t)^TNu(t)$ permite generalizar la forma cuadrática del criterio de optimización; no es infrecuente que se tome $N=0$.
 
 Una forma alternativa de describir el problema LQR es añadir una salida extra $z(t)$ al sistema, que nos permita diseñar los parámetros que queremos optimizar,
 \begin{align*} 
@@ -137,25 +137,24 @@ Para que $J_{LQR}$ tomara la forma de la ecuación (\ref{eq:jmin}) con,
 \Lambda(x,u) = (u^T+x^TK^T)R(u+Kx),
 \end{equation*} 
 
-Que alcanza un mínimo igual a cero para $u(t) = -Kx$.  Pero esto es equivalente a construir un sistema de control por realimentación de estados con ganancia $K = R^{-1}(B^TP+N^T$,
+Que alcanza un mínimo igual a cero para $u(t) = -Kx$. Pero esto es equivalente a construir un sistema de control por realimentación de estados con ganancia $K = R^{-1}(B^TP+N^T)$,
 \begin{equation}
-\dot x = \left((A-R^{-1}(B^TP+N^T)\right)x
+\dot x = \left(A-BR^{-1}(B^TP+N^T)\right)x
 \end{equation}
 
-La ecuación (\ref{eq:ricatti}), recibe el nombre de ecuación de algebraica de Ricatti (ARE). Podemos resumir lo que hemos visto a lo largo de este capitulo en el siguiente 
+La ecuación (\ref{eq:ricatti}) recibe el nombre de ecuación algebraica de Riccati (ARE). Podemos resumir lo que hemos visto a lo largo de este capítulo en el siguiente
 
 \begin{theorem}
-Supongamos que existe una solución $P$ a la ecuación algebraica de Ricatti (\ref{eq:ricatti}) para la cual se cumple que $A-R^{-1}(B^TP+N^T$ es una matriz Hurwitz. Entonces la ley de control,
+Supongamos que existe una solución $P$ a la ecuación algebraica de Riccati (\ref{eq:ricatti}) para la cual se cumple que $A-BR^{-1}(B^TP+N^T)$ es una matriz de Hurwitz. Entonces la ley de control,
 \begin{equation*}
-u(t) = -Kx(t),\; \forall t \geq 0,; K:=R^{-1}(B^TP+NT)
+u(t) = -Kx(t),\; \forall t \geq 0;\quad K:=R^{-1}(B^TP+N^T)
 \end{equation*}
-Minimiza el criterio LQR expresado en la ecuación (\ref{eq:lqr})
+minimiza el criterio LQR expresado en la ecuación (\ref{eq:lqr}).
 \qed
 \end{theorem}
 
-Añadiremos, sin demostración que para que la ecuación de Ricatti tenga una solución adecuada, es preciso que el par $(A,B)$ sea estabilizable y que el par $(A-BR^{-1}N^T,Q-NR^{-1}N^T)$ sea detectable. La primera condición es razonable, solo si el sistema es estabilizable se puede conseguir que $\lim_{t\rightarrow \infty} x(t)= 0$, condición necesaria para que exista el invariante de realimentación $H(x(\cdot),u(\cdot))$.  La segunda condición se ve más clara si consideramos la forma particular de $J_{LQR}$ definida en la ecuación \ref{eq:lqr2}. Recordad que en este caso,
+Añadiremos, sin demostración, que para que la ecuación de Riccati tenga una solución adecuada es preciso que el par $(A,B)$ sea estabilizable y que el par $(A-BR^{-1}N^T,Q-NR^{-1}N^T)$ sea detectable. La primera condición es razonable: solo si el sistema es estabilizable se puede conseguir que $\lim_{t\rightarrow \infty} x(t)= 0$, condición necesaria para que exista el invariante de realimentación $H(x(\cdot),u(\cdot))$. La segunda condición se ve más clara si consideramos la forma particular de $J_{LQR}$ definida en la ecuación \ref{eq:lqr2}. Recordad que en este caso,
 \begin{equation*}
  Q = G^T\bar{Q}G,\ R = H^T\bar{Q}H + \rho\bar{R}, \ N = G^T\bar{Q}H 
 \end{equation*}   
 Supongamos el caso en que  $N = 0$, el par detectable debe ser entonces $(A,Q) = (A,G^T\bar{Q}G)$. Como $\bar{Q} \succ 0$, este criterio es equivalente a que el par $(A,G)$ sea detectable. Pero este criterio resulta también bastante razonable, ya que estamos tratando de optimizar la salida $z$ del sistema. 
-

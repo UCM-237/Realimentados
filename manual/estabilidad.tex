@@ -1,5 +1,5 @@
 \chapter{Comportamiento dinámico y estabilidad}\label{lyapunov}
-El concepto de estabilidad y su análisis constituye unos de los aspectos claves para el estudio de los sistemas dinámicos. La estabilidad de un sistema esta estrechamente relacionada con su comportamiento dinámico y puede definirse de diversas maneras. En este capítulo nos centraremos en el análisis de los llamados puntos de equilibrio de un sistema y los estudiaremos de acuerdo con el concepto de estabilidad de Lyapunov. Además, incidiremos en otros aspectos de la estabilidad de los sistemas tales como la existencia de ciclos límite o el movimiento nominal. Empecemos pues por enunciar algunas definiciones de estabilidad.
+El concepto de estabilidad y su análisis constituyen aspectos clave para el estudio de los sistemas dinámicos. La estabilidad de un sistema está estrechamente relacionada con su comportamiento dinámico y puede definirse de diversas maneras. En este capítulo nos centraremos en el análisis de los llamados puntos de equilibrio de un sistema y los estudiaremos de acuerdo con el concepto de estabilidad de Lyapunov. Además, incidiremos en otros aspectos de la estabilidad de los sistemas tales como la existencia de ciclos límite o el movimiento nominal. Empecemos pues por enunciar algunas definiciones de estabilidad.
 
 
 
@@ -232,6 +232,34 @@ V(x(t)) = V(x(0)) + \int_0^t \dot V(x(\tau))d\tau \leq V(x(0)) -\gamma t
 \end{equation*}
 Pero la expresión a la derecha del menor o igual, terminará por hacerse negativa, por lo que $c$ no puede ser mayor que 0.
 \end{proof}
+La construcción de los conjuntos usados en la demostración se resume en la figura \ref{fig: lyap_subnivel}: una bola pequeña queda dentro de un conjunto de nivel de $V$, que a su vez queda dentro de $B_r$. Como $\dot V \leq 0$, las trayectorias que empiezan en $\Omega_\beta$ no pueden cruzar su frontera hacia fuera.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=stealth]
+\fill[blue!4] (0,0) circle (2.5);
+\draw[thick] (0,0) circle (2.5);
+\node[blue!60!black] at (2.12,1.35) {$B_r$};
+\fill[green!10] (0,0) ellipse (1.65 and 1.25);
+\draw[thick,green!50!black] (0,0) ellipse (1.65 and 1.25);
+\node[green!40!black] at (1.1,1.05) {$\Omega_\beta$};
+\fill[orange!18] (0,0) circle (0.52);
+\draw[thick,orange!75!black] (0,0) circle (0.52);
+\node[orange!70!black] at (-0.75,-0.55) {$B_\delta$};
+\draw[->] (-2.8,0) -- (2.8,0) node[right] {$x_1$};
+\draw[->] (0,-2.8) -- (0,2.8) node[above] {$x_2$};
+\draw[->,very thick,red!70!black]
+  (1.15,0.1) .. controls (1.45,0.85) and (0.45,1.15) .. (-0.35,0.9)
+  .. controls (-1.25,0.5) and (-1.1,-0.65) .. (-0.35,-0.75)
+  .. controls (0.35,-0.7) and (0.5,-0.15) .. (0.15,0.12);
+\fill (1.15,0.1) circle (1.5pt);
+\node[above right] at (1.15,0.1) {$x(0)$};
+\node[below right] at (0.25,-0.2) {$x(t)$};
+\fill (0,0) circle (1.5pt);
+\node[above left] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{Construcción de una región invariante en la demostración del teorema de Lyapunov. Esquema no dibujado a escala.}
+\label{fig: lyap_subnivel}
+\end{figure}
 Algunas observaciones:
 \begin{itemize}
 \item Una función continua y diferenciable $V(x)$ que cumple las condiciones \ref{eq: lyap1} y \ref{eq: lyap2} recibe el nombre de función de Lyapunov.
@@ -322,16 +350,16 @@ Si tomamos un intervalo $D=\left\{x \in \mathbb{R}^2 \ | \ |x_1|<\pi \right\}$, 
 
 
 \subsection{Estabilidad asintótica global.}
-El teorema \ref{thm: lyap1}, establece la estabilidad asintótica del origen de coordenadas, para un sistema, en un entorno local incluido en $D$, si $\dot V(x) < 0.$.  Una pregunta inmediata que podemos plantearnos es, a qué distancia puede estar del origen una trayectoria sin dejar de ser asintóticamente estable. Es decir, que la trayectoria se aproxime al origen cuando $t$ tiende a $\infty$. Esto nos lleva a la definición de la región de atracción de un punto de equilibrio, en particular, del origen.
+El teorema \ref{thm: lyap1} establece la estabilidad asintótica del origen de coordenadas para un sistema en un entorno local incluido en $D$, si $\dot V(x) < 0$. Una pregunta inmediata que podemos plantearnos es a qué distancia puede estar del origen una trayectoria sin dejar de ser asintóticamente estable. Es decir, que la trayectoria se aproxime al origen cuando $t$ tiende a $\infty$. Esto nos lleva a la definición de la región de atracción de un punto de equilibrio, en particular, del origen.
 \begin{definition}[Dominio de atracción.]
-Sea $\phi(t;x)$ la solución de el sistema (\ref{eq: aut}) con condición inicial $x$ en el instante $t=0$ y supongamos además que el sistema tiene un punto de equilibrio asintóticamente estable, $\overline x$. Se define como región de estabilidad asintótica, dominio de atracción o cuenca de atracción de dicho punto al conjunto de todos los puntos $\{x\}$ tales que,
+Sea $\phi(t;x)$ la solución del sistema (\ref{eq: aut}) con condición inicial $x$ en el instante $t=0$ y supongamos además que el sistema tiene un punto de equilibrio asintóticamente estable, $\overline x$. Se define como región de estabilidad asintótica, dominio de atracción o cuenca de atracción de dicho punto al conjunto de todos los puntos $\{x\}$ tales que,
 \begin{equation}
 \lim_{t \to \infty} \phi(t;x) = \overline x
 \end{equation}
 \qed
 \end{definition}
 
-Determinar con exactitud la cuenca de atracción de un sistema puede resultar una tarea muy difícil o incluso imposible. Sin embargo el teorema de Lyapunov nos permite obtener una aproximación de la región de estabilidad asintótica; si tenemos una función de Lyapunov que cumple con las condiciones de estabilidad asintótica en un dominio $D$, y si $\Omega_c =\{x \in \mathbb{R}^n \vert V(x) \leq C\}$ Esta acotada e incluida en $D$,  Entonces toda trayectoria que empieza en $\Omega_c$ permanece en $\Omega_c$ y, además se acerca al origen asintóticamente. Por tanto, podemos considerar $\Omega_c$ como una estima de la cuenca de atracción. Por supuesto, dicha estima puede resultar muy conservadora y, por  tanto, puede ser mucho menor que la cuenca de atracción real.
+Determinar con exactitud la cuenca de atracción de un sistema puede resultar una tarea muy difícil o incluso imposible. Sin embargo, el teorema de Lyapunov nos permite obtener una aproximación de la región de estabilidad asintótica; si tenemos una función de Lyapunov que cumple con las condiciones de estabilidad asintótica en un dominio $D$, y si $\Omega_c =\{x \in \mathbb{R}^n \vert V(x) \leq C\}$ está acotada e incluida en $D$, entonces toda trayectoria que empieza en $\Omega_c$ permanece en $\Omega_c$ y, además, se acerca al origen asintóticamente. Por tanto, podemos considerar $\Omega_c$ como una estima de la cuenca de atracción. Por supuesto, dicha estima puede resultar muy conservadora y, por tanto, puede ser mucho menor que la cuenca de atracción real.
 
 Una segunda pregunta interesante sería determinar bajo qué condiciones un punto de equilibrio es \emph{asintóticamente estable de forma global}. Es decir: cuándo la cuenca de atracción de un punto de equilibrio asintóticamente estable es todo $\mathbb{R}^n$.  Para ello necesitamos imponer en primer lugar que el dominio en que se cumplen las condiciones de la función $V(x)$ sea $D=\mathbb{R}^n$. Además, hay que imponer que   $V(x)$ sea una función no acotada radialmente: $V(x) \to \infty$ cuando $\|x\| \to \infty$.
 
@@ -366,17 +394,47 @@ Es importante remarcar la importancia de que $V(x)$ sea una función no acotada 
 \begin{equation*}
 V(x) = \frac{x_1^2}{x_1^2+1}+x_2^2
 \end{equation*}
- La función cumple que $V(0) = 0$ y $V(x) >0\ \forall x>0$. Sin embargo, es fácil ver que, si nos alejamos del origen a lo largo del eje$(x_1,0)$,
+ La función cumple que $V(0) = 0$ y $V(x) >0\ \forall x\neq 0$. Sin embargo, es fácil ver que, si nos alejamos del origen a lo largo del eje $(x_1,0)$,
  \begin{equation}
  \lim_{x1\to\infty,x2=0} \frac{x_1^2}{x_1^2+1}+x_2^2 = 1
  \end{equation}
- Por tanto, como muestra la figura \ref{fig: radunb}, es imposible encontrar una curva de nivel cerrada, para la que $V(x) >1$, y por tanto no podemos emplear la función fuera de la bola $B_r(x)\ \vert\ , \|x\| \leq 1$.
+ Por tanto, como muestra la figura \ref{fig: radunb}, es imposible encontrar una curva de nivel cerrada para la que $V(x) >1$ y, por tanto, no podemos emplear la función fuera de la bola $B_r(x)\ \vert\ , \|x\| \leq 1$.
  
 \subsection{Interpretación geométrica del teorema de Lyapunov.}
 \begin{figure}
-\subfigure[Función $V(x) = x_1^2+x_2^2$.]{
-\includegraphics[scale=0.3]{lyapunov_v.eps}}
-\subfigure[Curvas de nivel de $V(x) = x_1^2+x_2^2$, gradiente $\nabla V(x)$ (flechas azules) y valor de $\dot x = f(x)$ en un punto (flecha roja).]{\includegraphics[scale=0.25]{lyapunov_nivel.eps}}
+\centering
+\begin{tikzpicture}[scale=0.9,>=stealth]
+\begin{scope}[xshift=-3.5cm]
+\draw[->] (-2.15,0) -- (2.15,0) node[right] {$x_1$};
+\draw[->] (0,-0.25) -- (0,2.55) node[above] {$V(x)$};
+\draw[blue!35!black] (0,0.05) ellipse (0.38 and 0.13);
+\draw[blue!45!black] (0,0.32) ellipse (0.72 and 0.25);
+\draw[blue!55!black] (0,0.76) ellipse (1.12 and 0.39);
+\draw[blue!65!black] (0,1.35) ellipse (1.55 and 0.54);
+\draw[gray!65] (0,0.05) .. controls (0.45,0.1) and (0.9,0.5) .. (1.55,1.35);
+\draw[gray!65] (0,0.05) .. controls (-0.45,0.1) and (-0.9,0.5) .. (-1.55,1.35);
+\draw[gray!65] (0,0.05) .. controls (0.05,0.45) and (0.75,0.85) .. (1.55,1.35);
+\draw[gray!65] (0,0.05) .. controls (-0.05,0.45) and (-0.75,0.85) .. (-1.55,1.35);
+\node at (0,0.05) [below right] {$V(0)=0$};
+\node[blue!60!black] at (1.22,1.65) {$V$ creciente};
+\node[align=center] at (0,-2.15) {\small (a) Función candidata positiva};
+\end{scope}
+\begin{scope}[xshift=3.5cm]
+\draw[->] (-2.15,0) -- (2.15,0) node[right] {$x_1$};
+\draw[->] (0,-2.1) -- (0,2.1) node[above] {$x_2$};
+\draw[blue!45] (0,0) circle (0.55);
+\draw[blue!45] (0,0) circle (1.1);
+\draw[blue!45] (0,0) circle (1.65);
+\node[blue!60!black] at (-1.35,1.05) {$V=c$};
+\draw[->,red!70!black,thick] (1.1,0.65) -- (0.78,0.8)
+  node[above left] {$f(x)$};
+\draw[->,blue!70!black,thick] (1.1,0.65) -- (1.55,0.92)
+  node[above right] {$\nabla V(x)$};
+\fill (1.1,0.65) circle (1.6pt);
+\node[below] at (1.1,0.58) {$x$};
+\node[align=center] at (0,-2.65) {\small (b) $\dot V(x)=\nabla V(x)\cdot f(x)<0$};
+\end{scope}
+\end{tikzpicture}
 \caption{Interpretación geométrica de las condiciones de Lyapunov.}
 \label{fig: lyap}
 \end{figure}
@@ -431,12 +489,12 @@ Sea $x(t)$ una solución de \ref{eq: aut} que comienza en $\Omega$,  Puesto que 
 L^+ \subset M \subset E \subset \Omega 
 \end{equation*} 
 
-Como $x(t)$ está acotada, x(t) se aproxima a a $L^+$ cuando $t\to \infty$ (lema \ref{lem: L+}), y por tanto, $x(t)$ se aproxima a $M$ cuando $t\to \infty$. 
+Como $x(t)$ está acotada, $x(t)$ se aproxima a $L^+$ cuando $t\to \infty$ (lema \ref{lem: L+}), y por tanto, $x(t)$ se aproxima a $M$ cuando $t\to \infty$.
 \end{proof}
 
 El teorema \ref{thm: LS} se conoce con el nombre de Teorema de LaSalle. Es interesante hacer notar que el teorema no exige, como en el caso del teorema de Lyapunov que la función $V(x)$ sea definida positiva. Si imponemos esta condición, podemos obtener dos modificaciones del teorema de LaSalle que nos permiten determinar la estabilidad asintótica de un sistema.
 
-\begin{corollary}[Teorema de Barbashim-Krasovskii  I \protect\footnote{Hay tres teoremas debidos a los mismos autores, todos ellos relacionados con estabilidad asintótica. Los dos que se definen aquí, fueron demostrados por sus autores con anterioridad al teorema de LaSalle. Después de la demostración de éste último, quedaron como simples corolarios}]
+\begin{corollary}[Teorema de Barbashin-Krasovskii  I \protect\footnote{Hay tres teoremas debidos a los mismos autores, todos ellos relacionados con estabilidad asintótica. Los dos que se definen aquí fueron demostrados por sus autores con anterioridad al teorema de LaSalle. Después de la demostración de este último, quedaron como simples corolarios}]
 Sea $x=0$ un punto de equilibrio asintóticamente estable para el sistema \ref{eq: aut}. Sea $V:D\to 	\mathbb{R}$ una función continua, diferenciable, definida positiva en el dominio $D$, que contiene al origen $x=0$, tal que $\dot V(x) \leq 0$ en $D$. Sea el conjunto $S=\{ x \in D\ |\ \dot V(x) = 0 \}$ y supongamos que no hay ninguna solución que pueda permanecer en $S$, excepto la solución trivial $x(t)\equiv 0$. Entonces el origen es asintóticamente estable.
 \qed
 \end{corollary}

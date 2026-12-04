@@ -3,7 +3,7 @@
 \section{Sistemas en el espacio de estados}
 Nos vamos a centrar en sistemas que puedan ser descritos por características cuantificables. A estas características las vamos a llamar {\bf variables de estado}, como por ejemplo, una temperatura, una velocidad, o un voltaje. Si estas variables de estado dependen del tiempo, entonces, llamamos {\bf señal} a la sucesión de valores de las variables de estado en el tiempo. Uno podría interaccionar con el sistema a través de una {\bf entrada} cuantificable, y a su vez medir información del sistema a través de una {\bf salida} cuantificable.
 
-Vamos a definir $x(t)\in\mathbb{R}^n$, $y(t)\in\mathbb{R}^m$ y $u(t)\in\mathbb{R}^k$ respectivamente, como el vector apilado de variables estados, la salida, y la entrada a un sistema $\Sigma$. En particular, variables de estado, entradas y salidas son señales, e.g., $x :[0,\infty) \to \mathbb{R}^n$.
+Vamos a definir $x(t)\in\mathbb{R}^n$, $y(t)\in\mathbb{R}^m$ y $u(t)\in\mathbb{R}^k$, respectivamente, como el vector apilado de variables de estado, la salida y la entrada de un sistema $\Sigma$. En particular, variables de estado, entradas y salidas son señales, e.g., $x :[0,\infty) \to \mathbb{R}^n$.
 
 El sistema $\Sigma$ es un modelo que predice el valor de las variables de estado y la salida a lo largo del tiempo. Esta predicción incorpora la interacción de la entrada con los estados y la salida. En particular, vamos a emplear ecuaciones diferenciales como herramienta para predecir la evolución en el tiempo de los estados del sistema $\Sigma$ como se muestra a continuación
 \begin{equation}
@@ -49,7 +49,7 @@ f(x)=0
 
 Los puntos de equilibrio juegan un papel muy importante en el estudio de los sistemas dinámicos, como tendremos ocasión de ver más adelante.
 
-Un caso particular de sistema dinámicos los constituyen los sistemas lineales. Para ellos la ecuación \ref{eq: sigma} toma la forma,
+Los sistemas lineales constituyen un caso particular de los sistemas dinámicos. Para ellos la ecuación \ref{eq: sigma} toma la forma:
 \begin{equation}
 	\Sigma := \begin{cases}
 		\dot x(t) =& A(t)x(t)+B(t)u(t) \\ y(t) =& C(t)x(t)+D(t)u(t)
@@ -59,7 +59,7 @@ Un caso particular de sistema dinámicos los constituyen los sistemas lineales. 
 
 En el capítulo 3 se estudiarán en detalle los sistemas lineales, cuyas propiedades permiten emplear herramientas de análisis precisas y potentes para su estudio y caracterización. En el caso del resto de los sistemas, es decir todos aquellos que son no-lineales, el análisis resulta más complejo.
 
-Una primera aproximación al estudio de los sistemas no-lineales es linealizarlos en torno a un punto de trabajo y estudiar el sistema lineal resultante. Esta aproximación es muy valiosa, como  veremos en la sección (\ref{sec: linear}), sin embargo, solo es válida en las proximidades del punto de trabajo. Por tanto no es posible predecir a partir de ella el comportamiento del sistema cuando nos alejamos de dicho punto. Por otro lado, los sistemas no-lineales presentan una dinámica mucho mas rica, con fenómenos que no se dan en los sistemas lineales y que no pueden describirse con un modelo linealizado del sistema no-lineal. Algunos de éstos fenómenos son:
+Una primera aproximación al estudio de los sistemas no-lineales es linealizarlos en torno a un punto de trabajo y estudiar el sistema lineal resultante. Esta aproximación es muy valiosa, como veremos en la sección (\ref{sec: linear}); sin embargo, solo es válida en las proximidades del punto de trabajo. Por tanto, no es posible predecir a partir de ella el comportamiento del sistema cuando nos alejamos de dicho punto. Por otro lado, los sistemas no-lineales presentan una dinámica mucho más rica, con fenómenos que no se dan en los sistemas lineales y que no pueden describirse con un modelo linealizado del sistema no-lineal. Algunos de estos fenómenos son:
 
 \paragraph{Múltiples puntos de equilibrio aislados.} Para un sistema lineal solo es posible encontrar un punto de equilibrio o una región continua de ellos (rectas, planos, etc).  Un sistema lineal es asintóticamente estable cuando, partiendo de valores iniciales arbitrarios, sus variables de estado se aproximan al punto de equilibrio con el tiempo. 
 
@@ -133,7 +133,7 @@ x := \begin{bmatrix}\theta \\ \dot\theta \end{bmatrix},
 \end{equation}
 y dado que mediante el torque $T$ es como interactuamos con el sistema, escogemos como entrada $u(t) = T(t)$.
 
-Ahora estamos listos para construir las funciones $f$ and $g$ en (\ref{eq: sigma}) para el péndulo invertido. Atención a que $f$ y $g$ solo toma como argumentos los vectores de estados $x$ y de entradas $u$. En el lado izquierdo de (\ref{eq: sigma}) tenemos la derivada temporal de $x(t)$, por lo que
+Ahora estamos listos para construir las funciones $f$ y $g$ en (\ref{eq: sigma}) para el péndulo invertido. Atención a que $f$ y $g$ solo toman como argumentos los vectores de estado $x$ y de entrada $u$. En el lado izquierdo de (\ref{eq: sigma}) tenemos la derivada temporal de $x(t)$, por lo que
 
 \begin{equation}
 	\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\theta \\ \dot\theta \end{bmatrix}\right) = f(x(t), u(t)) = \begin{bmatrix}f_1(x(t), u(t)) \\ f_2(x(t), u(t))\end{bmatrix}, \label{eq: fn}
@@ -286,7 +286,7 @@ Dado un punto inicial $x(0)$, podemos predecir o calcular numéricamente $x(t)$.
 		\item Define el paso de tiempo $\Delta T$
 		\item Define $x = x(0)$
 		\item Define $y = g(x,u)$
-		\item Registra $x$ and $y$, para poder procesarlos después si fuera necesario
+		\item Registra $x$ e $y$ para poder procesarlos después si fuera necesario
 		\item Define $t = 0$
 		\item Define un tiempo final $t^*$
 		\item Mientras $t \leq t^*$ entonces:
@@ -303,10 +303,10 @@ Dado un punto inicial $x(0)$, podemos predecir o calcular numéricamente $x(t)$.
 
 Este algoritmo rinde bien cuando $\Delta T$ es suficientemente pequeño en función de como de rápido varíe $f$ en el tiempo. Por ahora hemos considerado $u=0$, es decir, no hay control o interacción alguna con el sistema.
 
-Existen, métodos más robustos para obtener la solución numérica de un sistema. Entre ellos, destacan los métodos de Runge-Kutta, y en particular, el uso de los llamados 'pares encajados' de dichos métodos. Describir los detalles de cálculo de dichos métodos queda fuera del alcance de estas notas. Hay muchos paquetes de software como Matlab o Python que incluyen funciones que implementan dichos métodos. En  el apéndice \ref{apend1}. Se incluyen códigos de Matlab con ejemplos y explicaciones de como construirlos.
+Existen métodos más robustos para obtener la solución numérica de un sistema. Entre ellos destacan los métodos de Runge-Kutta y, en particular, el uso de los llamados 'pares encajados' de dichos métodos. Describir los detalles de cálculo de dichos métodos queda fuera del alcance de estas notas. Hay muchos paquetes de software como Matlab o Python que incluyen funciones que implementan dichos métodos. En el apéndice \ref{apend1} se incluyen códigos de Matlab con ejemplos y explicaciones de cómo construirlos.
 
 \section{Sistemas autónomos de segundo orden}
-Los sistema autónomos de segundo orden, son especialmente atractivos para el estudio de los fenómenos no lineales porque sus soluciones se pueden representar fácilmente en el llamado plano de fases.
+Los sistemas autónomos de segundo orden son especialmente atractivos para el estudio de los fenómenos no lineales porque sus soluciones se pueden representar fácilmente en el llamado plano de fases.
 En general, podemos definir un sistema autónomo de segundo orden a partir de dos ecuaciones escalares, una para la derivada temporal de cada estado,
 \begin{align}
 \dot x_1 &= f_1(x_1,x_2) \label{eq: sysa1}\\
@@ -425,7 +425,7 @@ Tomando como partida las ecuaciones (\ref{eq: sysa1}) - (\ref{eq: sysa2}), y sup
 	\end{bmatrix} \right |_{x=x^*} \quad
 \end{align}
 
-El comportamiento del sistema original, en la proximidades del punto de equilibrio $x^*$, es comparable al del sistema $\delta \dot x(t) = A\delta x(t)$ en torno al origen. Se trata de un sistema autónomo lineal e invariante en el tiempo (lti), cuya solución es,
+El comportamiento del sistema original en las proximidades del punto de equilibrio $x^*$ es comparable al del sistema $\delta \dot x(t) = A\delta x(t)$ en torno al origen. Se trata de un sistema autónomo lineal e invariante en el tiempo (lti), cuya solución es:
 
 \begin{equation}
 \delta x(t) = P\exp(J_rt)P^{-1}\delta x_0 
@@ -455,7 +455,7 @@ e^{\lambda_1t} &0 \\
 
 
 
-Tenemos entonces tres posibilidades distintas. Si los dos autovalores son negativos, ambas exponenciales tienden a cero cuando el tiempos tiende a infinito. Se dice entonces que el sistema es asintóticamente (exponencialmente) estable y el origen es un nodo estable. Si ambos autovalores son positivos, las soluciones tienden a infinito, el sistema es inestable y el origen es  inestable. Si uno de los autovalores es positivo y el otro negativo, es sistema resulta igualmente inestable, una solución tiende a cero y la otra a infinito. El origen es en este caso un punto de silla.
+Tenemos entonces tres posibilidades distintas. Si los dos autovalores son negativos, ambas exponenciales tienden a cero cuando el tiempo tiende a infinito. Se dice entonces que el sistema es asintóticamente (exponencialmente) estable y el origen es un nodo estable. Si ambos autovalores son positivos, las soluciones tienden a infinito, el sistema es inestable y el origen es inestable. Si uno de los autovalores es positivo y el otro negativo, el sistema resulta igualmente inestable: una solución tiende a cero y la otra a infinito. El origen es en este caso un punto de silla.
 
 El tercer caso mostrado en la ecuación \ref{eq:240} corresponde a un par de autovalores complejos conjugados,
 $\lambda_1 = \alpha + j \beta, \lambda_2 =\alpha -j\beta$.  Las soluciones tomarían la forma,

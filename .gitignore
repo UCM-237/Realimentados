@@ -30,3 +30,7 @@
 .DS_Store
 /manual/.DS_Store
 /practica_motor_nv/.vscode/settings.json
+*.fdb_latexmk
+*.fls
+*.ilg
+*.ind

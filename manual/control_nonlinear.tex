@@ -1,7 +1,7 @@
 \chapter[Diseño de controladores para s. en el espacio de estados]{Diseño de controladores para sistemas en el espacio de estados}\label{crlnolineal}
 
 \section{Seguidor de trayectorias deseadas}
-Considera un sistema autónomo con entrada $u$ como el descrito en las ecuaciones \ref{eq:6}, \ref{eq:7} Dada una señal deseada o trayectoria $x^*(t)\in\mathbb{R}^n$, nuestro objetivo es diseñar $u(t)\in\mathbb{R}^k$ tal que $x(t) \to x^*(t)$ para $t\to\infty$.
+Considera un sistema autónomo con entrada $u$ como el descrito en las ecuaciones \ref{eq:6} y \ref{eq:7}. Dada una señal deseada o trayectoria $x^*(t)\in\mathbb{R}^n$, nuestro objetivo es diseñar $u(t)\in\mathbb{R}^k$ tal que $x(t) \to x^*(t)$ para $t\to\infty$.
 
 Para ello vamos a construir la función de error
 \begin{equation}
@@ -33,7 +33,7 @@ donde $p,u\in\mathbb{R}^l$ son las \emph{posiciones} y las \emph{aceleraciones} 
 \end{cases}
 \end{equation}
 
-Definimos como trayectorias deseadas para seguir
+Definimos las siguientes trayectorias deseadas para seguir
 \begin{equation}
 	p^*(t) = f(t), \quad \dot p^*(t) = f'(t),
 \end{equation}
@@ -47,7 +47,7 @@ Vamos a construir las siguientes señales de error
 	V(e(t)) = \frac{1}{2}||e(t)||^2,
 	\label{eq: Ve}
 \end{equation}
-	en donde $e(t)\in\mathbb{R}^4$ hemos apilado $e_1$ y $e_2$. La derivada temporal de ($\ref{eq: Ve}$) satisface
+	en donde $e(t)\in\mathbb{R}^4$ hemos apilado $e_1$ y $e_2$. La derivada temporal de (\ref{eq: Ve}) satisface
 \begin{align}
 	\frac{\mathrm{d}V}{\mathrm{dt}} &= e^T\dot e = e_1^T\dot e_1 + e_2^T\dot e_2 =  e_1^T(\dot p - f'(t)) + e_2^T(u - f''(t)) \nonumber \\
 	&= e_1^Te_2 + e_2^T(u - f''(t))
@@ -61,7 +61,7 @@ nos lleva a
 	\begin{equation}
 \frac{\mathrm{d}V}{\mathrm{dt}} = -||e_2||^2 \leq 0.
 	\end{equation}
-	De hecho, la derivada temporal de $V(t)$ es cero sí y solo sí $e_2 = 0$. Por lo que para invocar al principio de invariance de LaSalle, debemos comprobar cual es el conjunto invariante más grande del sistema (autónomo) error $\dot e$ cuando $e_2 = 0$, esto es,
+	De hecho, la derivada temporal de $V(t)$ es cero si y solo si $e_2 = 0$. Por lo que, para invocar el principio de invarianza de LaSalle, debemos comprobar cuál es el conjunto invariante más grande del sistema (autónomo) error $\dot e$ cuando $e_2 = 0$, esto es,
 	\begin{equation}
 	\begin{cases}
 	\dot e_1 &= e_2 \\
@@ -81,7 +81,7 @@ Atención a que podemos considerar $\phi(p)$ como una señal de error, i.e., $e(
 	V(e(t),e_v(t)) = \frac{1}{2}e(t)^2 + \frac{1}{2}||\dot p(t) - \dot p^*(t)||^2,
 	\label{eq: Ve2}
 \end{equation}
-	cuya derivada temporal satisface (por ahora considera $\dot p^*(t) = 0$).
+	cuya derivada temporal satisface (por ahora, considera $\dot p^*(t) = 0$).
 	\begin{equation}
 		\frac{\mathrm{d}V}{\mathrm{dt}} = e\dot e + \dot p^T\ddot p = e \nabla\phi(p) \dot p + \dot p^T u,
 	\end{equation}
@@ -89,10 +89,9 @@ Atención a que podemos considerar $\phi(p)$ como una señal de error, i.e., $e(
 	\begin{equation}
 \frac{\mathrm{d}V}{\mathrm{dt}} = -||\dot p||^2 \leq 0,
 	\end{equation}
-y, similarmente a como hemos hecho en la sección anterior, por el principio de invarianza de LaSalle's concluimos que $e(t) \to 0$ cuando $t\to\infty$.
+y, de forma similar a como hemos hecho en la sección anterior, por el principio de invarianza de LaSalle concluimos que $e(t) \to 0$ cuando $t\to\infty$.
 
 \section*{Ejercicios}
 \begin{enumerate}
 \item Para que $\phi(p^*)$ sea un ciclo límite, la posición no solo ha de converger a ese camino, sino que ha de evolucionar en él en el tiempo. Para ello considera $\dot p^*(t) = \begin{bmatrix}0 & 1 \\ -1 & 0\end{bmatrix}\nabla\phi(p)^T$, y concluye que ahora $\phi(p^*)$ sí es un ciclo límite.
 \end{enumerate}
-

@@ -2,7 +2,7 @@
 
 \section{Mapas lineales}
 
-En este capítulo nos vamos a centrar en una clase de sistema llamado \emph{sistema linea en el espacio de estados}. Primero, necesitamos la noción de que es un \emph{mapa lineal}.
+En este capítulo nos vamos a centrar en una clase de sistemas denominada \emph{sistema lineal en el espacio de estados}. Primero, necesitamos la noción de qué es un \emph{mapa lineal}.
 
 \begin{definition} Considera un mapeado $H: V \to W$. Si $H$ preserva la operación suma y la multiplicación por un escalar, i.e.,
 \begin{align}
@@ -414,7 +414,7 @@ El sistema $\dot x(t) = Ax(t)$
 
 Comprobando las soluciones (\ref{eq: solx})-(\ref{eq: soly}), podemos decir que si $A$ tiene coeficientes constantes y $\dot x = Ax$ es asintóticamente estable, entonces $x(t) \to \int_{t_0}^t e^{A(t-\tau)}B(\tau)u(\tau)d\tau$ según $t\to\infty$. 
 
-\subsection{Estabilidad local de sistemas linearizados}
+\subsection{Estabilidad local de sistemas linealizados}
 Si $x(t)$ es asintóticamente (exponencialmente) estable en $\dot x(t) = Ax(t)$, entonces, existe una única $P$ que satisface la \emph{ecuación de Lyapunov}
 \begin{equation}
 A^TP + PA = -Q, \quad \forall Q \succ 0.
@@ -458,7 +458,7 @@ lo cual significa que existe una constante $c$ y una bola $\bar B$ alrededor de 
 \begin{equation}
 	||r(x)|| \leq c||\delta x||^2, \quad x\in\bar B.
 \end{equation}
-Si el sistema linearizado es exponencialmente estable, tenemos que
+Si el sistema linealizado es exponencialmente estable, tenemos que
 \begin{equation}
 A^TP + PA = -I.
 \end{equation}
@@ -608,7 +608,7 @@ donde
 \end{bmatrix}_{n\times (kn)},
 	\label{eq: conmat}
 \end{equation}
-es la llamada matrix de controlabilidad del sistema lti.
+es la llamada matriz de controlabilidad del sistema lti.
 \begin{remark}Observa que $\mathcal{C}[t_0,t_1]$ y $\mathcal{C}$  son diferentes objetos. El primero es un (sub)espacio, mientras que el segundo es una matriz.
 \end{remark}
 
@@ -736,18 +736,18 @@ la cual es una ecuación de Lyapunov. Por lo tanto, podemos concluir que $(A-BK)
 \end{equation}
 en el sistema lti estabilizable, entonces $x(t) \to 0$ exponencialmente rápido según $t\to\infty$.
 
-Encontrar la matrix $P$ en (\ref{eq: K}) requiere resolver la \emph{linear matrix inequality} (LMI) en (\ref{eq: lb}). Para ello existen herramientas numéricas \emph{LMI solvers} disponibles en Matlab o Python.
+Encontrar la matriz $P$ en (\ref{eq: K}) requiere resolver la \emph{linear matrix inequality} (LMI) en (\ref{eq: lb}). Para ello existen herramientas numéricas \emph{LMI solvers} disponibles en Matlab o Python.
 
-Si el sistema lti es controlable (recordemos que es más restrictivo que estabilizable), la matriz $K$ en (\ref{eq: kx}) puede explotar el Teorema \ref{thm: atbt}. Es decir, podemos encontrar una matriz $K$ tal que $(A-BK)$ tenga sus autovalores donde nosotros queramos por diseño. Por ejemplo, a través del Teorema de Ackermann.
+Si el sistema lti es controlable (recordemos que es más restrictivo que estabilizable), podemos aplicar el Teorema \ref{thm: atbt}. Es decir, podemos encontrar una matriz $K$ tal que $(A-BK)$ tenga sus autovalores donde nosotros queramos por diseño, por ejemplo, a través del Teorema de Ackermann.
 \begin{theorem}
 	\label{thm: ack}
 	Si el sistema lti es controlable, entonces $(A-BK)$ tiene como autovalores un conjunto deseado $\Lambda$ si
 	\begin{equation}
 		K = \begin{bmatrix}0 & \dots & 0 & 0 & 1\end{bmatrix}\mathcal{C}^{-1} \Delta(A),
 	\end{equation}
-	en donde $\mathcal{C}$ es la matrix de controlabilidad (\ref{eq: conmat}) y $\Delta$ es el polinomio característico que satisface $\Lambda$.
+	en donde $\mathcal{C}$ es la matriz de controlabilidad (\ref{eq: conmat}) y $\Delta$ es el polinomio característico que satisface $\Lambda$.
 \end{theorem}
-Obviamente, al requerir la inversa de la matriz de contolabilidad, se requiere por tanto que $\mathcal{C}$ sea de rango máximo. Es decir, el sistema lti ha de ser controlable para poder aplicar el Teorema \ref{thm: ack}.
+Obviamente, al requerir la inversa de la matriz de controlabilidad, se requiere por tanto que $\mathcal{C}$ sea de rango máximo. Es decir, el sistema lti ha de ser controlable para poder aplicar el Teorema \ref{thm: ack}.
 
 
 \section{Observabilidad en sistemas lti}
@@ -914,7 +914,7 @@ donde $Q = G^T\bar Q G$, $R = H^T\bar QH + \rho \bar R$, y $N = G^T\bar Q H$.
 
 Observa como $\bar Q$, $\bar R$ y $\rho$ determinan como de importante es el minimizar los elementos de $z$ y $u$.
 
-Si somos capaces de encontrar una matriz positiva definida $P$ tal que satisface la \emph{ecuación algebraica de Ricatti}
+Si somos capaces de encontrar una matriz positiva definida $P$ que satisface la \emph{ecuación algebraica de Riccati}
 \begin{equation}
 	A^TP + PA + Q - (PB + N)R^{-1}(B^TP + N^T) = 0,
 \end{equation}

@@ -1,5 +1,5 @@
 \appendix
-\chapter[Ejemplos de codigo de simulación]{Ejemplos de código en Matlab para la simulación de sistemas dinámicos}\label{apend1}
+\chapter[Ejemplos de código de simulación]{Ejemplos de código en MATLAB para la simulación de sistemas dinámicos}\label{apend1}
 
 \section[Código para el péndulo invertido]{Ejemplo de código para simular el péndulo invertido}\label{Apinv}
 Partimos de las ecuaciones del movimiento en variables de estado,
@@ -19,8 +19,8 @@ function xdot = pendulo_inv(t,x,m,l,g,b)
 % x((1,1) angulo de pendulo con la vertical (semieje positivo) (rad);
 % x(2,1) velocidad angular radianes por segundo;
 
-% Las variables t y x deben pasarse en el orden que aparecen en la cabecera
-% de la funcion: primero el tiempo y despues el vector de estados
+% Las variables t y x deben pasarse en el orden en que aparecen en la cabecera
+% de la función: primero el tiempo y después el vector de estados
 % Este orden es necesario para que el integrador de matlab encuentre las variables
 
 % parametros del sistema
@@ -55,17 +55,17 @@ tin = [0,15];
 % Definimos unas condiciones iniciales [x_1,x_2]
 x0 = [pi/3; 0]; %Siempre vector columna.
 
-% A continuacion llamamos a uno de los integradores de matlab, 
-% En este caso se trata del par encajado 
-% de ordenes 4 y 5 de Dormund and Price  (ver ayuda de matlab). 
+% A continuación llamamos a uno de los integradores de MATLAB.
+% En este caso se trata del par encajado
+% de órdenes 4 y 5 de Dormand-Prince (ver ayuda de MATLAB).
 % Es el par que emplearemos habitualmente para obtener soluciones
-% Atencion a la sintaxis: la funcion ode45 toma como primera variable
-% un handle @ a la funcion que se desea integrar. 
-% Delante de la funcion se indican entre parentesis y, por ese orden,
-% las variables t y x.  
-% El resto de los parametros se fijan a los valores definidos en el script.
-% ademas se pasa a la funcion ode45 el intervalo de tiempo
-% de integracion y las condiciones iniciales  
+% Atención a la sintaxis: la función ode45 toma como primera variable
+% un handle @ a la función que se desea integrar.
+% Delante de la función se indican entre paréntesis y, por ese orden,
+% las variables t y x.
+% El resto de los parámetros se fijan a los valores definidos en el script.
+% Además, se pasa a la función ode45 el intervalo de tiempo
+% de integración y las condiciones iniciales
 % pedimos a la funcion que nos devuelva los valores de tiempo (t) para 
 % los que ha calculado las soluciones
 % y una matriz (x) de dimensiones dim(t)  x dim(x) 
@@ -135,9 +135,9 @@ axis('equal')
 xlabel('$\theta$','interpreter','latex')
 ylabel('$\dot{\theta}$','interpreter','latex')
 
-% Obtencion del diagrama de fases.
-% Creamos un vector de valores de x1 y otro de x2 en la region de interes
-%(nomalmente una region que contenga puntos de equilibrio).
+% Obtención del diagrama de fases.
+% Creamos un vector de valores de x1 y otro de x2 en la región de interés
+% (normalmente una región que contenga puntos de equilibrio).
 % Se trata de crear un conjunto de condiciones iniciales.
 x1 = -3*pi/2:3*pi/6:3*pi/2;
 x2 = -3:0.6:3;
@@ -158,22 +158,22 @@ ylabel('$\dot{\theta}$','interpreter','latex')
 
 \end{lstlisting}
 
-\chapter[Cálculo simbolico]{Ejemplo de uso de cálculo simbólico en Matlab para el estudio de la estabilidad}
-Este ejemplo muestra el uso de los comandos más utilizados de matlab para apoyar el análisis de estabilidad de sistemas.
+\chapter[Cálculo simbólico]{Ejemplo de uso de cálculo simbólico en MATLAB para el estudio de la estabilidad}
+Este ejemplo muestra el uso de los comandos más utilizados de MATLAB para apoyar el análisis de estabilidad de sistemas.
 
 \begin{lstlisting}
 %creamos unas variables simbolicas
 
-syms x1 x2 real %real no es una variable. Sino que define x1 y x2 como
-                %variable reales. 
+syms x1 x2 real % real no es una variable, sino que define x1 y x2 como
+                % variables reales.
 syms s
 
 
 % definimos las ecuaciones del sistema
 f(1,1) =  x2
 f(2,1) = -x1 -x2 + x1*x2 
-%la funcion solve obtendra las soluciones de la ecuacion f(x1,x2) =(0,0) y
-%por tanto los puntos de equilibrio del sistema
+%la función solve obtendrá las soluciones de la ecuación f(x1,x2)=(0,0) y
+%por tanto, los puntos de equilibrio del sistema
 [X01 X02] = solve(f,x1,x2)
 X0 = [X01, X02]
 
@@ -183,24 +183,24 @@ J = jacobian(f,[x1 x2])
 % dichos puntos son precisamente los puntos de equilibrio. 
 
 % uso un bucle para obtener la matriz del sistema linealizado y los
-% autovalores en todos los puntos de equilibrio obtenidos. (en realidad en
-% este caso solo esta el x= (0,0)
+% autovalores en todos los puntos de equilibrio obtenidos (en realidad, en
+% este caso solo está el punto x=(0,0)).
 for i = 1:size(X0,1)
     Je = subs(J,{x1,x2},[X01(i),X02(i)])
     E = double(eig(Je))
     % En algunos casos, sobre todo si el sistema depende de parametros, es
-    % mas facil analizar la estabilidad a partir del polinomio carateristico
-    % de la matriz del sistema (Je) y emplear el metodo de Routh-Hurwitz
+    % más fácil analizar la estabilidad a partir del polinomio característico
+    % de la matriz del sistema (Je) y emplear el método de Routh-Hurwitz
     % para estudiar la estabilidad a partir de los coeficientes del
-    % polinomio caracteristico.
+    % polinomio característico.
     C = det(Je - s*eye(size(Je)))
 end
 
-% funcion de liapunov para el linealizado,
-% en este caso, solo hay un punto de equilibrio que es el origen. Podemos
-% obtener una funcion de Lyapunov para el sistema lineal,resolviendo la
-% ecuacion de lyapunov, obtenemos una funcion cuadratica V(x) = x'*P*x. 
-% Despues empleamos dicha funcion como candidata de Lyapunov para estudiar
+% función de Lyapunov para el linealizado,
+% en este caso, solo hay un punto de equilibrio, que es el origen. Podemos
+% obtener una función de Lyapunov para el sistema lineal, resolviendo la
+% ecuación de Lyapunov; obtenemos una función cuadrática V(x) = x'*P*x.
+% Después empleamos dicha función como candidata de Lyapunov para estudiar
 % el sistema no lineal
 P =lyap(double(Je'),[1 0;0 1])
 V = [x1 x2]*P*[x1;x2]

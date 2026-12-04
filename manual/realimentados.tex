@@ -80,7 +80,7 @@ Sistemas din\'amicos y realimentaci\'on}
 \vspace*{\fill}
 
 \includegraphics[scale=1]{by-sa.eps}\\
-El contenido de estos apuntes est\'e1 bajo licencia Creative Commons Atribution-ShareAlike 4.0\\
+El contenido de estos apuntes está bajo licencia Creative Commons Attribution-ShareAlike 4.0\\
 \href{http://creativecommons.org/licenses/by-sa/4.0/}{http://creativecommons.org/licenses/by-sa/4.0/}\\
 \copyright Juan Jim\'enez
 
@@ -102,11 +102,14 @@ El contenido de estos apuntes est\'e1 bajo licencia Creative Commons Atribution-
     numbers=left,%
     numberstyle={\tiny \color{black}},% size of the numbers
     numbersep=9pt, % this defines how far the numbers are from the text
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1,
     emph=[1]{for,end,break},emphstyle=[1]\color{red}, %some words to emphasise
     %emph=[2]{word1,word2}, emphstyle=[2]{style},    
 }
 \include{preface}
-\include{introduccion}
+%\include{introduccion}
 \include{modelado}
 \include{lineales}
 \include{realimentacion}
