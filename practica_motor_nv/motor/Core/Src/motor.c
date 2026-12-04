@@ -164,12 +164,15 @@ void Motor_update(void){
         if (u_real_volts > VMAX_DSP) u_real_volts = VMAX_DSP;
         if (u_real_volts < -VMAX_DSP) u_real_volts = -VMAX_DSP;
 
-        // D) Anti-Windup (Back-Calculation Corregido)
+        // D) Anti-Windup: exact integrator clamping (back-calculation con ka = ki).
+        //    Si la salida satura, se corrige la integral para que la ley de control
+        //    dé exactamente la tensión de saturación. Con Ki = 0 no hay acción
+        //    integral y no se corrige nada (evita dividir por cero).
         if (u_real_volts != u_ideal_volts) {
             if (motor.mode == Control_state_space) {
-                motor.x_integral_pos += (u_ideal_volts - u_real_volts) / Ki_pos_f32; 
+                if (Ki_pos_f32 != 0.0f) motor.x_integral_pos += (u_ideal_volts - u_real_volts) / Ki_pos_f32; 
             } else {
-                motor.x_integral_speed += (u_ideal_volts - u_real_volts) / Ki_vel_f32; 
+                if (Ki_vel_f32 != 0.0f) motor.x_integral_speed += (u_ideal_volts - u_real_volts) / Ki_vel_f32; 
             }
         }   
 

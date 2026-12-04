@@ -556,7 +556,7 @@ Es interesante señalar, que el estimador que estamos empleado, que se ha obteni
 \end{enumerate}
 Una vez calculado el valor del voltaje de entrada al motor, saturamos su valor a los límites físicos del voltaje suministrado por la fuente $[+12V,-12V]$. Para ello,creamos ua nueva variable \texttt{u\_real\_volts} que igualamos a \texttt{u\_ideal\_volts} si esta entre dichos límites o a la que asignamos valor 12 ó -12 si está fuera de ellos.
 
-Por último aplicamos una corrección de antiwindup a la contribución del término integral. Hay muchas formas de implementarlo. Aquí, henos obtado por un método que se conoce como  back calculation. La idea es hacer un corrección en la integral del error, de modo que se ajuste su valor al que habría tenido para dar el valor del voltaje máximo o mínimo posible. 
+Por último aplicamos una corrección de antiwindup a la contribución del término integral. Hay muchas formas de implementarlo. Aquí hemos optado por el método que en el guion se llama \emph{exact integrator clamping}, que es el caso particular del método conocido como \emph{back calculation} en que la constante de corrección es la propia ganancia integral, $k_a = k_i$. La idea es hacer una corrección en la integral del error, de modo que se ajuste su valor al que habría tenido para dar el valor del voltaje máximo o mínimo posible. Si la ganancia integral es cero, no hay acción integral y no se corrige nada; así se evita además dividir por cero. 
 
 Si nos fijamos en el cálculo de la entrada al sistema en función del error,
 \begin{equation*}
@@ -585,12 +585,12 @@ Tan solo nos queda enviar a los pines de la placa el valor de la señal de PWM y
 Si la salida es positiva, ponemos a uno el pin 3: \texttt{ HAL\_GPIO\_WritePin(GPIOB, GPIO\_PIN\_3, GPIO\_PIN\_SET)} y Enviamos el valor de la variable \texttt{salida} al comparador del TIMER 3 que es el que está controlando el tiempo que el pin A6 está en el valor alto. Si la salida es negativa, lo que hacemos es poner a cero el pin 3 y enviar al comparador el valor de salida cambiado de signo.
 
 \begin{lstlisting}[language=C, caption={Corrección antiwindup}, label=windup ] 
-// D) Anti-Windup (Back-Calculation Corregido)
+// D) Anti-Windup: exact integrator clamping (back-calculation con ka = ki)
         if (u_real_volts != u_ideal_volts) {
             if (motor.mode == Control_state_space) {
-                motor.x_integral_pos += (u_ideal_volts - u_real_volts) / Ki_pos_f32; 
+                if (Ki_pos_f32 != 0.0f) motor.x_integral_pos += (u_ideal_volts - u_real_volts) / Ki_pos_f32; 
             } else {
-                motor.x_integral_speed += (u_ideal_volts - u_real_volts) / Ki_vel_f32; 
+                if (Ki_vel_f32 != 0.0f) motor.x_integral_speed += (u_ideal_volts - u_real_volts) / Ki_vel_f32; 
             }
         }
 // E) Actualizar Observador: x_hat = Ad*x_hat + Bd*u_real + Lp*error_obs
