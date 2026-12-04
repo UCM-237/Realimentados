@@ -45,6 +45,7 @@ A continuación, se van creando tanto las variables necesarias para manipular lo
         \item \texttt{btn\_dir} Es un botón que permite alternar el sentido de giro del motor. Por defecto, el sentido de giro que aparece al arrancar el motor es \emph{sentido adelante}. Se corresponde con el giro del motor en sentido antihorario. Al pulsar esté botón cambia el sentido de giro, y también el texto que aparece escrito sobre él. Indicando el sentido de giro actual del motor.
         \item \texttt{btn\_record} Este botón activa/desactiva la grabación de datos en un fichero CSV
         \item \texttt{btn\_cero} Es un botón de reset, que para el motor, lo pasa a control manual y pone a cero todas las variables.
+        \item \texttt{lbl\_obs} Es una etiqueta que muestra la tensión aplicada al motor y el rozamiento de Coulomb estimado por el observador con rozamiento (ver el epílogo del guion).
     \end{enumerate}
     \item Se añade una segunda fila de \emph{gadgets} relacionados con el control del motor. Se describen de izquierda a derecha; ver figura \ref{figdb}
     \begin{enumerate}
@@ -54,19 +55,20 @@ A continuación, se van creando tanto las variables necesarias para manipular lo
         \item \texttt{spin\_speed} Análogo al spinbox descrito más arriba, solo que ahora permite ajustar el valor de la velocidad del motor. Se ha fijado un rango de velocidades $[-2000 2000]$ grados/s, que correspodería aproximadamente a cinco vueltas y media por segundo.
         \item \texttt{btn\_speed} Cuando se pulsa el motor acelera o decelera hasta alcanzar la consigna de velocidad fijada en \emph{consigna de velocidad}, spinbox anterior.
         \item \texttt{btn\_speed\_ss} Análogo al anterior, solo que ahora el control de velocidad se lleva a cabo empleando realimentación de estados estimados.   
+        \item \texttt{btn\_obs} Este botón alterna entre el observador lineal y el observador con rozamiento de Coulomb (ver el epílogo del guion). Envía el comando con \texttt{id = 8} y vale para los dos controladores por realimentación de estados. El texto del botón indica el observador activo.
     \end{enumerate}
     \item El siguiente paso es definir los eventos de los botones creados, es decir, asociar al pulsado de cada botón la función que ejecuta. Estas funciones son parte del objeto que estamos describiendo, pero no forman parte del constructor. Las describiremos más adelante indicando en la descripción cuál de los \emph{gadgets} que acabamos de describir, la activa.
     \item El último paso del constructor es definir un temporizador \texttt{timer = QtCore.QTimer()}, que utilizaremos para leer periodicamente los datos que llegan por el puerto serie. Este timer llamará cada 10ms a la función \texttt{read\:serial}, que describimos a continuación.
 \end{enumerate}
 
 \subsection{\texttt{read\_serial}}
-Esta función juega un papel central en el funcionamiento del panel de control. Su papel es leer la trama de 20 bytes enviada por el microcontrolador, e interpretar su contenido.
+Esta función juega un papel central en el funcionamiento del panel de control. Su papel es leer la trama de 28 bytes enviada por el microcontrolador, e interpretar su contenido.
 
 Hay que recordar que esta función es llamada por el timer que hemos creado en el constructor de \texttt{MotorDashBoard} cada 10 ms.
 
-Toda la función está contenida en un bucle while cuya condición de salida es una función del módulo serial que comprueba cuantos bytes quedan todavía en el buffer de entrada del puerto serie sin procesar, \texttt{in\_waiting >=20} Si hay al menos un paquete (20 bytes) entonces el bucle crea una bariable \texttt{paquete} en la que lee de golpe los primeros 20 bytes disponibles y los guarda e una variable llamada \texttt{paquete}
+Toda la función está contenida en un bucle while cuya condición de salida es una función del módulo serial que comprueba cuantos bytes quedan todavía en el buffer de entrada del puerto serie sin procesar, \texttt{in\_waiting >=28} Si hay al menos un paquete (28 bytes) entonces el bucle crea una bariable \texttt{paquete} en la que lee de golpe los primeros 28 bytes disponibles y los guarda e una variable llamada \texttt{paquete}
 
-En la siguiente línea se emplea una estructura \texttt{try/except} para examinar el contenido de paquete y procesarlo. El paso siguiente sería emplear el comando \texttt{struct.unpack('<iiiff', paquete)} Para 'desempaquetar paquete en las variables que debe contener: \texttt{id\_paquete, valor1, posicion, velocidad, velocidad\_est}, donde \texttt{'<iiiff'} es un parámetro de formato que especifica que la codificación de los datos es litleedian '<', que los primeros cuatro bytes representan un entero 'i' y lo mismo para los cuatro siguientes y los cuatro siguientes; mientras que el penúltimo y último grupo de cuatro bytes representan dos floats 'f'.
+En la siguiente línea se emplea una estructura \texttt{try/except} para examinar el contenido de paquete y procesarlo. El paso siguiente sería emplear el comando \texttt{struct.unpack('<iiiffff', paquete)} Para 'desempaquetar paquete en las variables que debe contener: \texttt{id\_paquete, valor1, posicion, velocidad, velocidad\_est, u\_aplicada, uc\_est}, donde \texttt{'<iiiffff'} es un parámetro de formato que especifica que la codificación de los datos es litleedian '<', que los primeros cuatro bytes representan un entero 'i' y lo mismo para los cuatro siguientes y los cuatro siguientes; mientras que los cuatro últimos grupos de cuatro bytes representan cuatro floats 'f'.
 
 
 \subsection{\texttt{send\_pwm}}

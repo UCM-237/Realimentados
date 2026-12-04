@@ -35,6 +35,8 @@ typedef struct {
   int32_t  posicion; //posición del encoder (solo se utiliza si el ID es 2)
   float32_t velocidad; //velocidad del motor
   float32_t velocidad_est; //velocidad estimada por el observador de espacio de estados
+  float32_t u_aplicada; //tensión aplicada al motor [V]
+  float32_t rozamiento_est; //rozamiento de Coulomb estimado por el observador [V]
 } DatosPck;
 typedef struct{
   uint32_t id; //ID para identificar el tipo de dato 1 para dirección, 2 para PWM)
@@ -146,7 +148,7 @@ int main(void)
       flag_boton_pulsado = 0; //Reiniciar el flag para esperar la próxima pulsación
       GPIO_PinState estado_dir = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_3);//Leer el estado actual del pin PB3 para determinar la dirección del motor
       //Crear un paquete de datos con el estado de la dirección del motor para enviar por UART       
-      DatosPck pktdir = {1,(uint32_t)estado_dir,0,0.0f}; //Crear un paquete de datos para enviar la dirección del motor
+      DatosPck pktdir = {1,(uint32_t)estado_dir,0,0.0f,0.0f,0.0f,0.0f}; //Crear un paquete de datos para enviar la dirección del motor
       HAL_UART_Transmit(&huart2, (uint8_t*)&pktdir, sizeof(pktdir), HAL_MAX_DELAY); //Enviar el paquete de datos por UART
     }
     
@@ -178,6 +180,8 @@ int main(void)
         } else {
           pck_envio.velocidad_est = 0.0f; 
         }
+        pck_envio.u_aplicada = motor.u_aplicada;
+        pck_envio.rozamiento_est = motor.uc_hat;
         
         // Solo disparamos el DMA si la UART no está ocupada enviando el paquete anterior.
         if (huart2.gState == HAL_UART_STATE_READY) {
@@ -580,6 +584,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         else if(rx_data.id == 7){
             motor.mode = Control_speed_state_space; 
             motor.setpoint_speed = (float32_t)rx_data.valor; 
+        }
+        // ID = 8: Selección del observador (0: lineal, 1: con rozamiento de Coulomb)
+        else if(rx_data.id == 8){
+            motor.observador_rozamiento = (rx_data.valor != 0);
         }
 
         // ¡CLAVE DMA!: Volvemos a armar la recepción usando DMA para el próximo comando

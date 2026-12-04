@@ -164,6 +164,8 @@ typedef struct {
   int32_t  posicion; //posicion del encoder (solo se utiliza si el ID es 2)
   float32_t velocidad; //velocidad del motor
   float32_t velocidad_est; //velocidad estimada por el observador de espacio de estados
+  float32_t u_aplicada; //tension aplicada al motor [V]
+  float32_t rozamiento_est; //rozamiento de Coulomb estimado por el observador [V]
 } DatosPck;
 
 typedef struct{
@@ -363,7 +365,7 @@ A continuación se incrementa el valor de \texttt{contador\_telemetría} en una 
 
 Los valores asignados a \texttt{pck\_envio} son: \texttt{id=2}, es decir, identificamos el paquete como un paquete de datos de telemétría (posición, velocidad, valores estimados). A continuación se difine el campo \texttt{tiempo\_ms} tomado la medida del reloj del sistema \texttt{HAL\_GetTick()}, el campo \texttt{posicion}, con el valor de la variable \texttt{motor.posicion\_actual}, un valor de la velocidad promedio de los últimos 100ms \texttt{velocidad = dispos\_tel*100}. Dado que el tiempo está medido en ms. mutiplicar la diferencia de posiciones por 100, nos daria el número de pasos (grados) avanzados por segundo.
 
-Si estamos controlando el motor empleando variables de estado estimadas, enviamos también el valor de la velocidad calculada por el estimador, \texttt{velocidad\_est = motor.x\_hat[1]} (ver descripción en la seccion \ref{motorc}). Si no estamos controlando mediante variables de estado estimadas, dejamos este último campo de la estructura \texttt{pck\_envio} a cero. 
+Si estamos controlando el motor empleando variables de estado estimadas, enviamos también el valor de la velocidad calculada por el estimador, \texttt{velocidad\_est = motor.x\_hat[1]} (ver descripción en la seccion \ref{motorc}). Si no estamos controlando mediante variables de estado estimadas, dejamos este campo de la estructura \texttt{pck\_envio} a cero. Los dos últimos campos se envían siempre. \texttt{u\_aplicada} es la tensión, en voltios, que se ha aplicado de verdad al motor, \texttt{motor.u\_aplicada}. \texttt{rozamiento\_est} es el rozamiento de Coulomb estimado por el observador con rozamiento, \texttt{motor.uc\_hat}, que se describe en el epílogo del guion. Con estos dos campos la estructura ocupa 28 bytes. 
 
 por último, comprobamos si el puerto serie está libre y emvíamos la estructura empleando un canal de DMA. Empleamos para ello el mismo método que empleamos para el envío del estado del botón de direccion; hacemos un casting de la estructura \texttt{pck\_envio} a bytes, pero ahora usamos la función específica para emplear UART a través de DMA. El tamaño ocupado en memoria al hacer el casting a bytes \texttt{uint8\_t*} será de 20 bytes: 4 bytes, del Id, 4 bytes del tiempo, 4 bytes de la posición, 4 bytes de la velocidad y 4 bytes de la velocidad estimada. Esta longitud fija de los mensajes, facilita su decodificación una vez recibidos en el lado del ordenador. El fragmento de código mostrado en el listado \ref{DMA} muestra el uso de esta función.
 
@@ -397,7 +399,8 @@ Es una función genérica común a todos los puerto series, por ello, lo primero
     \item \texttt{rx\_data.id == 4} Esta opción corresponde con el control en velocidad mediante el uso de un PID. El procedimiento es análogo al anterior: \texttt{motor.mode = Control\_speed} y \texttt{motor.setpoint\_speed = (float32\_t)rx\_data.value}
     \item \texttt{rx\_data.id == 5} Este modo corresponde a hacer un reset al motor. el resultado es que el motir se para y se resetean los valores de posición, velocidad, señal de PWM, consigna de posición, consigna de velocidad y estimadores de estados. también se resetean los valotres de los estados de los controladores PID.
     \item \texttt{rx\_data.id == 6} Este caso permite el control de posición del motor empleando para ello un observador de estados y control por realimentación de estados. En este caso el modo del motor se actualiza a \texttt{motor.mode = Control\_state\_space} y se fija la consigna de posición del motor \texttt{motor.setpoint\_position = rx\_data.valor}
-    \item \texttt{rx\_data.id == 7} El último de los casos ajusta el modo a control de velocidad empleando realimentación de estados y ajusta la consigna de velocidad al valor indicado \texttt{motor.mode = Control\_Speed\_state\_space} y se fija la consigna de posición del motor \texttt{motor.setpoint\_speed = (float32\_t)rx\_data.valor}
+    \item \texttt{rx\_data.id == 7} Este caso ajusta el modo a control de velocidad empleando realimentación de estados y ajusta la consigna de velocidad al valor indicado \texttt{motor.mode = Control\_Speed\_state\_space} y se fija la consigna de posición del motor \texttt{motor.setpoint\_speed = (float32\_t)rx\_data.valor}
+    \item \texttt{rx\_data.id == 8} El último de los casos no cambia el modo de control. Selecciona el observador que emplean los dos controladores por realimentación de estados: \texttt{motor.observador\_rozamiento = (rx\_data.valor != 0)}. Con valor 0 se usa el observador lineal de la Práctica 6 y con valor 1 el observador con rozamiento de Coulomb que se describe en el epílogo del guion.
 \end{enumerate}
 Una vez seleccionada la opción y realizados los ajustes se vuelve a llamar a la función \texttt{HAL\_UART\_Recive\_DMA} para que vuelva a armar la recepción a través de DMA.
 
@@ -453,6 +456,7 @@ En cuanto a la estructura se emplea para agrupar las variables necesarias así c
 \item Dos estructuras tipo \texttt{arm\_pid\_instance\_f32}. Estas estructuras sirve para guardar los valores asignados a las constantes proporcional, derivativa e integral de un PID. La primera la llamamos \texttt{pid\_position} Nos servirá para guardar los valores del PID cuando queremos realizar control en posición. La segunda la llamamos \texttt{pid\_speed} y tendrá identico uso pero ahora cuando queramos controlar la velocidad del motor.
 \item Variables necesarias para definir los estados del estimador \texttt{x\_hat[2]} un array de dos elementos para contener la posición estimada y la velocidad estimada.
 \item Dos variables de estado extra para implementar control integral: \texttt{x\_integral\_pos} para el error en la posición y \texttt{x\_integral\_speed} para el error en la velocidad.
+\item Tres variables para el observador con rozamiento de Coulomb (ver el epílogo del guion): \texttt{uc\_hat}, el rozamiento estimado en voltios; \texttt{u\_aplicada}, la tensión aplicada al motor en el último ciclo, y \texttt{observador\_rozamiento}, que vale 0 si se usa el observador lineal y 1 si se usa el observador con rozamiento.
 \item Tres variables más para almacenar el estado del motor: \texttt{posicion\_actual}, \texttt{posicion\_anterior} y \texttt{velocidad\_actual}.
 \item Dos variable más para almacenar los valores de consigna asignados a la posición \texttt{setpoint\_position} y \texttt{setpoint\_speed}
 \item Por último, una variable para guadar la señal de pwm que se enviará a la controladora del motor \texttt{pwm\_output}.
@@ -493,18 +497,28 @@ float32_t Kx_vel_f32[2] = {0.0f, 0.0f}; // Ganancia para control de velocidad
 float32_t Ki_pos_f32 = 0.0f; // Ganancia integral para control de posicion
 float32_t Ki_vel_f32 = 0.0f; // Ganancia integral para control de velocidad
 
-// Objetos (instancias) matrices de CMSIS-DSP
-arm_matrix_instance_f32 Ad_mat, Bd_mat, Cd_mat, Lp_mat, Kx_pos_mat, Kx_vel_mat;
-arm_matrix_instance_f32 x_hat_mat, y_hat_mat;
-arm_matrix_instance_f32 temp1_mat, temp2_mat, temp3_mat;
+// Observador con rozamiento de Coulomb (Epilogo del guion)
+#define UC_INICIAL 0.0f    // Uc identificado en lazo abierto [V]
+#define UC_MAX     3.0f    // Limite de seguridad de la estimacion de Uc [V]
+#define OMEGA_MIN  20.0f   // Por debajo de |w_est| se considera el motor parado [grados/s]
 
-float32_t y_hat_f32[1] = {0.0f}; 
-float32_t temp1_f32[2], temp2_f32[2], temp3_f32[2];
+float32_t Bdr_f32[2] = {0.0000f, 0.0000f}; // Matriz B del modelo con rozamiento
+float32_t Lr_f32[3]  = {0.0000f, 0.0000f, 0.0000f}; // Observador con rozamiento [theta, w, Uc]
+
+// Objetos (instancias) matrices de CMSIS-DSP
+arm_matrix_instance_f32 Ad_mat, Bd_mat, Bdr_mat, Cd_mat, Kx_pos_mat, Kx_vel_mat;
+arm_matrix_instance_f32 x_hat_mat, y_hat_mat;
+arm_matrix_instance_f32 temp1_mat, temp2_mat;
+
+float32_t y_hat_f32[1] = {0.0f};
+float32_t temp1_f32[2], temp2_f32[2];
 \end{lstlisting}
 
 A continuación se define la ganacia de la realimentación de estado $K$, de la que se definen dos versiones. La primera, \texttt{Kx\_pos}, para controlar el motor en posicion  y la segunda, \texttt{Kx\_vel} para controlar el motor en velocidad.  Se define tambien la ganancia correspondiente al estimador $L$. Además se definen dos ganacias \texttt{Ki\_pos} y \texttt{Ki\_vel} para añadir control integral al control en posición y al control en velocidad.
 
-Para conpletar las variables necesarias, se define tambien una variable de salidad para el estimador \texttt{y\_hat}, que se inicializa a cero y tres variables auxiliares \texttt{temp1\_f32, temp2\_f32, temp3\_f32}. Además, se definen 'objetos' matrices empleando los tipos propios de la librería CMSIS-DSP, de modo que hay una matriz CMSIS-DSP por cada una de las matrices definidas como arrays normales. Los nombres coinciden salvo por la terminación que ha pasado de ser f32 (float32) a mat.
+El último bloque del listado contiene los parámetros del observador con rozamiento de Coulomb, que se describe en el epílogo del guion: la matriz \texttt{Bdr\_f32} del modelo con rozamiento, la ganancia \texttt{Lr\_f32} del observador ampliado, de tres componentes, el valor inicial del rozamiento \texttt{UC\_INICIAL} y dos constantes fijas, \texttt{UC\_MAX} y \texttt{OMEGA\_MIN}. Las matrices $A_d$ y $C_d$ son las mismas para los dos observadores.
+
+Para conpletar las variables necesarias, se define tambien una variable de salidad para el estimador \texttt{y\_hat}, que se inicializa a cero y dos variables auxiliares \texttt{temp1\_f32, temp2\_f32}. Además, se definen 'objetos' matrices empleando los tipos propios de la librería CMSIS-DSP, de modo que hay una matriz CMSIS-DSP por cada una de las matrices definidas como arrays normales. Los nombres coinciden salvo por la terminación que ha pasado de ser f32 (float32) a mat.
 
 Nota importante: Todos los elementos de las matrices asi como las ganancias de los controles integrales tienen asignado valor cero. Es preciso darles valores adecuados para que los controladores funciones, compilar el proyecto y descargar el resultado en la placa.
 
@@ -542,7 +556,7 @@ La lógica empleada en el control variará dependiendo del modo \texttt{motor.mo
 
     Además se ha implementado un saturador por software de modo que si el valor de la salida es superior a 999 o inferior a -999, la salida se ajusta a dichos valores límite. El valor de la salida calculado, se guarda en la variable de estado del PDI \texttt{motor.pid\_position.state[2]}. Por último, para evitar cualquier oscilación debida a ruido si el error de posición leido es estrictamente cero, la salida se pone a cero.
     \item  \texttt{motor.mode == Control\_speed} El funcionamiento es idéntico al del caso anterior. Las dos diferencias principales son que el error en velocidad se calcula comparando la consigna de velocidad con el valor de la velocidad filtrado mediante el filtro de media móvil y que el primer parámetro que se pasa a la función \texttt{arm\_pid\_f32} es la dirección de \texttt{motor.pid\_speed}, que contiene los parámetros del controlado PID para la velocidad.
-    \item \texttt{motor.mode == Control\_state\_space || motor.mode == Control\_speed\_state\_space}\footnote{El sistema que estamos describiendo, basado en condicionales, para seleccionar el modo de control aplicado al motor es muy pobre. Será mejorado en futuras versiones del código.} Esta opción activa los sistemas de control basados en variable de estado; tanto el de posición como el de velocidad. Lo primero que se hace es obtenre el valor de las salidas estimadas: $\hat{y} = C_d\hat{x}$. Además se compara la posición actual medida que está disponible en \texttt{motor.posicion\_actual} con la posición estimada para obtener el error del observador. Y se crea una variable \texttt{u\_ideal\_volts} para la entrada ideal y un par de matrices \texttt{u\_Kx\_mat, u\_Kx\_f32} para guardar el valor de la entrada que debemos aplicar al motor. Se examina a continuación el modo exacto en que nos encontramos,
+    \item \texttt{motor.mode == Control\_state\_space || motor.mode == Control\_speed\_state\_space}\footnote{El sistema que estamos describiendo, basado en condicionales, para seleccionar el modo de control aplicado al motor es muy pobre. Será mejorado en futuras versiones del código.} Esta opción activa los sistemas de control basados en variable de estado; tanto el de posición como el de velocidad. Lo primero que se hace es obtenre el valor de las salidas estimadas: $\hat{y} = C_d\hat{x}$. La posición medida, disponible en \texttt{motor.posicion\_actual}, se guarda en \texttt{pos\_leida} para actualizar después el observador. Y se crea una variable \texttt{u\_ideal\_volts} para la entrada ideal y un par de matrices \texttt{u\_Kx\_mat, u\_Kx\_f32} para guardar el valor de la entrada que debemos aplicar al motor. Se examina a continuación el modo exacto en que nos encontramos,
     \begin{enumerate}
         \item \texttt{motor.mode == Control\_state\_space}. Estamos en un modo de control de posición. 
         
@@ -571,11 +585,13 @@ donde $\hat{x}$ representa los estados estimados y $\hat{y},\ y_r$ representa la
 
 Para ello, en primer lugar comprobamos si las entradas \texttt{u\_real\_volts} y \texttt{u\_ideal\_volts} no coinciden. Si es así, quiere decir que el valor ideal está fuera del rango de voltaje aplicable al motor. Comprobamos a continuación si estamos controlando posición o velocidad. y modificamos la componente de error integral del controlador correspondiente, tal y como se muestra en el fragmento de código del listado \ref{windup} (líneas 1-8)
 
-A continuación actualizamos la salida del observador, para poder emplearlo en el siguiente ciclo de control: $\hat{x}(n+1) = A_d\hat{x}(n) + B_du(n) +L(y-\hat{y})$.
+El siguiente paso es generar la variable salida calculando el valor de la señal de PWM correspondiente al valor en voltios de la variable \texttt{u\_real\_volts}. Para el caso en que se esté realizando control el posición calculamos si la posición del motor está en el límite de un grado respecto a la posición deseada en cuyo caso, paramos directamente el motor.
 
-Esta operación hay que hacerla por partes, tal y como se muestra en el listado de código \ref{windup} (líneas 9-15). En primer lugar calculamos el producto de $A_d$ por $\hat{x}$ y guardamos el resultado en la variable temporal \texttt{temp1\_mat}. Hacemos los mismo con $B_d$ y la entrada real que vamos aplicar al motor y guardamos el resultado en \texttt{temp2\_mat} y con $L$ y el error de estimación y guardamos el resultado en \texttt{temp3\_mat}. A continuación sumamos los tres resultados. la suma tambien debemos hacerla en dos pasos, ya que estamos empleando todo el tiempo las funciones de la libreria CMSIS-DSP.
+Por último actualizamos el observador, para poder emplearlo en el siguiente ciclo de control, llamando a la función \texttt{Observador\_update(pos\_leida, u)}. Se le pasa la tensión que se aplica de verdad al motor, $u = (\texttt{salida}/999)\cdot 12$, es decir, después de la banda muerta: si la salida se ha puesto a cero, el observador debe saber que el motor no ha recibido tensión. Si \texttt{motor.observador\_rozamiento} vale 0, la función aplica el observador lineal: $\hat{x}(n+1) = A_d\hat{x}(n) + B_du(n) +L(y-\hat{y})$.
 
-El último paso es generar la variable salida calculando el valor de la señal de PWM correspondiente al valor en voltios de la variable \texttt{u\_real\_volts}. Para el caso en que se esté realizando control el posición calculamos si l a posición del motor está en el límite de un grado respecto a la posición deseada en cuyo caso, paramos directamente el motor.
+Esta operación hay que hacerla por partes, tal y como se muestra en el listado de código \ref{observador}. En primer lugar calculamos el producto de $A_d$ por $\hat{x}$ y guardamos el resultado en la variable temporal \texttt{temp1\_mat}. Hacemos lo mismo con $B_d$ y la entrada real que se ha aplicado al motor y guardamos el resultado en \texttt{temp2\_mat}, y sumamos los dos resultados. Por último sumamos la corrección $L(y-\hat{y})$, componente a componente.
+
+Si \texttt{motor.observador\_rozamiento} vale 1, la función aplica el observador con rozamiento de Coulomb. Su funcionamiento se explica en el epílogo del guion.
 
 \item \texttt{else}. Si no estamos en ninguno de los modos anteriores, entonces es que estamos en modo manual, en cuyo caso, \texttt{salida = motor.pwm\_output}, damos a la salida el valor de la señal de PWM directamente contenido en el campo pwm\_out de la estructura motor.
 \end{enumerate}
@@ -593,12 +609,13 @@ Si la salida es positiva, ponemos a uno el pin 3: \texttt{ HAL\_GPIO\_WritePin(G
                 motor.x_integral_speed += (u_ideal_volts - u_real_volts) / Ki_vel_f32; 
             }
         }
-// E) Actualizar Observador: x_hat = Ad*x_hat + Bd*u_real + Lp*error_obs
-arm_mat_mult_f32(&Ad_mat, &x_hat_mat, &temp1_mat);         // temp1 = Ad * x_hat
-arm_mat_scale_f32(&Bd_mat, u_real_volts, &temp2_mat);      // temp2 = Bd * u_real
-arm_mat_scale_f32(&Lp_mat, error_obs, &temp3_mat);         // temp3 = Lp * error_obs
-        
-arm_mat_add_f32(&temp1_mat, &temp2_mat, &x_hat_mat);       // x_hat = temp1 + temp2
-arm_mat_add_f32(&x_hat_mat, &temp3_mat, &x_hat_mat);       // x_hat = x_hat + temp3
+\end{lstlisting}
 
+\begin{lstlisting}[language=C, caption={Actualización del observador lineal, dentro de \texttt{Observador\_update}}, label=observador ] 
+// x_hat = Ad*x_hat + Bd*u + Lp*error_obs
+arm_mat_mult_f32(&Ad_mat, &x_hat_mat, &temp1_mat);   // temp1 = Ad * x_hat
+arm_mat_scale_f32(&Bd_mat, u_volts, &temp2_mat);     // temp2 = Bd * u
+arm_mat_add_f32(&temp1_mat, &temp2_mat, &x_hat_mat); // x_hat = temp1 + temp2
+motor.x_hat[0] += Lp_f32[0] * error_obs;
+motor.x_hat[1] += Lp_f32[1] * error_obs;
 \end{lstlisting}

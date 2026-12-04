@@ -21,6 +21,9 @@ typedef struct{
     float32_t x_hat[2]; //Estado estimado [posición; velocidad]
     float32_t x_integral_pos; //Integral para control de posición
     float32_t x_integral_speed; //Integral para control de velocidad
+    float32_t uc_hat; //Rozamiento de Coulomb estimado por el observador [V]
+    float32_t u_aplicada; //Tensión aplicada al motor en el último ciclo [V]
+    uint8_t observador_rozamiento; //0: observador lineal, 1: observador con rozamiento de Coulomb
     //estado del motor
     int32_t posicion_actual;
     int32_t posicion_anterior;

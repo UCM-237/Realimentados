@@ -557,8 +557,9 @@ Inmediatamente debajo de las gráficas, aparecen dos filas de controles. La fila
 	\item Botón \emph{sentido}. Cuando se pulsa cambia el sentido de giro del motor. En la figura \ref{f18} El texto que aparece en el botón indica \emph{Sentido Adelante}. Corresponde a hacer girar el eje del motor en el sentido de las agujas del reloj. Si pulsáramos el botón, cambiaría el sentido de giro y en el botón aparcería el texto.  \emph{Sentido Atrás}. el botón es un \emph{toggle}, es decir, alterna entre los dos estados cada vez que se pulsa.
 	\item Botón \emph{grabación de datos} Este botón trabaja como un \emph{toggle}. Si se pulsa en el estado que muestra la figura \ref{f18} Comienza a tomar datos del movimiento del motor. Además, el texto del botón cambia a \emph{detener y guardar}. Si se vuelve a pulsar, los datos grabados se guardan en un fichero estándar csv. Que puede abrirse desde cualquier programa de hojas de cálculo. (Ver más adelante la descripción de los dados grabados)
 	\item Botón \emph{reset position}. Al pulsar el botón, el contador de pasos de encóder de la placa Nucleo se pone a cero, reseteando de este modo la posición del eje del motor.  
+	\item Indicador \emph{u, Uc est.} Muestra la tensión que se está aplicando al motor y el rozamiento de Coulomb estimado por el observador con rozamiento. Lo emplearemos en el epílogo.
 \end{enumerate}
-Para la fila inferior, podemos describir los siguientes seis controles,
+Para la fila inferior, podemos describir los siguientes siete controles,
 
 \begin{enumerate}
 	\item \emph{spinbox Consigna de posición}. Permite introducir mediante el teclado o el uso de las flechas una posición angular en grados deseada a la que queremos que se estabilice la posición del eje del motor. El valor por defecto es $0^o$.
@@ -567,6 +568,7 @@ Para la fila inferior, podemos describir los siguientes seis controles,
 	\item \emph{spinbox Consigna de velocidad}. Permite seleccionar un valor para la velocidad deseada de giro del motor de modo análogo al de los \emph{spinboxes} anteriormente descritos. La velocidad se define en grados por segundo.
 	\item Botón \emph{Enviar consigna de velocidad}. Al pulsarlo ajusta la velocidad del motor al valor indicado en el \emph{spinbox} anterior empleando control PID. No lo emplearemos en esta Práctica
 	\item Botón \emph{velocidad en espacio de estados} Al pulsarlo ajusta la velocidad del motor al valor indicado en el \emph{spinbox} anterior empleando control en variables de estados y un estimador de Luemberger.
+	\item Botón \emph{Observador}. Alterna entre el observador lineal, que es el que se emplea por defecto, y el observador con rozamiento de Coulomb que se describe en el epílogo. Vale para los dos controladores por realimentación de estados.
 \end{enumerate}
 
 Una nota final:  a veces, al abrir ejecutar \texttt{motor.py}, puede suceder que las gráficas se queden congeladas. Esto se debe en la mayoría de los casos a un error de sincronización del puerto serie. La solución habitual es sencillamente pulsar el botón negro de la placa, esto hace que se resetee y vuelva a funcionar normalmente.
@@ -599,18 +601,19 @@ La tabla \ref{tab:csv} muestra un ejemplo de la estructura del archivo generado.
 
 \begin{table}[h]
     \centering
-    \begin{tabular}{|c|c|c|c|c|}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|c|}
         \hline
-        \textbf{Tiempo (s)} & \textbf{PWM (con signo)} & \textbf{Posición (grados)} & \textbf{Velocidad (grados/s)} & \textbf{Vel\_Estimada (grados/s)} \\
+        \textbf{Tiempo (s)} & \textbf{PWM (con signo)} & \textbf{Posición (grados)} & \textbf{Velocidad (grados/s)} & \textbf{Vel\_Estimada (grados/s)} & \textbf{U aplicada (V)} & \textbf{Uc estimado (V)} \\
         \hline
-        1588.71 & 250 & 1 & 0.0 & 0.0 \\
-        1588.72 & 250 & 1 & 0.0 & 0.0 \\
-        1588.73 & 250 & 1 & 0.0 & 0.0 \\
-        1588.74 & 250 & 1 & 0.0 & 0.0 \\
-        1588.75 & 250 & 1 & 0.0 & 0.0 \\
-        ... & ... & ... & ... & ... \\
+        1588.71 & 250 & 1 & 0.0 & 0.0 & 3.0 & 0.0 \\
+        1588.72 & 250 & 1 & 0.0 & 0.0 & 3.0 & 0.0 \\
+        1588.73 & 250 & 1 & 0.0 & 0.0 & 3.0 & 0.0 \\
+        1588.74 & 250 & 1 & 0.0 & 0.0 & 3.0 & 0.0 \\
+        1588.75 & 250 & 1 & 0.0 & 0.0 & 3.0 & 0.0 \\
+        ... & ... & ... & ... & ... & ... & ... \\
         \hline
-    \end{tabular}
+    \end{tabular}}
     \caption{Estructura del registro de datos del motor (muestra de las primeras filas).}
     \label{tab:csv}
 \end{table}
@@ -1303,7 +1306,10 @@ $F_{int}$ y $G_{int}$ serán las matrices discretas ampliadas para incluir contr
 
 
 \section{Epílogo: La verdad (casi)toda la verdad y nada más que la verdad}
-En el proceso de diseño de nuestro controlador, hemos despreciado varios factores muy importantes. Vamos a analizar dos de ellos, empleando los modelos discretos de nuestro motor.
+En el proceso de diseño de nuestro controlador, hemos despreciado varios factores muy importantes. Vamos a analizar dos de ellos: la saturación de la tensión de entrada y el rozamiento seco.
+
+\subsection{La saturación de la entrada y el \emph{windup}}
+
 
 La figura \ref{fsepas} muestra la evolución del modelo discreto del motor con los controladores diseñadados. El motor se estabiliza rápidamente, en aproximadamente 0.5 s. Pero si nos fijamos en la velocidad, ha alcanzado un valor máximo próximo a las 3000 rpm. Además, si nos fijamos en la señak de control, su valor ha superado los 50 V.
 
@@ -1391,6 +1397,102 @@ De este modo, alteramos el valor de la variable de estado asociada al error inte
 \begin{enumerate}
 	\item Modifica el modelo discreto de motor para que incluya tanto la limitación de voltaje como el mecanismo de anti-Windup
 	\item Compara los resultados con los obtenidos con el motor real
+\end{enumerate}
+
+\subsection{El rozamiento seco y el observador}
+
+El segundo factor que hemos despreciado es el rozamiento. En el modelo del motor solo aparece un rozamiento viscoso, proporcional a la velocidad, que queda incluido en el polo $p$. Pero en el eje del motor y en la reductora hay también un rozamiento seco, o \emph{de Coulomb}: una fuerza de valor aproximadamente constante que se opone siempre al movimiento, sea cual sea la velocidad.
+
+\paragraph{Los síntomas}
+Si nos fijamos bien, el rozamiento seco ya ha dejado huella en las prácticas anteriores:
+\begin{enumerate}
+\item En la identificación del motor (Práctica 4), el valor de $k_e$ que se obtiene con cada ensayo no es constante: es más pequeño cuanto menor es la tensión aplicada. Al promediarlo, obtenemos un único valor que no es exacto para ninguna tensión.
+\item En el control por realimentación de estados (Práctica 6), la velocidad estimada por el observador no coincide con la velocidad medida. Por ejemplo, en un ensayo con una consigna de velocidad de 120 grados/s, la velocidad medida fue, efectivamente, de 120 grados/s, pero la estimada fue de unos 151 grados/s: un 26\,\% más. El control funciona, porque la acción integral emplea la velocidad medida, pero el observador se equivoca.
+\end{enumerate}
+
+\paragraph{Un modelo con rozamiento de Coulomb}
+Podemos expresar el rozamiento seco como una tensión $U_c$ que se ``pierde'' en vencerlo. El modelo del motor queda,
+\begin{equation}\label{eqcoulomb}
+\dot\theta = \omega, \qquad \dot\omega = -p\,\omega + k_e\left(V - U_c\,\mathrm{signo}(\omega)\right).
+\end{equation}
+
+En régimen permanente, $\dot\omega = 0$ y la velocidad es,
+\begin{equation}\label{eqwss}
+|\omega_{ss}| = \frac{k_e}{p}\left(|V| - U_c\right), \qquad |V| > U_c.
+\end{equation}
+Es decir, la velocidad en régimen permanente es una recta en función de la tensión, pero una recta que \emph{no pasa por el origen}. Con el modelo lineal que empleamos en la Práctica 4 suponíamos implícitamente que $U_c = 0$, es decir, que la recta pasaba por el origen. Para ajustarla a los datos, el modelo lineal tiene que emplear un valor de $k_e$ más pequeño, que subestima la velocidad a tensiones altas y la sobreestima a tensiones bajas.
+
+La figura \ref{froz} muestra el resultado de ajustar la ecuación \ref{eqwss} a los ensayos en lazo abierto de uno de los motores. Los puntos se alinean casi perfectamente en una recta que corta al eje de tensiones en $U_c \approx 0.74$ V. La pendiente da $k_e \approx 6130$ grados/(V\,s$^2$), mientras que la recta por el origen da $k_e \approx 5200$ grados/(V\,s$^2$). Como siempre, estos valores no tienen por qué coincidir con los de vuestro motor.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\textwidth]{rozamiento_ident.pdf}
+	\caption{Velocidad en régimen permanente frente a la tensión aplicada, en lazo abierto. La recta con rozamiento de Coulomb (ecuación \ref{eqwss}) se ajusta a los datos mucho mejor que el modelo lineal.}\label{froz}
+\end{figure}
+
+\paragraph{Por qué se equivoca el observador}
+El observador lineal emplea el modelo sin rozamiento seco, y solo se corrige con el error en la posición, $e = \theta - \hat\theta$. Supongamos que el motor gira a velocidad constante. Si el modelo predice una velocidad mayor que la real, la posición estimada tiende a adelantarse a la medida. Para compensarlo, el observador acaba trabajando con un error de posición constante, que corrige \emph{parte} de la velocidad estimada, pero no toda. Con los polos del observador en $-120$ y $-150$ se puede calcular que, en régimen permanente,
+\begin{equation*}
+\hat\omega \approx \frac{2}{3}\,\omega_{\text{modelo}} + \frac{1}{3}\,\omega_{\text{real}},
+\end{equation*}
+donde $\omega_{\text{modelo}}$ es la velocidad que predice el modelo lineal para la tensión aplicada. El observador se fía más del modelo que del encoder, y como el modelo está mal, la estimación está desviada. Cuanto más despacio gira el motor, mayor es el peso relativo del rozamiento y mayor es el error.
+
+\paragraph{La solución: estimar también el rozamiento}
+Mientras el motor gire en un mismo sentido, el término $-U_c\,\mathrm{signo}(\omega)$ de la ecuación \ref{eqcoulomb} es constante. Desde el punto de vista del modelo, es una \emph{perturbación constante en la entrada}, $d = -U_c\,\mathrm{signo}(\omega)$. Podemos añadir esa perturbación al observador como un estado más, que no cambia con el tiempo. El modelo discreto ampliado es,
+\begin{equation*}
+\begin{bmatrix} \mathbf{x}(n+1)\\ d(n+1) \end{bmatrix} =
+\underbrace{\begin{bmatrix} F_r & G_r\\ 0 & 1 \end{bmatrix}}_{F_o}
+\begin{bmatrix} \mathbf{x}(n)\\ d(n) \end{bmatrix} +
+\begin{bmatrix} G_r\\ 0 \end{bmatrix} u(n), \qquad
+y(n) = \underbrace{\begin{bmatrix} C & 0 \end{bmatrix}}_{C_o}\begin{bmatrix} \mathbf{x}(n)\\ d(n) \end{bmatrix},
+\end{equation*}
+donde $F_r$, $G_r$ son las matrices del modelo discreto calculadas con el nuevo valor de $k_e$. Como $F$ solo depende de $p$, $F_r$ coincide con la $F$ que ya teníamos. La ganancia del observador ampliado, $L_r = [l_1, l_2, l_3]^T$, se calcula exactamente igual que antes,
+\begin{equation*}
+L_r = \left(\text{acker}(F_o^T,C_o^T,[\Lambda_{o1},\Lambda_{o2},\Lambda_{o3}])\right)^T.
+\end{equation*}
+Para la posición y la velocidad podemos mantener los polos del observador lineal. El tercer polo, el del rozamiento, conviene que sea más lento (por ejemplo, $-20$), porque $U_c$ es constante y así filtramos mejor el ruido del encoder.
+
+Observad que este truco es el mismo que empleamos en el control integral. Allí añadíamos al controlador un estado, la integral del error, para rechazar perturbaciones constantes. Aquí añadimos al observador un estado, la perturbación, para estimarla.
+
+Queda un detalle: el signo. El rozamiento cambia de signo cuando cambia el sentido de giro, y una perturbación constante no puede hacer eso. La solución es estimar $U_c$, que no cambia, en lugar de $d$. Llamando $s = \mathrm{signo}(\hat\omega)$, como $d = -s\,U_c$ y $s = \pm 1$, la corrección del tercer estado, $d(n+1) = d(n) + l_3 e(n)$, se convierte en,
+\begin{equation*}
+U_c(n+1) = U_c(n) - s\,l_3\,e(n),
+\end{equation*}
+y la misma ganancia $L_r$ vale para los dos sentidos de giro.
+
+Por último, cuando el motor está parado no sabemos en qué sentido actúa el rozamiento. En ese caso empleamos el modelo de Karnopp: el rozamiento equilibra la tensión aplicada mientras esta no supere $U_c$, es decir, la tensión que se pierde es $\mathrm{sat}(u, \pm U_c)$. Además, con el motor parado no podemos saber cuánto vale $U_c$, así que su estimación se congela. El algoritmo completo, que se ejecuta cada milisegundo, es,
+\begin{verbatim}
+	e = theta_medida - theta_est
+	if    w_est >  OMEGA_MIN:  s = +1;  perdida = Uc
+	elif  w_est < -OMEGA_MIN:  s = -1;  perdida = -Uc
+	else:                      s =  0;  perdida = sat(u, -Uc, Uc)
+	x_est = Fr*x_est + Gr*(u - perdida) + [l1, l2]*e
+	if s != 0:
+		Uc = Uc - s*l3*e
+\end{verbatim}
+donde \texttt{OMEGA\_MIN} es una velocidad pequeña (20 grados/s en \texttt{motor.c}) por debajo de la cual consideramos que el motor está parado.
+
+La figura \ref{froz2} compara los dos observadores en simulación, con el controlador de velocidad de la Práctica 6 y un motor con rozamiento de Coulomb. El observador lineal se desvía en todas las consignas. El observador con rozamiento sigue a la velocidad real, y su estimación de $U_c$ converge en unas décimas de segundo partiendo de cero. En el motor real, con una consigna de 360 grados/s, el observador con rozamiento estimó una velocidad de entre 360,0 y 360,9 grados/s, frente a 360,0 grados/s medidos, y un rozamiento $\hat U_c = 0.736$ V, frente a los 0,743 V identificados en lazo abierto.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.75\textwidth]{rozamiento_obs_sim.pdf}
+	\caption{Simulación del control de velocidad por realimentación de estados con un motor con rozamiento de Coulomb. Arriba, con el observador lineal; en el centro, con el observador con rozamiento; abajo, estimación de $U_c$ partiendo de cero.}\label{froz2}
+\end{figure}
+
+El controlador no cambia: las ganancias $K$ y $k_i$ siguen siendo las calculadas con el modelo lineal. Lo único que mejora es la estimación de los estados. El código de \texttt{motor.c} contiene los dos observadores, y el botón \emph{Observador} de \texttt{Motor.py} permite elegir uno u otro mientras el motor está funcionando. La correspondencia entre las variables del código y las de esta sección es,
+
+\texttt{Bdr\_f32[2]} = $G_r$\\
+\texttt{Lr\_f32[3]} = $L_r$\\
+\texttt{UC\_INICIAL} = valor inicial de $\hat U_c$ (el obtenido en la identificación)\\
+
+\paragraph{Práctica 8 (opcional)}
+
+\begin{enumerate}
+	\item Con los datos de los ensayos en lazo abierto de la Práctica 4, calcula la velocidad en régimen permanente de cada ensayo y ajusta la recta de la ecuación \ref{eqwss}. Obtén $k_e$ y $U_c$ y compara $k_e$ con el valor que obtuviste en la Práctica 4.
+	\item Calcula las matrices del modelo discreto con el nuevo valor de $k_e$ y la ganancia $L_r$ del observador ampliado, con los polos $-120$, $-150$ y $-20$.
+	\item Añade el rozamiento de Coulomb al modelo discreto del motor y simula el control de velocidad con los dos observadores. Compara la velocidad estimada con la real.
+	\item Introduce en \texttt{motor.c} los valores de \texttt{Bdr\_f32}, \texttt{Lr\_f32} y \texttt{UC\_INICIAL}, compila y descarga el programa en la placa. Con el control de velocidad por realimentación de estados, compara los dos observadores a varias velocidades y en los dos sentidos de giro. Comprueba con los datos grabados (columnas \emph{U aplicada} y \emph{Uc estimado}) que se cumple la ecuación \ref{eqwss}.
 \end{enumerate}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

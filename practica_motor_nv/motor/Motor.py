@@ -95,6 +95,11 @@ class MotorDashboard(QtWidgets.QMainWindow):
         controls.addWidget(self.btn_dir)
         controls.addWidget(self.btn_record)
         controls.addWidget(self.btn_cero)
+
+        # Tensión aplicada y rozamiento de Coulomb estimado por el observador
+        self.lbl_obs = QtWidgets.QLabel("u = --- V   Uc est. = --- V")
+        self.lbl_obs.setStyleSheet("font-weight: Bold; padding: 10px;")
+        controls.addWidget(self.lbl_obs)
         layout.addLayout(controls)
 
         #Controles automáticos (PID y Espacio de Estados)
@@ -132,6 +137,12 @@ class MotorDashboard(QtWidgets.QMainWindow):
         auto_controls.addWidget(self.spin_speed)
         auto_controls.addWidget(self.btn_speed)
         auto_controls.addWidget(self.btn_speed_ss)
+
+        # Selección del observador de los controladores de espacio de estados
+        self.btn_obs = QtWidgets.QPushButton("Observador: lineal")
+        self.btn_obs.setCheckable(True)
+        self.btn_obs.setStyleSheet("font-weight: Bold; padding: 10px;")
+        auto_controls.addWidget(self.btn_obs)
         layout.addLayout(auto_controls)
 
         #Eventos de los botones
@@ -144,6 +155,7 @@ class MotorDashboard(QtWidgets.QMainWindow):
         self.bnt_pos_ss.clicked.connect(self.send_position_ss)
         self.btn_speed.clicked.connect(self.send_speed_setpoint)
         self.btn_speed_ss.clicked.connect(self.send_speed_ss)
+        self.btn_obs.toggled.connect(self.toggle_observer)
     
         # Temporizador
         self.timer = QtCore.QTimer()
@@ -152,12 +164,14 @@ class MotorDashboard(QtWidgets.QMainWindow):
         
 
     def read_serial(self):
-        # Ahora esperamos 20 bytes en lugar de 16
-        while self.serial_port.in_waiting >= 20:
-            paquete = self.serial_port.read(20)
+        # Paquete de 28 bytes (DatosPck en main.c)
+        while self.serial_port.in_waiting >= 28:
+            paquete = self.serial_port.read(28)
             try:
-                # Desempaquetar: ID(int), Tiempo(int), Pos(int), Vel(float), Vel_Est(float)
-                id_paquete, valor1, posicion, velocidad, velocidad_est = struct.unpack('<iiiff', paquete)
+                # Desempaquetar: ID(int), Tiempo(int), Pos(int), Vel(float), Vel_Est(float),
+                #                U aplicada(float, V), Uc estimado(float, V)
+                (id_paquete, valor1, posicion, velocidad, velocidad_est,
+                 u_aplicada, uc_est) = struct.unpack('<iiiffff', paquete)
                 
                 if id_paquete not in [1, 2]:
                     print(f"¡Desincronizado! ID recibido: {id_paquete}. Vaciando basura...")
@@ -171,6 +185,7 @@ class MotorDashboard(QtWidgets.QMainWindow):
                     self.position_buffer.append(posicion)
                     self.speed_buffer.append(velocidad)
                     self.speed_est_buffer.append(velocidad_est) # <--- GUARDAMOS EL NUEVO DATO
+                    self.lbl_obs.setText(f"u = {u_aplicada:5.2f} V   Uc est. = {uc_est:4.2f} V")
 
                     # Actualizar las gráficas
                     self.curve_pos.setData(list(self.time_buffer), list(self.position_buffer))
@@ -195,7 +210,8 @@ class MotorDashboard(QtWidgets.QMainWindow):
                     if self.is_recording:
                         pwm_con_signo = self.current_pwm if self.current_dir == 1 else -self.current_pwm
                         # Guardamos también la vel. estimada en el CSV
-                        self.recorded_data.append([round(tiempo, 4), pwm_con_signo, posicion, velocidad, velocidad_est]) 
+                        self.recorded_data.append([round(tiempo, 4), pwm_con_signo, posicion, velocidad, velocidad_est,
+                                                   round(u_aplicada, 4), round(uc_est, 4)])
                         
                 elif id_paquete == 1:  # Sincronización de dirección
                     self.sync_direction_ui(valor1)
@@ -236,6 +252,12 @@ class MotorDashboard(QtWidgets.QMainWindow):
         self.serial_port.write(paquete)
         print(f"Enviado setpoint velocidad (SS): {setpoint_speed}°/s")
     
+    def toggle_observer(self, con_rozamiento):
+        # ID=8: 0 = observador lineal (Práctica 6), 1 = observador con rozamiento de Coulomb (Epílogo)
+        paquete = struct.pack('<ii', 8, 1 if con_rozamiento else 0)
+        self.serial_port.write(paquete)
+        self.btn_obs.setText("Observador: con rozamiento" if con_rozamiento else "Observador: lineal")
+
     def toggle_direction(self):
         """cambia el sentido del motor y actualiza el botón"""
         if self.btn_dir.isChecked():
@@ -287,7 +309,8 @@ class MotorDashboard(QtWidgets.QMainWindow):
         with open(nombre, 'w', newline='') as f:
             writer = csv.writer(f)
             # Añadimos la columna al final
-            writer.writerow(["Tiempo (s)", "PWM (con signo)", "Posición (grados)","Velocidad (grados/s)", "Vel_Estimada (grados/s)"])
+            writer.writerow(["Tiempo (s)", "PWM (con signo)", "Posición (grados)","Velocidad (grados/s)", "Vel_Estimada (grados/s)",
+                             "U aplicada (V)", "Uc estimado (V)"])
             writer.writerows(self.recorded_data)
         print(f"Datos guardados en {nombre}")
 

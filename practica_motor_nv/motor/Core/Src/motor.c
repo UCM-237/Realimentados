@@ -26,13 +26,95 @@ float32_t Kx_vel_f32[2] = {0.0000f, 0.0000f}; // Ganancia para control de veloci
 float32_t Ki_pos_f32 = 0.0f; // Ganancia integral para control de posición
 float32_t Ki_vel_f32 = 0.0f; // Ganancia integral para control de velocidad
 
-// Objetos (instancias) matrices de CMSIS-DSP
-arm_matrix_instance_f32 Ad_mat, Bd_mat, Cd_mat, Lp_mat, Kx_pos_mat, Kx_vel_mat;
-arm_matrix_instance_f32 x_hat_mat, y_hat_mat;
-arm_matrix_instance_f32 temp1_mat, temp2_mat, temp3_mat;
+// -----------------------------------------------------------------
+// OBSERVADOR CON ROZAMIENTO DE COULOMB (Epílogo del guion, Práctica 8)
+//
+//   dθ/dt = ω
+//   dω/dt = -p·ω + Ke·(u - Uc·signo(ω))
+//
+// Estados del observador: posición, velocidad y Uc (estimado en línea;
+// UC_INICIAL es sólo su valor de partida). Ad y Cd son las mismas del
+// modelo lineal (sólo dependen de p). Se activa desde Motor.py (ID = 8).
+// -----------------------------------------------------------------
+#define UC_INICIAL 0.0f    // Uc identificado en lazo abierto [V]
+#define UC_MAX     3.0f    // Límite de seguridad de la estimación de Uc [V]
+#define OMEGA_MIN  20.0f   // Por debajo de |ω_est| se considera el motor parado [°/s]
 
-float32_t y_hat_f32[1] = {0.0f}; 
-float32_t temp1_f32[2], temp2_f32[2], temp3_f32[2];
+float32_t Bdr_f32[2] = {0.0000f, 0.0000f}; // Matriz B del modelo con rozamiento
+float32_t Lr_f32[3]  = {0.0000f, 0.0000f, 0.0000f}; // Observador con rozamiento [θ, ω, Uc]
+
+// Objetos (instancias) matrices de CMSIS-DSP
+arm_matrix_instance_f32 Ad_mat, Bd_mat, Bdr_mat, Cd_mat, Kx_pos_mat, Kx_vel_mat;
+arm_matrix_instance_f32 x_hat_mat, y_hat_mat;
+arm_matrix_instance_f32 temp1_mat, temp2_mat;
+
+float32_t y_hat_f32[1] = {0.0f};
+float32_t temp1_f32[2], temp2_f32[2];
+
+
+// =================================================================
+// OBSERVADORES
+// =================================================================
+// pos_leida : posición medida por el encoder [grados]
+// u_volts   : tensión que se ha aplicado de verdad al motor en este ciclo [V]
+//
+// 1) Observador lineal (Práctica 6):
+//      x(k+1) = Ad·x(k) + Bd·u + Lp·e,          e = θ_medida - θ_estimada
+//
+// 2) Observador con rozamiento (Epílogo). Con el sentido de giro s = signo(ω)
+//    fijo, el rozamiento es una perturbación constante a la entrada, d = -s·Uc:
+//      x(k+1)  = Ad·x(k) + Bdr·(u - s·Uc) + Lr[0..1]·e
+//      Uc(k+1) = Uc(k) - s·Lr[2]·e
+//    Lr se diseña una sola vez para d; el factor s hace que valga para los dos
+//    sentidos de giro. Si el motor está parado (|ω_est| < OMEGA_MIN) el sentido
+//    no se conoce: el rozamiento estático equilibra la tensión hasta Uc
+//    (modelo de Karnopp, F = sat(u, ±Uc)) y la estimación de Uc se congela.
+static void Observador_update(float32_t pos_leida, float32_t u_volts){
+    float32_t error_obs = pos_leida - motor.x_hat[0];
+
+    if (!motor.observador_rozamiento){
+        // x_hat = Ad*x_hat + Bd*u + Lp*error_obs
+        arm_mat_mult_f32(&Ad_mat, &x_hat_mat, &temp1_mat);   // temp1 = Ad * x_hat
+        arm_mat_scale_f32(&Bd_mat, u_volts, &temp2_mat);     // temp2 = Bd * u
+        arm_mat_add_f32(&temp1_mat, &temp2_mat, &x_hat_mat); // x_hat = temp1 + temp2
+        motor.x_hat[0] += Lp_f32[0] * error_obs;
+        motor.x_hat[1] += Lp_f32[1] * error_obs;
+        return;
+    }
+
+    float32_t vel_estimada = motor.x_hat[1];
+    float32_t s;            // sentido de giro: +1, -1 ó 0 (parado)
+    float32_t rozamiento;   // tensión que se lleva el rozamiento [V]
+
+    if (vel_estimada > OMEGA_MIN){
+        s = 1.0f;
+        rozamiento = motor.uc_hat;
+    }
+    else if (vel_estimada < -OMEGA_MIN){
+        s = -1.0f;
+        rozamiento = -motor.uc_hat;
+    }
+    else{
+        s = 0.0f;
+        rozamiento = u_volts;
+        if (rozamiento >  motor.uc_hat) rozamiento =  motor.uc_hat;
+        if (rozamiento < -motor.uc_hat) rozamiento = -motor.uc_hat;
+    }
+
+    // x_hat = Ad*x_hat + Bdr*(u - rozamiento) + Lr[0..1]*error_obs
+    arm_mat_mult_f32(&Ad_mat, &x_hat_mat, &temp1_mat);              // temp1 = Ad * x_hat
+    arm_mat_scale_f32(&Bdr_mat, u_volts - rozamiento, &temp2_mat);  // temp2 = Bdr * u_efectiva
+    arm_mat_add_f32(&temp1_mat, &temp2_mat, &x_hat_mat);            // x_hat = temp1 + temp2
+    motor.x_hat[0] += Lr_f32[0] * error_obs;
+    motor.x_hat[1] += Lr_f32[1] * error_obs;
+
+    // Uc sólo se corrige en movimiento (parado no es observable)
+    if (s != 0.0f){
+        motor.uc_hat -= s * Lr_f32[2] * error_obs;
+        if (motor.uc_hat < 0.0f)   motor.uc_hat = 0.0f;
+        if (motor.uc_hat > UC_MAX) motor.uc_hat = UC_MAX;
+    }
+}
 
 
 // =================================================================
@@ -63,14 +145,17 @@ void MotorControl_Init(void){
     // 3. Inicializar variables dinámicas espacio de estados
     motor.x_hat[0] = 0.0f; //posición estimada
     motor.x_hat[1] = 0.0f; //velocidad estimada
-    motor.x_integral_pos = 0.0f; 
-    motor.x_integral_speed = 0.0f; 
+    motor.x_integral_pos = 0.0f;
+    motor.x_integral_speed = 0.0f;
+    motor.uc_hat = UC_INICIAL; //rozamiento de Coulomb estimado [V]
+    motor.observador_rozamiento = 0; //0: observador lineal, 1: con rozamiento
+    motor.u_aplicada = 0.0f;
 
     // 4. Vincular matrices CMSIS-DSP
     arm_mat_init_f32(&Ad_mat, 2, 2, Ad_f32);
     arm_mat_init_f32(&Bd_mat, 2, 1, Bd_f32);
+    arm_mat_init_f32(&Bdr_mat, 2, 1, Bdr_f32);
     arm_mat_init_f32(&Cd_mat, 1, 2, Cd_f32);
-    arm_mat_init_f32(&Lp_mat, 2, 1, Lp_f32);
     arm_mat_init_f32(&Kx_pos_mat, 1, 2, Kx_pos_f32);
     arm_mat_init_f32(&Kx_vel_mat, 1, 2, Kx_vel_f32);
     
@@ -79,7 +164,6 @@ void MotorControl_Init(void){
     arm_mat_init_f32(&y_hat_mat, 1, 1, y_hat_f32); 
     arm_mat_init_f32(&temp1_mat, 2, 1, temp1_f32);
     arm_mat_init_f32(&temp2_mat, 2, 1, temp2_f32);
-    arm_mat_init_f32(&temp3_mat, 2, 1, temp3_f32);
 }
 
 // Funciones Setters
@@ -133,9 +217,8 @@ void Motor_update(void){
         float32_t pos_estimada = y_hat_f32[0]; 
         float32_t vel_estimada = motor.x_hat[1]; 
         
-        float32_t pos_leida = (float32_t)motor.posicion_actual; 
-        float32_t error_obs = pos_leida - pos_estimada; // El error para el observador
-        
+        float32_t pos_leida = (float32_t)motor.posicion_actual;
+
         float32_t u_ideal_volts = 0.0f; 
         float32_t u_Kx_f32[1]; 
         arm_matrix_instance_f32 u_Kx_mat;
@@ -173,23 +256,19 @@ void Motor_update(void){
             }
         }   
 
-        // E) Actualizar Observador: x_hat = Ad*x_hat + Bd*u_real + Lp*error_obs
-        arm_mat_mult_f32(&Ad_mat, &x_hat_mat, &temp1_mat);         // temp1 = Ad * x_hat
-        arm_mat_scale_f32(&Bd_mat, u_real_volts, &temp2_mat);      // temp2 = Bd * u_real
-        arm_mat_scale_f32(&Lp_mat, error_obs, &temp3_mat);         // temp3 = Lp * error_obs
-        
-        arm_mat_add_f32(&temp1_mat, &temp2_mat, &x_hat_mat);       // x_hat = temp1 + temp2
-        arm_mat_add_f32(&x_hat_mat, &temp3_mat, &x_hat_mat);       // x_hat = x_hat + temp3
+        // E) Mapear a salida PWM (-999 a 999)
+        salida = (u_real_volts / VMAX_DSP) * 999.0f;
 
-        // F) Mapear a salida PWM (-999 a 999)
-        salida = (u_real_volts / VMAX_DSP) * 999.0f; 
-        
         // Banda muerta de seguridad (solo en posición)
         if (motor.mode == Control_state_space) {
             if (fabsf(pos_estimada - (float32_t)motor.setpoint_position) <= 1.0f && fabsf(vel_estimada) < 1.0f) {
-                salida = 0.0f; 
+                salida = 0.0f;
             }
         }
+
+        // F) Actualizar el observador con la tensión que se aplica de verdad
+        //    (después de la banda muerta: si la salida es 0, el motor recibe 0 V)
+        Observador_update(pos_leida, (salida / 999.0f) * VMAX_DSP);
     }
     else{
         // Control manual
@@ -200,6 +279,7 @@ void Motor_update(void){
     if (salida > 999.0f) salida = 999.0f;
     if (salida < -999.0f) salida = -999.0f;
     motor.pwm_output = salida;
+    motor.u_aplicada = (salida / 999.0f) * VMAX_DSP; // para la telemetría [V]
 
     if (salida > 0.0f){
         HAL_GPIO_WritePin(GPIOB, GPIO_PIN_3, GPIO_PIN_SET); 
