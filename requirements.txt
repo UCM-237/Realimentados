@@ -1,0 +1,12 @@
+# Dependencias de los notebooks y scripts de Sistemas Realimentados
+# Instalación: pip install -r requirements.txt
+numpy
+scipy
+matplotlib
+sympy
+control
+# cvxpy      # opcional: solo para ejemplos_matlab_lineales/lmi_example.ipynb
+# gtsam      # opcional: solo para ejemplos_matlab_lineales/ejemplo_gtsam.ipynb
+ipykernel    # para ejecutar los notebooks en Jupyter/VS Code
+pyserial     # práctica del motor (comunicación serie)
+pyqtgraph    # práctica del motor (gráficas en tiempo real)
