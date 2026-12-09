@@ -1,17 +1,18 @@
-\chapter{Modelado de sistemas dinámicos}\label{modelado}
+\chapter{Modelado de sistemas dinámicos}
+\label{modelado}
 
 \section{Sistemas en el espacio de estados}
 Nos vamos a centrar en sistemas que puedan ser descritos por características
-cuantificables. A estas características las vamos a llamar {\bf variables de
-estado}, como por ejemplo, una temperatura, una velocidad, o un voltaje. Si
+cuantificables. A dichas características las llamaremos {\bf variables de
+estado}; por ejemplo, una temperatura, una velocidad o un voltaje. Si
 estas variables de estado dependen del tiempo, entonces, llamamos {\bf señal} a
 la sucesión de valores de las variables de estado en el tiempo. Uno podría
-interaccionar con el sistema a través de una {\bf entrada} cuantificable, y a su
+interaccionar con el sistema a través de una {\bf entrada} cuantificable y a su
 vez medir información del sistema a través de una {\bf salida} cuantificable.
 
 \paragraph{}
 Vamos a definir $x(t)\in\mathbb{R}^n$, $y(t)\in\mathbb{R}^m$ y
-$u(t)\in\mathbb{R}^k$, respectivamente, como el vector apilado de variables de
+$u(t)\in\mathbb{R}^k$, respectivamente; como el vector apilado de variables de
 estado, la salida, y la entrada a un sistema $\Sigma$. En particular, variables
 de estado, entradas y salidas son señales, es decir, $x :[0,\infty) \to
 \mathbb{R}^n$.
@@ -22,15 +23,17 @@ y la salida a lo largo del tiempo. Esta predicción incorpora la interacción de
 la entrada con los estados y la salida. En particular, vamos a emplear
 ecuaciones diferenciales como herramienta para predecir la evolución en el
 tiempo de los estados del sistema $\Sigma$ como se muestra a continuación
+
 \begin{equation}
 	\Sigma := \begin{cases}
 		\dot x(t) =& f(t,x(t),u(t)) \\ y(t) =& g(t,x(t),u(t))
 	\end{cases}, 
 \label{eq: sigma}
 \end{equation}
-en donde $\dot x := \frac{\mathrm{d}}{\mathrm{dt}}(x(t))$ es la notación para la
-derivada total con respecto del tiempo, y $f:\mathbb{R} \times \mathbb{R}^n
-\times \mathbb{R}^k \to \mathbb{R}^n$ y $g: \mathbb{R} \times \mathbb{R}^n
+
+donde $\dot x := \frac{\mathrm{d}}{\mathrm{dt}}(x(t))$ es la notación para la
+derivada total con respecto del tiempo y $f:\mathbb{R} \times \mathbb{R}^n
+\times \mathbb{R}^k \to \mathbb{R}^n$, $g: \mathbb{R} \times \mathbb{R}^n
 \times \mathbb{R}^k \to \mathbb{R}^m$ son funciones.
 
 \paragraph{}
@@ -64,7 +67,7 @@ ecuaciones anteriores.
 En este caso, se habla de una ecuación de estado no forzada. Esto no quiere
 decir necesariamente que la entrada al sistema sea cero. Puede aparecer
 representada directamente como una función del tiempo, $u=\rho(t)$,  como una
-función (\emph{realimentación}) de los estados $u = \rho(x)$ o como una función
+función de los estados $u = \rho(x)$ (\emph{realimentación}) o como una función
 de ambos $u=\rho(t,x)$. Un caso especialmente interesante de (\ref{eq: for}) se
 obtiene cuando $f$ no depende explícitamente del tiempo,
 
@@ -103,19 +106,19 @@ Para ellos la ecuación \ref{eq: sigma} toma la forma,
 
 En el capítulo 3 se estudiarán en detalle los sistemas lineales, cuyas
 propiedades permiten emplear herramientas de análisis precisas y potentes para
-su estudio y caracterización. En el caso del resto de los sistemas, es decir
+su estudio y caracterización. Para el resto de los sistemas, es decir
 todos aquellos que son no-lineales, el análisis resulta más complejo.
 
 \paragraph{}
 Una primera aproximación al estudio de los sistemas no-lineales es linealizarlos
 en torno a un punto de trabajo y estudiar el sistema lineal resultante. Esta
 aproximación es muy valiosa, como  veremos en la sección (\ref{sec: linear}),
-sin embargo, solo es válida en las proximidades del punto de trabajo. Por tanto
+sin embargo, solo es válida en las proximidades de dicho punto; por tanto,
 no es posible predecir a partir de ella el comportamiento del sistema cuando nos
-alejamos de dicho punto. Por otro lado, los sistemas no-lineales presentan una
+alejamos del mismo. Por otro lado, los sistemas no-lineales presentan una
 dinámica mucho más rica, con fenómenos que no se dan en los sistemas lineales y
 que no pueden describirse con un modelo linealizado del sistema no-lineal.
-Algunos de éstos fenómenos son:
+Algunos de éstos son:
 
 \paragraph{Múltiples puntos de equilibrio aislados.} Para un sistema lineal solo
 es posible encontrar un punto de equilibrio o una región continua de ellos
@@ -181,10 +184,10 @@ péndulo invertido.
 \paragraph{}
 Primero, vamos a hallar la ecuación diferencial que describe la dinámica de una
 masa $m\in\mathbb{R}_+$ en el extremo de un péndulo de longitud
-$l\in\mathbb{R}_+$ tal y como se muestra en la figura \ref{fig: invpen}. Vamos a
-considerar que podemos interactuar con el sistema por medio de un torque
+$l\in\mathbb{R}_+$ tal y como se muestra en la figura \ref{fig: invpen}. Consideramos
+que podemos interactuar con el sistema a través de un torque
 $T\in\mathbb{R}$ en el otro extremo del péndulo, que la masa sufre un rozamiento
-proporcional a su celeridad ($b\in\mathbb{R}_+$), y que podemos medir el ángulo
+proporcional a su celeridad ($b\in\mathbb{R}_+$) y que podemos medir el ángulo
 $\theta\in\mathbb{R}$ que forma el péndulo con la vertical.
 
 \begin{figure}[!ht]
@@ -215,6 +218,7 @@ $\theta\in\mathbb{R}$ que forma el péndulo con la vertical.
 \label{fig: invpen}
 \end{figure}
 
+\paragraph{}
 Definiendo $g = 9.8$ e $I\in\mathbb{R}_+$ como la aceleración gravitatoria y el
 momento de inercia del péndulo respectivamente. Es sencillo comprobar que $I =
 ml^2$, y explotaremos que $I \ddot\theta = \text{suma de torques}$. De hecho,
