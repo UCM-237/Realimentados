@@ -1,38 +1,40 @@
-%Encotrar los puntos singulares para los siguientes sistemas. Linealizar
-%las ecuaciones en su entorno y determinar la naturaleza de dichos puntos
-%singulares.
+% Ejercicio 1b: puntos singulares, linealización y diagrama de fases
+%   dx1/dt = x2 - x1*|x1|
+%   dx2/dt = 1 - x1
+clear; close all
 
-%creamos unas variables simbolicas que sirvan para todos los ejemplos
-syms x1 x2 s
-%a)
-%definimos las ecuaciones del sistema
-f(1,1) = x2 - x1 * abs(x1)
-f(2,1) = 1- x1
+syms x1 x2 s real
 
-%Calculamos el Jacobiano
-J = jacobian(f,[x1 x2])
-%obtenemos los puntos en que se anulan las ecuaciones de estado, ya que
-%dichos puntos son precisamente los puntos deequilibrio
-[x10,x20] = solve(f,[x1 x2])
-X0 = [x10,x20]
-%calculamos ahora resultados para todos los puntos de equilibrio
-%encontrados
-for i =1:size(X0,1)
-    %sustituimos la solucion en la expresion del Jacobiano
-    Je = subs(J,{x1,x2},X0(i,:))
+f = [x2 - x1*abs(x1);
+     1 - x1];
+% la derivada de x1*|x1| es 2*|x1|. |x1| no es derivable en x1 = 0, pero
+% aquí no importa porque el equilibrio no está en x1 = 0
+J = jacobian(f, [x1 x2])
+
+[x10, x20] = solve(f, [x1 x2])
+
+for i = 1:length(x10)
+    Je = subs(J, [x1 x2], [x10(i) x20(i)])
     E = double(eig(Je))
-    %calculamos el p carcateristico
-    D = det(s*eye(length(X0)) - Je) %ver que forma tiene mas que nada 
-end 
+    D = charpoly(Je, s)
+end
+% Único equilibrio (1,1). Polinomio s^2 + 2s + 1 = (s+1)^2: autovalor
+% real negativo doble. Je no es diagonalizable (un solo autovector), así
+% que es un NODO IMPROPIO (degenerado) ESTABLE.
 
-%vamos a pintar las fases del invento
-%
-for i =-1:0.5:3
+figure
+hold on
+for i = -1:0.5:3
     for j = -1:0.5:3
-        [t,x] = ode45(@ej1b,[0 50],[i;j]);
-        plot(x(:,1),x(:,2))
-        hold on
+        [t, x] = ode45(@sistema, [0 50], [i; j]);
+        plot(x(:,1), x(:,2))
     end
 end
+plot(1, 1, 'ko')
+xlabel('x_1'); ylabel('x_2')
+title('Ejercicio 1b: nodo estable en (1, 1)')
 
-
+function dx = sistema(t, x)
+dx = [x(2) - x(1)*abs(x(1));
+      1 - x(1)];
+end

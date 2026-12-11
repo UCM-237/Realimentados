@@ -1,72 +1,89 @@
-%caotico de rosler
-clear all
-close all
-%creamos variables simbolicas
-syms x1 x2 x3 s
-%y tambien parametros simbolicos
-syms a b c
+% Ejercicio 3: modelo caótico de Rössler
+%   dx1/dt = x1 - x1*x2 - x3
+%   dx2/dt = x1^2 - a*x2
+%   dx3/dt = b*x1 - c*x3
+% Encontrar sus puntos de equilibrio y linealizar en torno a ellos. Para
+% a = 0.1, b = 0.1, c = 14 discutir su estabilidad. Simular para distintas
+% condiciones iniciales y representar la evolución temporal de las
+% variables de estado y el diagrama de fases.
+clear; close all
 
-% creamos el campo vectorial de modelo
-f(1,1) = x1 -x1*x2 -x3
-f(2,1) = x1^2 -a*x2
-f(3,1) =b*x1 -c*x3
+syms x1 x2 x3 s real
+syms a b c positive
 
-%buscamos los puntos sigulares en general
+f = [x1 - x1*x2 - x3;
+     x1^2 - a*x2;
+     b*x1 - c*x3];
+J = jacobian(f, [x1 x2 x3])
 
-[x01, x02, x03] = solve(f,x1,x2,x3)
-x0 = [x01,x02,x03]
+% equilibrios con a, b, c simbólicos
+[x10, x20, x30] = solve(f, [x1 x2 x3])
+% Además del origen hay dos equilibrios simétricos,
+% x1 = +-sqrt(a*(c-b)/c), x2 = (c-b)/c, x3 = b*x1/c, que existen si c > b.
+% Los autovalores con a, b, c simbólicos son raíces de un polinomio de
+% grado 3 y sus expresiones son enormes: sustituimos ya los valores del
+% enunciado (como fracciones, para que el cálculo siga siendo exacto).
 
-%linealizamos en torno a los puntos singulares
-%calculamos el jacobiano
-J = jacobian(f,[x1,x2,x3])
+fn = subs(f, [a b c], [sym(1)/10, sym(1)/10, 14]);
+Jn = jacobian(fn, [x1 x2 x3]);
+[x10, x20, x30] = solve(fn, [x1 x2 x3]);
+x0n = double([x10, x20, x30])
 
-%sustitimos para los puntos singulares y obtenemos los autovalores
-for i = 1:size(x0,1)
-    Je = subs(J,[x1,x2,x3],x0(i,:))
-    lambda(:,i) = eig(Je)
-    D = det(eye(3)*s-Je)
-    D = collect(D)
+for i = 1:length(x10)
+    Je = subs(Jn, [x1 x2 x3], [x10(i) x20(i) x30(i)]);
+    E = double(eig(Je))
+    D = vpa(charpoly(Je, s), 4)
 end
-%las expresiones son terribles... Sustituimos para los valores sugeridos
-%lo hacemos antes?
-fn = subs(f,[a,b,c],[0.1,0.1,14])
-%buscamos los puntos singulares
-[x01, x02, x03] = solve(fn,x1,x2,x3)
-x0 = [x01,x02,x03]
-Jn = jacobian(fn,[x1,x2,x3])
+% Origen: autovalores 0.993, -0.1, -13.99 -> PUNTO DE SILLA (inestable).
+% (+-0.315, 0.993, +-0.0023): autovalores -0.05 +- 0.443j y -13.99 ->
+% FOCOS ASINTÓTICAMENTE ESTABLES (espiral lenta, parte real pequeña).
+% Con estos parámetros el sistema NO es caótico: las trayectorias que
+% salen de cerca del origen acaban en uno de los dos focos.
 
-%sustitimos para los puntos singulares y obtenemos los autovalores
-for i = 1:size(x0,1)
-    Jen = subs(Jn,[x1,x2,x3],x0(i,:))
-    lambdae(:,i) = eig(Jen) %(autovalores guardados por columnas ojo)
+% simulación
+param = [0.1 0.1 14];
+condiciones = [0.01 0.01 1; -0.01 -0.01 -1; 2 2 2; -3 1 0];
+opts = odeset('RelTol', 1e-9, 'AbsTol', 1e-9, 'MaxStep', 0.01);
+sol = cell(size(condiciones, 1), 1);
+for k = 1:size(condiciones, 1)
+    [t, x] = ode45(@(t,x) sistema(t, x, param), [0 60], condiciones(k,:)', opts);
+    sol{k} = {t, x};
 end
- 
-%convertimos autovalores y puntos en valores numericos
-lnum = double(lambdae)
-x0n = double(x0)
 
-%podemos ahora simular que pasa si empezamos cerca del punto inestable..
-%deberia irse a alguno de sus puntos de equilibrio amigos...
+% evolución temporal
+figure
+for n = 1:3
+    subplot(3, 1, n)
+    hold on
+    for k = 1:numel(sol)
+        plot(sol{k}{1}, sol{k}{2}(:, n))
+    end
+    ylabel(sprintf('x_%d', n)); grid on
+end
+xlabel('t')
+legend('x_0 = (0.01, 0.01, 1)', 'x_0 = (-0.01, -0.01, -1)', ...
+       'x_0 = (2, 2, 2)', 'x_0 = (-3, 1, 0)')
 
-% x0n =
-% 
-%          0         0         0
-%    -0.3151    0.9929   -0.0023
-%     0.3151    0.9929    0.0023
-plot3(x0n(1,1),x0n(1,2),x0n(1,3),'k^')
+% diagrama de fases en 3D
+figure
+plot3(x0n(:,1), x0n(:,2), x0n(:,3), 'k^', 'MarkerSize', 8)
 hold on
-plot3(x0n(2,1),x0n(2,2),x0n(2,3),'^')
-plot3(x0n(3,1),x0n(3,2),x0n(3,3),'r^')
+for k = 1:numel(sol)
+    x = sol{k}{2};
+    plot3(x(:,1), x(:,2), x(:,3))
+    plot3(x(1,1), x(1,2), x(1,3), 'o')
+end
+xlabel('x_1'); ylabel('x_2'); zlabel('x_3'); grid on
+title('Rössler (a = b = 0.1, c = 14): convergencia a los focos estables')
+% Las trayectorias que salen de cerca del origen (inestable) terminan, en
+% espiral, cada una en uno de los focos estables. Como c = 14 es grande,
+% x3 se hace enseguida muy pequeño (dinámica rápida del autovalor -14) y
+% el movimiento ocurre casi en el plano (x1, x2). Para ver caos habría
+% que cambiar los parámetros de forma que los focos dejen de ser estables.
 
-xini = [0.01;0.01;1];
-param = [0.1,0.1,14];
-parametros = odeset('AbsTol',1e-9)
-[t,x] = ode45(@(t,x)rossler(t,x,param),[0,40],xini,parametros);
-plot3(x(:,1),x(:,2),x(:,3))
-plot3(xini(1),xini(2),xini(3),'ob')
-
-xini = [-0.01;-0.01;-1];
-[t,x] = ode45(@(t,x)rossler(t,x,param),[0,40],xini,parametros);
-plot3(x(:,1),x(:,2),x(:,3),'r')
-plot3(xini(1),xini(2),xini(3),'or')
-
+function dx = sistema(t, x, param)
+a = param(1); b = param(2); c = param(3);
+dx = [x(1) - x(1)*x(2) - x(3);
+      x(1)^2 - a*x(2);
+      b*x(1) - c*x(3)];
+end

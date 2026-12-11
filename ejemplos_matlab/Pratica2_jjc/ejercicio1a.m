@@ -1,37 +1,47 @@
-%Encotrar los puntos singulares para los siguientes sistemas. Linealizar
-%las ecuaciones en su entorno y determinar la naturaleza de dichos puntos
-%singulares.
+% Ejercicio 1a: puntos singulares, linealización y diagrama de fases
+%   dx1/dt = x2
+%   dx2/dt = -x1 + x2*(1 - x2^2)
+% Encontrar los puntos singulares, linealizar en su entorno y determinar
+% la naturaleza de dichos puntos.
+clear; close all
 
-%creamos unas variables simbolicas que sirvan para todos los ejemplos
-syms x1 x2 s
-%a)
-%definimos las ecuaciones del sistema
-f(1,1) = x2
-f(2,1) = -x1 + x2*(1 -x2^2)
+syms x1 x2 s real
 
-%Calculamos el Jacobiano
-J = jacobian(f,[x1 x2])
-%obtenemos los puntos en que se anulan las ecuaciones de estado, ya que
-%dichos puntos son precisamente los puntos deequilibrio
-[x10,x20] = solve(f,[x1 x2])
-X0 = [x10,x20]
-%calculamos ahora resultados para todos los puntos de equilibrio
-%encontrados
-for i =1:size(X0,1)
-    %sustituimos la solucion en la expresion del Jacobiano
-    Je = subs(J,{x1,x2},X0(i,:))
+% ecuaciones del sistema y Jacobiano
+f = [x2;
+     -x1 + x2*(1 - x2^2)];
+J = jacobian(f, [x1 x2])
+
+% puntos de equilibrio: puntos en que se anula f
+[x10, x20] = solve(f, [x1 x2])
+
+% linealización en cada punto de equilibrio
+for i = 1:length(x10)
+    Je = subs(J, [x1 x2], [x10(i) x20(i)])
     E = double(eig(Je))
-    %calculamos el p carcateristico
-    D = det(s*eye(length(X0)) - Je) %ver que forma tiene mas que nada 
-end 
+    D = charpoly(Je, s)
+end
+% Solo hay un equilibrio, el origen. Polinomio s^2 - s + 1, autovalores
+% 1/2 +- j*sqrt(3)/2: parte real positiva -> FOCO INESTABLE. Como el punto
+% es hiperbólico, la conclusión vale también para el sistema no lineal.
+% El diagrama de fases muestra además un CICLO LÍMITE ESTABLE alrededor del
+% origen, algo que la linealización no puede predecir (es una ecuación de
+% Rayleigh, pariente de Van der Pol).
 
-%vamos a pintar las fases del invento
-for i =-2:0.5:2
+% diagrama de fases
+figure
+hold on
+for i = -2:0.5:2
     for j = -2:0.5:2
-        [t,x] = ode45(@ej1a,[0 50],[i;j]);
-        plot(x(:,1),x(:,2))
-        hold on
+        [t, x] = ode45(@sistema, [0 50], [i; j]);
+        plot(x(:,1), x(:,2))
     end
 end
+plot(0, 0, 'ko')
+xlabel('x_1'); ylabel('x_2')
+title('Ejercicio 1a: foco inestable rodeado de un ciclo límite')
 
-
+function dx = sistema(t, x)
+dx = [x(2);
+      -x(1) + x(2)*(1 - x(2)^2)];
+end

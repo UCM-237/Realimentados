@@ -1,65 +1,57 @@
-%Encotrar los puntos singulares para los siguientes sistemas. Linealizar
-%las ecuaciones en su entorno y determinar la naturaleza de dichos puntos
-%singulares.
+% Ejercicio 1c: puntos singulares, linealización y diagrama de fases
+%   dx1/dt = x1*(1 - x2)
+%   dx2/dt = x2*(x1 - 1)
+% (modelo presa-depredador de Lotka-Volterra)
+clear; close all
 
-%creamos unas variables simbolicas que sirvan para todos los ejemplos
-syms x1 x2 s
-%a)
-%definimos las ecuaciones del sistema
-f(1,1) =  x1*(1-x2)
-f(2,1) =  x2*(x1-1)
+syms x1 x2 s real
 
-%Calculamos el Jacobiano
-J = jacobian(f,[x1 x2])
-%obtenemos los puntos en que se anulan las ecuaciones de estado, ya que
-%dichos puntos son precisamente los puntos deequilibrio
-[x10,x20] = solve(f,[x1 x2])
-X0 = [x10,x20]
-%calculamos ahora resultados para todos los puntos de equilibrio
-%encontrados
-for i =1:size(X0,1)
-    %sustituimos la solucion en la expresion del Jacobiano
-    Je = subs(J,{x1,x2},X0(i,:))
+f = [x1*(1 - x2);
+     x2*(x1 - 1)];
+J = jacobian(f, [x1 x2])
+
+[x10, x20] = solve(f, [x1 x2])
+
+for i = 1:length(x10)
+    Je = subs(J, [x1 x2], [x10(i) x20(i)])
     E = double(eig(Je))
-    %calculamos el p carcateristico
-    D = det(s*eye(length(X0)) - Je) %ver que forma tiene mas que nada 
-end 
+    D = charpoly(Je, s)
+end
+% (0,0): autovalores +-1 -> PUNTO DE SILLA (sus variedades son los ejes).
+% (1,1): autovalores +-j -> la linealización es un centro, pero el punto
+% NO es hiperbólico y la linealización no decide.
+% Buscamos una magnitud conservada: H = x1 - log(x1) + x2 - log(x2)
+H = x1 - log(x1) + x2 - log(x2);
+Hdot = simplify(diff(H, x1)*f(1) + diff(H, x2)*f(2))
+% Hdot = 0: H es constante sobre las trayectorias y tiene un mínimo en
+% (1,1), así que las órbitas del primer cuadrante son curvas cerradas:
+% (1,1) es un CENTRO también en el sistema no lineal (estable, pero no
+% asintóticamente estable; no hay ciclo límite).
 
-%vamos a pintar las fases del invento
-%Aqui los tiempos son criticos porque hay soluciones que divergen a toda
-%velocidad y hacen el algoritmo inestable...poer eso lo hacemos por
-%cuadrantes aprovechando que 0,0 es un punto de silla
-options = odeset('Maxstep',1e-3);
-for i =0:0.5:3
-    for j = 0.001:0.5:3
-        [t,x] = ode45(@ej1c,[0 10],[i;j],options);
-        plot(x(:,1),x(:,2))
-        hold on
+% Diagrama de fases. Fuera del primer cuadrante hay soluciones que divergen
+% muy deprisa y hacen inestable al integrador, así que simulamos por
+% cuadrantes con tiempos distintos (los ejes son invariantes).
+options = odeset('MaxStep', 1e-3);
+cuadrantes = {0:0.5:3,  0.001:0.5:3, 10;
+              -3:0.5:0, 0:0.5:3,     1;
+              -3:0.5:0, -3:0.5:0,    0.5;
+              0:0.5:3,  -3:0.5:0,    0.3};
+figure
+hold on
+for k = 1:size(cuadrantes, 1)
+    [rango1, rango2, tf] = cuadrantes{k, :};
+    for i = rango1
+        for j = rango2
+            [t, x] = ode45(@sistema, [0 tf], [i; j], options);
+            plot(x(:,1), x(:,2))
+        end
     end
 end
-for i =-3:0.5:0
-    for j = 0:0.5:3
-        [t,x] = ode45(@ej1c,[0 1],[i;j],options);
-        plot(x(:,1),x(:,2))
-        hold on
-    end
+plot([0 1], [0 1], 'ko')
+xlabel('x_1'); ylabel('x_2')
+title('Ejercicio 1c: silla en (0, 0) y centro en (1, 1)')
+
+function dx = sistema(t, x)
+dx = [x(1)*(1 - x(2));
+      x(2)*(x(1) - 1)];
 end
-for i =-3:0.5:0
-    for j = -3:0.5:0
-        [t,x] = ode45(@ej1c,[0 0.5],[i;j],options);
-        plot(x(:,1),x(:,2))
-        hold on
-    end
-end
-
-%diverge a lo bestia
-for i =0:0.5:3
-    for j = -3:0.5:0
-        [t,x] = ode45(@ej1c,[0 0.3],[i;j],options);
-        plot(x(:,1),x(:,2))
-        hold on
-    end
-end
-
-
-

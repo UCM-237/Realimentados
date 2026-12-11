@@ -1,76 +1,115 @@
-clear('all')
-close('all')
-%creamos unas variables simbolicas
+% Ejercicio 9: estabilidad y dominio de atracci贸n
+%   dx1/dt = x2
+%   dx2/dt = -x1 - x2 + x1*x2
+% a) Linealizar el sistema en torno al punto de equilibrio y estudiar su
+%    estabilidad.
+% b) Empleando V = 3/2*x1^2 + x1*x2 + x2^2 como funci贸n candidata de
+%    Lyapunov, estudiar la estabilidad del punto de equilibrio y su
+%    dominio de atracci贸n.
+% (Es el ejemplo del ap茅ndice de c谩lculo simb贸lico del manual.)
+clear; close all
 
-syms x1 x2 real %real no es una variable. Sino que define x1 y x2 como
-                %variable reales. 
-syms s
+% creamos unas variables simb贸licas; 'real' no es una variable, sino que
+% define x1, x2 y s como variables reales
+syms x1 x2 s real
 
+% definimos las ecuaciones del sistema
+f = [x2;
+     -x1 - x2 + x1*x2];
+% solve obtiene las soluciones de f(x1,x2) = (0,0), es decir, los puntos
+% de equilibrio del sistema
+[x10, x20] = solve(f, [x1 x2])
 
-%definimos las ecuaciones del sistema
-f(1,1) =  x2
-f(2,1) = -x1 -x2 + x1*x2 
-%la funci髇 solve obtendra las soluciones de la ecuaci髇 f(x1,x2) =(0,0) y
-%por tanto los puntos de equilibrio del sistema
-[X01 X02] = solve(f,x1,x2)
-X0 = [X01, X02]
+% calculamos el Jacobiano
+J = jacobian(f, [x1 x2])
 
-%Calculamos el Jacobiano
-J = jacobian(f,[x1 x2])
-%sustituimos en los puntos en que se anulan las ecuaciones de estado, ya que
-%dichos puntos son precisamente los puntos de equilibrio. 
-
-%uso un bucle para obtener la matriz del sistema linealizado y los
-%autovalores en todos los puntos de equilibrio obtenidos. (en realidad en
-%este caso solo esta el x= (0,0)
-for i = 1:size(X0,1)
-    Je = subs(J,{x1,x2},[X01(i),X02(i)])
+% a) en cada punto de equilibrio (aqu铆 solo el origen) obtenemos la matriz
+% del sistema linealizado, sus autovalores y su polinomio caracter铆stico.
+% Cuando el sistema depende de par谩metros suele ser m谩s f谩cil estudiar la
+% estabilidad aplicando Routh-Hurwitz a los coeficientes del polinomio
+% caracter铆stico que calcular los autovalores.
+for i = 1:length(x10)
+    Je = subs(J, [x1 x2], [x10(i) x20(i)])
     E = double(eig(Je))
-    % En algunos casos, sobre todo si el sistema depende de parametros, es
-    % m醩 f醕il analizar la estabilidad a partir del polinomio carter韘tico
-    % de de la matriz del sistema (Je) y emplear el m閠odo de Routh-Hurwitz
-    % para estudiar la estabilidad a partir de los coeficientes del
-    % polinomio caracteristico.
-    C = det(Je - s*eye(size(Je)))
+    D = charpoly(Je, s)
 end
+% s^2 + s + 1: todos los coeficientes positivos, autovalores
+% -1/2 +- j*sqrt(3)/2 -> FOCO ASINT脫TICAMENTE ESTABLE (punto hiperb贸lico,
+% vale tambi茅n para el sistema no lineal).
 
-%funcion de liapunov para el linealizado,
-%En este caso, solo hay un punto de equilibrio que es el origen. Podemos
-%obtener una funcion de Lyapunov para el sistema lineal,resolviendo la
-%ecuaci髇 de lyapunov, obtenemos una funci髇 cuadr醫ica V(x) = x'*P*x. 
-%Despu閟 empleamos dicha funci髇 como candidata de Lyapunov para estudiar
-%el sistema no lineal
-P =lyap(double(Je'),[1 0;0 1])
-V = [x1 x2]*P*[x1;x2]
-%calculamos el gradiente de la funci髇 de liapunov y multiplicamos por f de
-%este modo obtnemos la derivada de Lee, El comando simplify, simplifica el
-%resultado.
-grV = gradient(V)
-dotV = simplify(grV'*f)
-%por supuesto, estudiar si la derivada de Lee, cumple las condiciones del
-%teorema de Lyapunov o encontrar el dominio de atracci髇 es algo que matlab
-%no puede hacer por nosotros. Hay que usar la cabeza, normal de pensar ;)
+% b) la V del enunciado es la soluci贸n de la ecuaci贸n de Lyapunov
+% A'P + PA = -I para el sistema linealizado (la misma A que en los
+% ejercicios 4 y 6). lyap(A,Q) resuelve AX + XA' + Q = 0: pasamos A'.
+A = double(subs(J, [x1 x2], [0 0]));
+P = lyap(A', eye(2))
+V = expand([x1 x2]*P*[x1; x2])
+% derivada de Lyapunov: dV/dt = dV/dx1*f1 + dV/dx2*f2
+Vdot = expand(diff(V, x1)*f(1) + diff(V, x2)*f(2))
+% Cerca del origen domina la parte cuadr谩tica de Vdot, -(x1^2 + x2^2),
+% definida negativa (como corresponde a Q = I): el origen es
+% ASINT脫TICAMENTE ESTABLE. Los t茅rminos c煤bicos, x1^2*x2 + 2*x1*x2^2,
+% vienen de la no linealidad x1*x2 y hacen Vdot > 0 lejos del origen: con
+% esta V no se puede asegurar estabilidad global.
+%
+% Estudiar si Vdot cumple las condiciones del teorema, o encontrar el
+% dominio de atracci贸n, no lo puede hacer MATLAB por nosotros: hay que usar
+% la cabeza ;) En este caso, usar la cabeza es agrupar bien los t茅rminos:
+%   Vdot = x1^2*(x2 - 1) + x2^2*(2*x1 - 1)
+% x1^2 y x2^2 son >= 0, as铆 que el signo lo deciden los par茅ntesis:
+%   x1^2*(x2 - 1) <= 0 si x2 < 1;   x2^2*(2*x1 - 1) <= 0 si x1 < 1/2.
+% En D = {x1 < 1/2, x2 < 1} los dos t茅rminos son <= 0 y solo se anulan a
+% la vez en el origen: Vdot < 0 en D salvo en el origen. (Es suficiente,
+% no necesario: Vdot tambi茅n puede ser negativa fuera de D.)
+%
+% Dominio de atracci贸n: como en el ejercicio 6, D no es por s铆 misma un
+% dominio de atracci贸n; hay que quedarse con el mayor conjunto de nivel
+% V < c contenido en D, el menor de los m铆nimos de V sobre las dos rectas.
+V_a = subs(V, x1, 1/2);     % recta x1 = 1/2
+V_b = subs(V, x2, 1);       % recta x2 = 1
+c_a = subs(V_a, x2, solve(diff(V_a, x2), x2))
+c_b = subs(V_b, x1, solve(diff(V_b, x1), x1))
+c_D = min(double([c_a c_b]))
+% c = 5/16: la elipse V < 5/16 es tangente a x1 = 1/2 en (1/2, -1/4).
+%
+% Pero D es solo una parte de la regi贸n donde Vdot < 0. Usando TODA la
+% regi贸n (m铆nimo de V donde Vdot > 0 en una malla) sale una elipse mayor:
+Vf = matlabFunction(V, 'Vars', [x1 x2]);
+Vdotf = matlabFunction(Vdot, 'Vars', [x1 x2]);
+[X1, X2] = meshgrid(linspace(-3, 3, 601));
+Vg = Vf(X1, X2);
+Vdotg = Vdotf(X1, X2);
+c = min(Vg(Vdotg > 0))
+% c ~ 1.48 (algo menos, por ser un c谩lculo en malla), frente a 5/16 con D.
+% Misma moraleja que en el ejercicio 6: conviene usar TODA la regi贸n donde
+% Vdot < 0, no un trozo m谩s c贸modo de describir.
 
-%Empleo los m閠odos ya vistos en otros ejemplos para resolver el sistema
-%num閞icamente y representar el diagrama de fases.
-
-%ode45 va a mostrar un warning por pantalla, debido a que hay soluciones
-%que divergen. Para evitarlo, anulo los warning
+% Diagrama de fases. ode45 avisa porque hay soluciones que divergen (en
+% tiempo finito); desactivamos los avisos mientras simulamos.
 warning('off')
-for i =-3:0.5:3
+figure
+hold on
+for i = -3:0.5:3
     for j = -3:0.2:3
-        [t,x] = ode45(@ej11,[0 10],[i;j]);
-        plot(x(:,1),x(:,2))
-        hold on
-        plot(i,j,'or')
+        [t, x] = ode45(@sistema, [0 10], [i; j]);
+        plot(x(:,1), x(:,2))
+        plot(i, j, 'or')
     end
 end
-axis([-5 5 -5 5])
-%recupero los warnings
 warning('on')
-%funcion f para emplear con ode45
-function dotx = ej11(t,x)
-dotx(1,1) = x(2,1);
-dotx(2,1) = -x(1,1) - x(2,1) + x(1,1)*x(2,1);
-end
+fill([-5 1/2 1/2 -5], [-5 -5 1 1], [0.5 0.5 0.5], 'FaceAlpha', 0.15, 'EdgeColor', 'none')
+contour(X1, X2, Vg, [c_D c_D], 'b', 'LineWidth', 2)
+contour(X1, X2, Vg, [c c], 'k', 'LineWidth', 2)
+contour(X1, X2, Vdotg, [0 0], 'r--')
+axis([-5 5 -5 5]); axis square
+xlabel('x_1'); ylabel('x_2')
+title('Ejercicio 9: D (gris), V < 5/16 (azul), V < c (negro), dV/dt = 0 (rojo)')
+% La elipse azul es tangente a x1 = 1/2 y la negra a la curva Vdot = 0;
+% todas las trayectorias que empiezan en ellas van al origen. La regi贸n de
+% atracci贸n real es mucho mayor (las trayectorias que divergen empiezan en
+% la parte derecha): la estimaci贸n de Lyapunov es v谩lida pero conservadora.
 
+% funci贸n f para emplear con ode45
+function dx = sistema(t, x)
+dx = [x(2);
+      -x(1) - x(2) + x(1)*x(2)];
+end
