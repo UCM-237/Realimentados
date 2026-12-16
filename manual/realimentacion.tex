@@ -8,9 +8,9 @@ Lyapunov}:
 
 \begin{enumerate}
 	\item \emph{(marginalmente) estable} si para cada condición inicial $x_0$,
-	entonces $x(t) = \Phi(t,t_0) x_0$ está acotada uniformamente\footnote{Una
+	entonces $x(t) = \Phi(t,t_0) x_0$ está acotada uniformemente\footnote{Una
 	señal $x:[0,\infty) \to \mathbb{R}^n$ es uniformemente acotada si existe una
-	constante $C>0$ tal que $||x(t)|| \leq c, \forall t \geq 0$.} para todo
+	constante $C>0$ tal que $||x(t)|| \leq C,\ \forall t \geq 0$.} para todo
 	$t>t_0$.
 	\item \emph{asintóticamente estable} si además $x(t) \to 0$ cuando
 	$t\to\infty$.
@@ -25,7 +25,7 @@ Lyapunov}:
 %$x(t) \to 0$ as $t\to\infty$ in the above definitions for (\ref{eq: sigmalin}).
 
 Centrémonos en sistemas \emph{lti}, es decir, aquellos en los que $A$ tiene
-coeficientes constantes o $\Phi(t,t_0) = e^{A(t-t_0)}$. Entonces, podemos
+coeficientes constantes o, equivalentemente, $\Phi(t,t_0) = e^{A(t-t_0)}$. Entonces, podemos
 establecer una clara relación entre los autovalores de $A$ y las definiciones de
 estabilidad en el sentido de Lyapunov únicamente inspeccionando la solución a
 $\dot x(t) = Ax(t)$, dada por (\ref{eq: solx}).
@@ -49,8 +49,8 @@ Comprobando las soluciones (\ref{eq: solx})-(\ref{eq: soly}), podemos decir que
 si $A$ tiene coeficientes constantes y $\dot x = Ax$ es asintóticamente estable,
 entonces $x(t) \to \int_{t_0}^t e^{A(t-\tau)}Bu(\tau)d\tau$ para $t\to\infty$. 
 
-\subsection{Estabilidad local de sistemas linearizados}\label{lyapulin} Si
-$x(t)$ es asintóticamente (exponencialmente) estable en $\dot x(t) = Ax(t)$,
+\subsection{Estabilidad local de sistemas linealizados}\label{lyapulin} Si
+$x(t)$ es asintóticamente (exponencialmente) estable para $\dot x(t) = Ax(t)$,
 entonces, existe una única matriz $P$ que satisface la \emph{ecuación de Lyapunov}
 
 \begin{equation}
@@ -65,8 +65,8 @@ Uno puede probar (\ref{eq: lya}) si considera
 	\label{eq: P}
 \end{equation}
 
-Pista: Primero, sustituye $P$ en (\ref{eq: lya}) y después verifica el cálculo
-$\frac{\mathrm{d}}{\mathrm{dt}}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que
+Para ello, primero, sustituiríamos $P$ en (\ref{eq: lya}) y después verificaríamos el cálculo
+$\frac{d}{dt}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que
 $P$ es única, entonces $P$ ha de ser definida positiva como indica su definición
 (\ref{eq: P}).
 
@@ -93,7 +93,7 @@ de $x(t)$ puede ser aproximada considerando $x(t) = x^* + \delta x(t)$, donde
 	Asume que $f(x)$ es dos veces diferenciable. Si (\ref{eq: delta}) es
 	exponencialmente estable, entonces existe un entorno $\mathcal{B}$
 	alrededor de $x^*$ y constantes $c, \lambda > 0$ tales que para cada solución
-	$x(t)$ del sistema (\ref{eq: non}) que empiece con $x(t_0)\in\mathcal{B}$,
+	$x(t)$ del sistema (\ref{eq: non}) que empiece en $x(t_0)\in\mathcal{B}$,
 	tenemos que
 	\begin{equation}
 	||x(t) - x^*|| \leq ce^{-\lambda(t-t_0)} ||x(t_0) - x^*||, \quad \forall t\geq t_0.
@@ -106,7 +106,7 @@ la prueba del Teorema \ref{thm: tayl}}
 Como $f$ es dos veces diferenciable, de su desarrollo de Taylor tenemos que
 
 \begin{equation}
-	r(x) := f(x) - (f(x^*) + A(x - x^*)) = f(x) - A\,\delta x = O(||\delta x||^2),
+	r(x) := f(x) - (f(x^*) + A(x - x^*)) = f(x) - A\,\delta x + O(||\delta x||^2),
 \end{equation}
 
 lo cual significa que existe una constante $c$ y una bola $\bar B$ alrededor de
@@ -116,20 +116,20 @@ $x^*$ tal que
 	||r(x)|| \leq c||\delta x||^2, \quad x\in\bar B.
 \end{equation}
 
-Si el sistema linearizado es exponencialmente estable, tenemos que
+Si el sistema linealizado es exponencialmente estable tenemos entonces que
 
 \begin{equation}
 A^TP + PA = -I.
 \end{equation}
 
-Ahora considera la siguiente señal escalar
+Ahora, considerando la siguiente señal escalar
 
 \begin{equation}
-	v(t) := (\delta x)^T P \delta x, \quad \forall t\geq 0.
+	v(t) := (\delta x)^T P \delta x, \quad \forall t\geq 0,
 \end{equation}
 
-Observa que $\delta x(t) = x(t) - x^*$, entonces $\dot{\delta x(t)} = \dot x(t)
-= f(t)$. Por lo tanto, la derivada con respecto al tiempo de $v(t)$ satisface
+y como $\delta x(t) = x(t) - x^*$, entonces $\dot{\delta x(t)} = \dot x(t)
+= f(t)$; por tanto, la derivada respecto al tiempo de $v(t)$ satisface
 
 \begin{align}
 	\dot v &= f(x)^T P \delta x + (\delta x)^T P f(x) \nonumber \\
@@ -140,18 +140,18 @@ Observa que $\delta x(t) = x(t) - x^*$, entonces $\dot{\delta x(t)} = \dot x(t)
 \end{align}
 
 Sabemos que $v(t)$ es positiva excepto cuando $\delta x = 0$. Si podemos
-garantizar que $\dot v(t) < 0$ y que $\dot v(t) = 0$ solo cuando  $\delta x =
+garantizar que $\dot v(t) < 0$ y que $\dot v(t) = 0$ solo para  $\delta x =
 0$, entonces $v(t) \to 0$ cuando $t\to\infty$, lo cual implica que  $\delta x(t) \to
-0$ as $t\to\infty$.
+0$ para $t\to\infty$.
 
 \paragraph{}
-Ahora, si $x\in\mathcal{\bar B}$, entonces
+Ahora, si $x\in\mathcal{\bar B}$
 
 \begin{equation}
 	\dot v \leq -\Big(1 - 2c\,||P||\,||\delta x||\Big)||\delta x||^2,
 \end{equation}
 
-Por lo que, si la desviación  $\delta x$ es suficientemente pequeña, es decir,
+por lo que, si la desviación  $\delta x$ es suficientemente pequeña, es decir, si
 
 \begin{equation}
 ||\delta x|| < \frac{1}{2c||P||},
@@ -164,7 +164,7 @@ entonces  $\dot v(t) < 0$ si $\delta x(0) \neq 0$ y $||\delta x(0)|| <
 Podemos concluir que una estimación de $\mathcal B$ es entonces
 
 \begin{equation}
-	\mathcal{B} := \{ \delta x : ||\delta x|| < \frac{1}{2c||P||} \}.
+	\mathcal{B} := \left\{ \delta x : ||\delta x|| < \frac{1}{2c||P||} \right\}.
 	\label{eq: Bregion}
 \end{equation}
 
@@ -187,7 +187,7 @@ Preguntas:
 \begin{enumerate}
 	\item ¿Qué estados puedo alcanzar desde $x_0$?
 	\item ¿Existe siempre una entrada $u(\cdot)$ que transfiera un estado
-	arbitrario $x_0$ a otro $x_1$?
+	arbitrario $x_0$ a otro estado $x_1$?
 \end{enumerate}
 
 Estas dos preguntas llevan a acuñar las definiciones de (sub)espacios
@@ -205,10 +205,10 @@ alcanzables y controlables.
 \end{definition}
 
 \begin{definition}[Subespacio controlable]
-	Dados dos instantes de tiempo $t_1>t_0\geq 0$, el subespacio controlable (or
+	Dados dos instantes de tiempo $t_1>t_0\geq 0$, el subespacio controlable (o
 	controlable hacia el origen) $\mathcal{C}[t_0,t_1]$ consiste en todos los
 	estados $x_0$ para los que existe una entrada $u:[t_0,t_1]\to \mathbb{R}^k$
-	que transfiera un estado $x_0\in\mathbb{R}^n$ a $x_1 = 0$; i.e.,
+	que transfiere un estado $x_0\in\mathbb{R}^n$ a $x_1 = 0$; es decir,
 	\begin{equation}
 		\mathcal{C}[t_0,t_1] := \Big\{x_0\in\mathbb{R}^n : \exists u(\cdot),\, 0 = \Phi(t_1,t_0)x_0 + \int_{t_0}^{t_1} \Phi(t_1,\tau)B(\tau)u(\tau)d\tau \Big\}.
 	\end{equation}
@@ -250,7 +250,7 @@ Dados dos instantes de tiempo $t_1 > t_0 \geq 0$,
 	x_1 = W_R(t_0,t_1)\eta_1.
 	\end{equation}
 	
-	Escoge $u(\tau) = B(\tau)^T\Phi(t_1, \tau)^T\eta_1$ y sustitúyela en
+	Escogemos $u(\tau) = B(\tau)^T\Phi(t_1, \tau)^T\eta_1$ y la sustituimos en
 	(\ref{eq: rs}), entonces tenemos que 
 
 	\begin{equation}
@@ -267,7 +267,7 @@ Dados dos instantes de tiempo $t_1 > t_0 \geq 0$,
 
 	Si (\ref{x1}) está en $\text{Im}\{W_R(t_0,t_1)\}$, entonces $x_1^T\mu = 0, \, \text{con }
 	\mu \in \text{Ker}\{W_R(t_0,t_1)\}$\footnote{Si $x\in\text{Ker}\{A^T\}$, entonces $A^Tx = 0$. Si $y\in\text{Im}\{A\}$, entonces  $y = A\eta$. Por lo
-	tanto, $x^Ty = x^TA\eta = \eta^TA^Tx = \eta \cdot 0 = 0$. Observa que $W_R^T
+	tanto, $x^Ty = x^TA\eta = \eta^TA^Tx = \eta \cdot 0 = 0$. Donde $W_R^T
 	= W_R$ por definción.}. Vamos a calcular 
 
 	\begin{equation}
@@ -285,13 +285,13 @@ Dados dos instantes de tiempo $t_1 > t_0 \geq 0$,
 \end{proof}
 
 \begin{remark}
-	Observa que hemos probado que $u(\tau) = B(\tau)^T\Phi(t_1,\tau)^T \eta_1$
+	Hemos probado que $u(\tau) = B(\tau)^T\Phi(t_1,\tau)^T \eta_1$
 	puede servir como una entrada de control para transferir $x_0 = 0$ a
 	$x_1\in\mathbb{R}^n$ en un tiempo finito $(t_1 - t_0)$. De hecho, esta es la
 	señal de control \emph{en lazo abierto de mínima energía}.
 \end{remark}
 
-Vamos a ver este hecho en más detalle. Considera otra señal de control  $\bar
+Vamos a ver este hecho en más detalle. Consideramos otra señal de control  $\bar
 u(t)$ tal que 
 
 \begin{equation}
@@ -313,13 +313,13 @@ $\bar u$
 &= \eta_1^T W_R(t_0,t_1)\eta_1 + \int_{t_0}^{t_1} ||v(\tau)||^2 d \tau + 2\eta_1^T \int_{t_0}^{t_1}B(\tau)\Phi(t_1,\tau)v(\tau) d \tau,
 \end{align}
 
-donde el tercer término es cero por (\ref{eq: ve}). Por lo tanto, si $\bar u(t)$
+donde el tercer término es cero por (\ref{eq: ve}). Por tanto, si $\bar u(t)$
 difiere $v(t)$ de $u(t)$, gastará $\int_{t_0}^{t_1} ||v(\tau)||^2 d\tau$ más
 energía que $u(t)$, como esperábamos ver.
 
 \subsection{Matriz de controlabilidad para un sistema lti}
 
-Consideremos un sistema lineal (\ref{eq: linsys}) con $A$ y $B$ con coeficientes
+Consideremos un sistema lineal (\ref{eq: linsys}) con $A$ y $B$ de coeficientes
 constantes. El teorema de Cayley-Hamilton nos permite escribir
 
 \begin{equation}
@@ -345,7 +345,8 @@ donde
 
 es la llamada \emph{matriz de controlabilidad} del sistema lti.
 
-\begin{remark}Observa que $\mathcal{C}[t_0,t_1]$ y $\mathcal{C}$  son diferentes
+\begin{remark}
+$\mathcal{C}[t_0,t_1]$ y $\mathcal{C}$  son diferentes
 objetos. El primero es un (sub)espacio, mientras que el segundo es una matriz.
 \end{remark}
 
@@ -374,16 +375,16 @@ variable temporal:
 	$t$ segundos, entonces también puede hacerlo en $\bar t \neq t$ segundos.
 \end{enumerate}
 
-\begin{definition}
+\begin{definition}[Par alcanzable]
 	Dados dos instantes de tiempo $t_1 > t_0 \geq 0$, el par $(A,B)$ del sistema
 	(\ref{eq: linsys}) se dice \emph{alcanzable} en $[t_0, t_1]$ si
 	$\mathcal{R}[t_0,t_1] = \mathbb{R}^n$. Es decir, si podemos alcanzar
 	cualquier estado en tiempo finito partiendo desde el origen.
 \end{definition}
 
-\begin{definition}
+\begin{definition}[Par controlable]
 	\label{def: con}
-	Dados dos instantes de tiempo $t_1 > t_0 \geq 0$, el par del sistema (\ref{eq:
+	Dados dos instantes de tiempo $t_1 > t_0 \geq 0$, el par $(A,B)$ del sistema (\ref{eq:
 	linsys}) se dice \emph{controlable} en $[t_0, t_1]$ si $\mathcal{C}[t_0,t_1]
 	= \mathbb{R}^n$. Es decir, si podemos alcanzar el origen partiendo desde
 	cualquier estado en tiempo finito.
@@ -393,12 +394,12 @@ variable temporal:
 El siguiente teorema es el resultado de combinar la Definición \ref{def: con}
 con el Teorema \ref{thm: spcon}:
 \begin{theorem}
-	El par (constante) $(A,B)$ es controlable si y solo si el rango de
+	El par (de matrices constantes) $(A,B)$ es controlable si y solo si el rango de
 	$\mathcal{C}$ es $n$.
 \end{theorem}
 
-El siguiente teorema se puede comprobar numéricamente a partir de los siguientes
-resultados.
+El siguiente teorema se puede comprobar numéricamente a partir de los resultados que mostraremos
+en lo que queda de capítulo.
 
 \begin{theorem}
 	\label{thm: atbt}
@@ -415,19 +416,20 @@ $\begin{bmatrix}A-\lambda I & B\end{bmatrix}$ es $n$.
 \end{theorem}
 
 \begin{remark}
-	Observa que el tener un sistema asintóticamente estable no implica el tener
+	Tener un sistema asintóticamente estable no implica tener
 	un sistema lti controlable. Por ejemplo, para el sistema 
 
 \begin{equation}
 	\dot x = \begin{bmatrix}-3 & 0 \\ 0 & -7\end{bmatrix}x + \begin{bmatrix}0 \\ 1\end{bmatrix}u, \quad x\in\mathbb{R}^2, u\in\mathbb{R},
 \end{equation}
-	Tenemos que el kernel de $B^T$ es generado por $\begin{bmatrix}1 \\ 0\end{bmatrix}$, el
-	cual es proporcional a un autovector de $A = A^T$. Entonces, el sistema no
-	es controlable según el teorema \ref{thm: atbt}. Observa que no tenemos
-	autoridad ninguna sobre $x_1$ a través de $u$. Sin embargo, es
-	asintóticamente estable. Uno puede ver que $x_{\{1,2\}}(t) \to 0$ para
-	$t\to\infty$ cuando $u = 0$. Recuerda que la controlabilidad trata de
-	transferir estados en \textbf{tiempo finito}.
+
+tenemos que el kernel de $B^T$ es generado por $\begin{bmatrix}1 \\ 0\end{bmatrix}$, el
+cual es proporcional a un autovector de $A = A^T$. Entonces, el sistema no
+es controlable según el teorema \ref{thm: atbt}. Es decir, no tenemos
+autoridad ninguna sobre $x_1$ a través de $u$. Sin embargo, es
+asintóticamente estable. Uno puede ver que $x_{\{1,2\}}(t) \to 0$ para
+$t\to\infty$ cuando $u = 0$. Recordemos que la controlabilidad trata de
+transferir estados en \textbf{tiempo finito}.
 \end{remark}
 
 El siguiente teorema solo se aplica cuando $A$ es una matriz de estabilidad.
@@ -440,11 +442,8 @@ Lyapunov:
 	\end{equation}  
 \end{theorem}
 
-\section{Estabilización de un sistema lti por realimentación de estados}
+\section{Estabilización basada en el test de Lyapunov de controlabilidad del Teorema \ref{TLY}}
 \label{sec: reak}
-
-\section{Estabilización basada en el test de Lyapunov de controlabilidad.
-Teorema \ref{TLY}}
 
 Si el par $(A,B)$ es controlable, entonces el par $(\mu I-A,B)$ también lo es.
 Esto puede probarse empleando el test de autovectores, ya que $A^T$ y $-\mu
