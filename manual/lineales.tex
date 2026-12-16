@@ -1,11 +1,11 @@
 \chapter{Sistemas lineales}\label{lineales}
 
 \section{Mapas lineales}
-En este capítulo nos vamos a centrar en una clase de sistema llamado
-\emph{sistema linea en el espacio de estados}. Pero primero necesitamos la noción de
-que es un \emph{mapa lineal}.
+En este capítulo nos vamos a centrar en una clase de sistemas llamados
+\emph{sistemas lineales en el espacio de estados}. Pero primero necesitamos la noción de
+qué es un \emph{mapa lineal}.
 
-\begin{definition} Considera un mapeado $H: V \to W$. Si $H$ preserva la
+\begin{definition}[Mapa lineal] Considera un mapeado $H: V \to W$. Si $H$ preserva la
 operación suma y la multiplicación por un escalar, es decir, si
 
 \begin{align}
@@ -21,13 +21,13 @@ Comprueba si los siguientes mapas son lineales:
 
 \begin{enumerate}
 	\item $H_1(v) := Av, A\in\mathbb{R}^{n\times n}, \quad v\in\mathbb{R}^n$ % sí
-	\item $H_2(v) := \frac{\mathrm{d}}{\mathrm{dt}}(v(t)), \quad
+	\item $H_2(v) := \frac{d}{dt}(v(t)), \quad
 	v\in\mathcal{C}^1$ % sí
-	\item $H_3(v) := \int_0^T v(t) dt, \quad v\in\mathcal{C}^1,
+	\item $H_3(v) := \int_0^T v(t) dt, \quad v\in\mathcal{C}^1,\ 
 	T\in\mathbb{R}_{\geq 0}$ % sí
-	\item $H_4(v) := D(v) := v(t - T), \quad v\in\mathcal{C}^1,
+	\item $H_4(v) := D(v) := v(t - T), \quad v\in\mathcal{C}^1,\ 
 	T\in\mathbb{R}_{\geq 0}$ % sí
-	\item $H_5(v) := Av + b, \quad A\in\mathbb{R}^{n\times n},
+	\item $H_5(v) := Av + b, \quad A\in\mathbb{R}^{n\times n};\
 	v,b\in\mathbb{R}^n$ % sí
 \end{enumerate}
 
@@ -38,15 +38,15 @@ estados.
 
 \begin{equation}
 	\Sigma := \begin{cases}
-	\dot x(t) &= A(t)x(t) + B(t)u(t), \quad x\in\mathbb{R}^n, u\in\mathbb{R}^k \\
+	\dot x(t) &= A(t)x(t) + B(t)u(t), \quad x\in\mathbb{R}^n,\ u\in\mathbb{R}^k \\
 	y(t) &= C(t)x(t) + D(t)u(t), \quad y\in\mathbb{R}^m
 	\end{cases}
 	\label{eq: linsys}
 \end{equation}
 
 \subsection*{Ejercicio}
- Escribe un sistema continuo y lineal en el espacio de estados como un diagrama
- de bloques entrada/salida y comprueba que es un mapa lineal.
+Escribe un sistema continuo y lineal en el espacio de estados como un diagrama
+de bloques entrada/salida y comprueba que es un mapa lineal.
 
 \subsection*{Ejercicio}
 Interconecta sistemas continuos y lineales en el espacio de estados y comprueba
@@ -54,9 +54,9 @@ que el sistema resultante es otro sistema continuo y lineal en el espacio de
 estados.
 
 \paragraph{}
-Reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista
-ambigedad, llamaremos sistema lineal al sistema continuo y lineal en el espacio
-de estados}, como en la figura (\ref{eq: linsys}), los siguientes casos:
+Después, reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista
+ambigüedad, llamaremos sistema lineal al sistema continuo y lineal en el espacio
+de estados.}, como en la figura (\ref{eq: linsys}), los siguientes casos:
 
 \begin{enumerate}
 	\item La conexión en serie (o en cascada) de dos sistemas lineales, i.e.,
@@ -82,7 +82,7 @@ de estados}, como en la figura (\ref{eq: linsys}), los siguientes casos:
 	\label{fig: series}
 \end{figure}
 
-\section{Solución a sistemas continuos lineales en el espacio de estados}
+\section{Solución a sistemas continuos y lineales en el espacio de estados}
 La solución a una ecuación diferencial ordinaria viene dada por la suma de dos
 soluciones: la solución a la parte homogénea y la solución a la parte no
 homogénea.
@@ -92,10 +92,11 @@ homogénea.
 	\label{eq: xdyn}
 \end{equation}
 
-\begin{theorem}{Serie de Peano-Barker.}
+\begin{theorem}[Serie de Peano-Barker]
 La solución única al sistema homogéneo $\dot x = Ax$ viene dada por
+
 \begin{equation}
-	x(t) = \Phi(t,t_0)x(t_0), \quad x(t_0)\in\mathbb{R}^n, t\geq 0,
+	x(t) = \Phi(t,t_0)x(t_0), \quad x(t_0)\in\mathbb{R}^n,\ t\geq 0,
 \end{equation}
 
 donde
@@ -151,10 +152,10 @@ son las soluciones al sistema
 invariantes en el tiempo, continuos y lineales en el espacio de
 estados}\label{5:lti}
 
-Son los sistemas en los que nos centraremos principalmente en el resto del curso y se les 
+Son los sistemas en los que nos centraremos principalmente el resto del curso y se les 
 conoce comunmente como sistemas \emph{lti} (linear time invariant). La
 matriz $\Phi(t,t_0)$ puede ser hallada analíticamente cuando $A$ es una matriz
-de coeficientes constantes. Ya que, si $A$ es constante, entonces podemos sacarla de las
+de coeficientes constantes, ya que, si $A$ es constante, entonces podemos sacarla de las
 integrales en (\ref{eq: ser}), quedando
 
 \begin{align}
@@ -204,22 +205,23 @@ Las siguientes propiedades de la función exponencial de una matriz son
 particularmente útiles para el estudio de los sistemas lineales:
 
 \begin{enumerate}
-\item La función $e^{tA}$ es la única solución de la ecuación,
+\item La función $e^{tA}$ es la solución única de la ecuación $\Dot{x}(t) = Ax(t)$.
 \item 
 \begin{equation*}
 \frac{d}{dt}e^{At} =Ae^{At}, \; e^{A0}=I
 \end{equation*}
 
-\item La columna $i$ de la matriz $e^{At}$ es la única solución al problema de
+\item La columna $i$ de la matriz $e^{At}$ es la solución única al problema de
 condiciones iniciales:
 
 \begin{equation*}
 	\dot x(t) = Ax(t), \; x(0) = e_i
 \end{equation*}
 
-donde $e_i$ es el vector $i$ de la base canónica de $\mathbb{R}^n$
+donde $e_i$ es el vector $i$-ésimo de la base canónica de $\mathbb{R}^n$
 
-\item Para todo $t,\ \tau \in \mathbb{R}$,
+\item Para todo $t,\tau \in \mathbb{R}$,
+
 \begin{equation*}
 e^{At}e^{A\tau} = e^{A(t+\tau)}
 \end{equation*}
@@ -230,9 +232,9 @@ Pero, en general, $e^{At}e^{Bt} \neq e^{(A+B)t}$.
 Antes de seguir con las propiedades, necesitamos introducir un teorema
 importante.
 
-\begin{theorem}{Teorema de Cayley-Hamilton.}
-Toda matriz $A$ de dimensión $n\times n$, satisface su polinomio característico.
-Es decir, si el polinomio característico de $A$ es,
+\begin{theorem}[Teorema de Cayley-Hamilton]
+Toda matriz $A$ de dimensión $n\times n$ satisface su polinomio característico.
+Es decir, si el polinomio característico de $A$ es
 
 \begin{equation*}
 P_A(s) = s^n + a_1s^{n-1}+a_2s^{n-2}+ \cdots + a_{n-1}s + a_n
@@ -298,8 +300,7 @@ La última propiedad, puede deducirse fácilmente de (\ref{eq:p6}).
 Para continuar examinando las soluciones de los sistemas lineales, necesitamos
 el siguiente resultado de álgebra lineal.
 
-\begin{theorem}
-\textbf{Forma de Jordan}. Para una matriz cuadrada $A\in\mathbb{C}^{n \times
+\begin{theorem}[Forma de Jordan] Para una matriz cuadrada $A\in\mathbb{C}^{n \times
 n}$, existe un cambio de base no singular $P\in\mathbb{C}^{n \times n}$ que
 transforma $A$ en
 \begin{equation}
@@ -324,12 +325,12 @@ donde $J_i$ es el bloque de Jordan con forma
 	\end{bmatrix}_{n_i\times n_i},
 \end{equation}
 
-donde cada $\lambda_i$ es un autovalor de $A$ y el número de bloques
+cada $\lambda_i$ es un autovalor de $A$ y el número de bloques
 de Jordan, $l$, es igual al número total de autovectores independientes de $A$. La
-matrix $J$ es única (descontando reordenación de filas/columnas) y es
-llamada la \textbf{forma normal de Jordan} de $A$. Nota: el bloque de Jordan
+matriz $J$ es única (salvo reordenación de filas/columnas) y es
+llamada la \textbf{forma normal/canónica de Jordan} de $A$. Nota: el bloque de Jordan
 más pequeño posible es el de imensión $1\times 1$, que contiene
-exclusivamente el autovalor: $J_s = \lambda_s$
+exclusivamente el autovalor $J_s = \lambda_s$
 \end{theorem}
 
 Partiendo de la observación $A = PJP^{-1}$, entonces es fácil probar que 
@@ -338,7 +339,7 @@ Partiendo de la observación $A = PJP^{-1}$, entonces es fácil probar que
 	A^k = PJ^kP^{-1},
 \end{equation}
 
-de forma que podamos calcular la exponencial de $At$ como
+de forma que podemos calcular la exponencial de $At$ como
 
 \begin{align}
 	\exp(At) &= P\left(\sum_{k=0}^\infty \frac{t^k}{k!} \begin{bmatrix}J_1^k & 0 & \cdots & 0 \\ 0 & J_2^k & \cdots & 0 \\ \vdots & \vdots & \cdots & \vdots \\ 0 & 0 & \cdots & J_l^k \end{bmatrix} \right) P^{-1} \nonumber \\
@@ -356,7 +357,7 @@ entonces la solución (\ref{eq: xexp}) puede escribirse como
 	\label{eq: xtdiag}
 \end{equation}
 
-donde $p_i\in\mathbb{R}^n$ es la columna $i$ de $P$, representando un autovector
+donde $p_i\in\mathbb{R}^n$ es la columna $i$-ésima de $P$, representando un autovector
 de $A$, y $c_i\in\mathbb{R}$ son coeficientes constantes acorde a la condición
 inicial $x(0)$.
 
@@ -383,34 +384,33 @@ Pero primero, es bueno definir algunos conceptos básicos,
 
 \begin{definition}[Multiplicidad algebraica de un autovalor]
 Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
-algebraica de un autovalor $\lambda$ de la matriz $A$ al número de veces que
-dicho autovalor aparece como raíz del polinomio característico de
-$A$, $P_A(s)$. 
+algebraica de un autovalor $\lambda$ al número de veces que
+dicho autovalor aparece como raíz del polinomio característico $P_A(s)$. 
 \qed
 \end{definition}
 
 \begin{definition}[Multiplicidad geométrica de un autovalor]
 Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad
-geométrica de un autovalor $\lambda$ de la matriz $A$ al número de autovectores
-linealmente independientes asociados a dicho autovalor $\lambda$. 
+geométrica de un autovalor $\lambda$ al número de autovectores
+linealmente independientes asociados a dicho autovalor. 
 \qed
 \end{definition}
 
 Podemos determinar ahora los bloques de Jordan que tendrá la forma normal de
 Jordan de una matriz:
 \begin{itemize}
-\item El numero de bloques de Jordan asociados con un autovalor $\lambda$ debe
+\item El número de bloques de Jordan asociados a un autovalor $\lambda$ debe
 ser igual a la multiplicidad geométrica de $\lambda$
-\item Autovalores con multiplicidad algebráica 1 dan lugar a siempre a bloques
+\item Autovalores con multiplicidad algebraica 1 dan lugar a siempre a bloques
 de Jordan de tamaño $1\times 1$.
-\item Autovalores con multiplicidad algebráica dos dan lugar a un bloque
+\item Autovalores con multiplicidad algebraica dos dan lugar a un bloque
 $2\times 2$ si su multiplicidad geométrica es 1, o a dos bloques $1\times 1$ si
 su multiplicidad geométrica es 2
-\item Autovalores con multiplicidad algebráica tres pueden dar lugar a 1 bloque
+\item Autovalores con multiplicidad algebraica tres pueden dar lugar a 1 bloque
 $3\times 3$ si su multiplicidad geométrica es 1, o un bloque $2\times 2$ y otro
 bloque $1\times 1$ si su multiplicidad geométrica es 2, o a un tres bloques
 $1\times 1$ si su multiplicidad geométrica 3.
-\item etc, etc$\ldots$
+\item etc
 \end{itemize}
 
 Podemos volver ahora al cálculo de $\exp(At)$ para el caso en que su forma de
@@ -418,7 +418,7 @@ Jordan no es una matriz diagonal. De acuerdo con la ecuación (\ref{eq:
 expAJordan}),  deberíamos calcular la exponencial de cada uno de su bloques,
 $\exp(J_it)$. El cálculo es tedioso, pues implica obtener una expresión para las
 potencias $J_i^k$ de los bloques de Jordan, sustituir dichos valores en la serie de
-Taylor de $\exp(J_i)t$ y simplificar el resultado. A continuación tenéis el
+Taylor de $\exp(J_i t)$ y simplificar el resultado. A continuación mostramos el
 resultado de la expresión de $\exp(J_it)$ para un bloque de Jordan genérico
 $J_i$,
 
@@ -439,7 +439,7 @@ $J_i$,
 	\end{bmatrix}_{n_i\times n_i}
 \end{equation}
 
-So observamos los elementos de $e^{J_it}$, es fácil sacar conclusiones sobre la
+Si observamos los elementos de $e^{J_it}$, es fácil sacar conclusiones sobre la
 estabilidad del sistema $\dot x = Ax$:
 
 \begin{enumerate}
@@ -465,9 +465,9 @@ en el tiempo, continuo y lineal en el espacio de estados.
 
 \paragraph{}
 Será de gran utilidad entonces encontrar una relación entre ambos tipos de sistemas. Si $f(x,u)$ y $g(x,u)$ son reales y analíticas en un entorno de un punto específico
-$(x^*,u^*)$, entonces podemos trabajar con aproximaciones de Taylor de $f(x,u)$
-y $g(x,u)$ en ese mismo entorno. Cuando nos quedamos en orden uno en la
-aproximación es lo que se conoce como \emph{linealización}.
+$(x^*,u^*)$, entonces podemos trabajar con aproximaciones de Taylor de $f$
+y $g$ en ese mismo entorno. Cuando nos quedamos a primer orden en la
+aproximación, se dice que estamos \emph{linealizando el sistema}.
 
 \begin{equation}
 	\Sigma := \left.\begin{cases}
@@ -505,16 +505,17 @@ donde las matrices que aparecen en el sistema \emph{linealizado} son los jacobia
 		\frac{\partial g_m}{\partial u_1} & \dots & \frac{\partial g_m}{\partial u_k}
 	\end{bmatrix}_{|_{x=x^*, u=u^*}}. \nonumber
 \end{align}
+
 Informalmente, estamos calculando la sensibilidad (hasta primer orden) de $f$ y
 $g$ cuando hacemos una variación pequeña de $x$ y $u$ alrededor de $(x^*,u^*)$.
 Cómo de pequeña ha de ser esa variación depende del sistema $\Sigma$. En
 particular, cuando diseñemos controladores basados en linealizar alrededor de un
-punto, daremos cotas para $\delta x$ y $\delta u$ de forma que el
+punto, daremos cotas para $\delta x$ y $\delta u$ tales que el
 controlador pueda garantizar estabilidad.
 
 \begin{example}[Linealización del péndulo invertido]
 Más adelante, veremos que podemos diseñar una entrada de control $u(t)$, es decir,
-una señal que ha de seguir el torque $T$ en (\ref{eq: f}) de tal manera que
+una señal que ha de seguir el torque $T$ en (\ref{eq: f}), de tal manera que
 $\theta$ y $\dot\theta$ converjan a unos valores constantes o trayectorias
 deseadas.
 
@@ -523,7 +524,7 @@ Por ejemplo, vamos a fijar un punto constante de interés $x^* =
 marca a cero. Esta situación corresponde a una situación de equilibrio para el
 ángulo $\theta$. Para hallar el $u^*(t)$ en (\ref{eq: f}) necesario para tal
 equilibrio, necesitamos que
-$\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\theta \\ \dot\theta
+$\frac{d}{dt}\left(\begin{bmatrix}\theta \\ \dot\theta
 \end{bmatrix}\right) = \begin{bmatrix}0 \\ 0 \end{bmatrix}$. Una inspección a la
 dinámica (\ref{eq: dyn}) nos responde que
 
@@ -553,7 +554,7 @@ y $(\ref{eq: g})$, por lo que,
 llegamos entonces a que,
 
 \begin{align}
-	\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix}\right) &= \begin{bmatrix}0 & 1 \\ \frac{g}{l}\cos\theta & -\frac{b}{ml^2} \end{bmatrix}_{|_{\theta=\theta^*}} \begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + \begin{bmatrix}0 \\ 1 \end{bmatrix} \delta T \nonumber \\
+	\frac{d}{dt}\left(\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix}\right) &= \begin{bmatrix}0 & 1 \\ \frac{g}{l}\cos\theta & -\frac{b}{ml^2} \end{bmatrix}_{|_{\theta=\theta^*}} \begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + \begin{bmatrix}0 \\ 1 \end{bmatrix} \delta T \nonumber \\
 		\delta y &= \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + 0 \, \delta T,
 \end{align}
 
@@ -621,7 +622,7 @@ Uno puede probar (\ref{eq: lya}) si considera
 	\label{eq: P}
 \end{equation}
 Pista: Primero, sustituye $P$ en (\ref{eq: lya}), y después verifica el cálculo
-$\frac{\mathrm{d}}{\mathrm{dt}}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que
+$\frac{d}{dt}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que
 $P$ es única, entonces $P$ ha de ser positiva definida acorde a su definición
 (\ref{eq: P}).
 
