@@ -983,9 +983,9 @@ sistema (\ref{eq: sisnl}).
 	con el Teorema \ref{thm: ack}.
 	\item Si $(A,B)$ no es controlable, pero sí estabilizable, entonces calcula $K$
 	a través del test de Lyapunov para la estabilización como en (\ref{eq: K}).
-	\item Felicidades! Escoge\footnote{Recuerda que nos referimos muchas veces a
-	$u(t)$ como la entrada al sistema lti, para el sistema lineal no olvides que
-	es $u(t) = u^*(t) + \delta u(t)$, es decir, para el sistema no lineal tendríamos
+	\item Felicidades! Escoge\footnote{Nos referimos muchas veces a
+	$u(t)$ como la entrada al sistema lti, para el sistema lineal sin embargo, esta sería 
+	$u(t) = u^*(t) + \delta u(t)$, es decir, para el sistema no lineal tendríamos
 	que usar $u(t) = u^* -K\delta x$.}  $u(t) = -Kx(t)$ o $u(t) = -K\hat x(t)$ si has
 	necesitado de un estimador.
 	\item Por último recuerda que el controlador ha sido diseñado para un
@@ -996,7 +996,7 @@ sistema (\ref{eq: sisnl}).
 
 \section{Seguimiento por parte de la salida de una consigna constante}
 
-Considera el siguiente sistema lti con dos señales de salida
+Consideremos el siguiente sistema lti con dos señales de salida
 
 \begin{equation}
 	\Sigma := \begin{cases}
@@ -1008,32 +1008,31 @@ Considera el siguiente sistema lti con dos señales de salida
 \end{equation}
 
 Hasta ahora nos hemos centrado en hacer el origen del vector de estados en
-(\ref{eq: linsys2}) estable, y por lo tanto las señales de salida $y_{1,2}(t) =
+(\ref{eq: linsys2}) estable y, por tanto, las señales de salida $y_{1,2}(t) =
 C_{1,2}x(t)$ convergen a cero si $x(t) \to 0$ cuando $t\to\infty$.
 
 \paragraph{}
 Por mantener esta sección corta, vamos a considerar que $C_1 = I$, es decir, que
-podemos medir todos los estados $x$ a partir de la salida $y_1$. Vamos a
-utilizar esta señal para después diseñar un controlador de realimentación de
+podemos medir todos los estados $x$ a partir de la salida $y_1$; 
+utilizaremos esta señal para después diseñar un controlador de realimentación de
 estados. Si $C_1$ fuera una matriz arbitraria pero el par $(A,C_1)$ fuera
 observable, la técnica explicada en esta sección seguiría siendo aplicable con
 el uso de un estimador.
 
 \paragraph{}
-En esta sección vamos a centrarnos en que dada una consigna constante
-$y_d\in\mathbb{R}^l$, entonces que el objetivo sea obtener $y_2(t) \to y_d$ para
-$t\to\infty$.
+En esta sección vamos a centrarnos en conseguir que $y_2(t) \to y_d$ para
+$t\to\infty$, dada una consigna constante $y_d\in\mathbb{R}^l$.
 
 \paragraph{}
 \begin{remark}
-Observa que para que $y_2(t)$ pueda alcanzar un valor arbitrario $y_d$, entonces
+Para que $y_2(t)$ pueda alcanzar un valor arbitrario $y_d$, entonces
 ha de existir un estado $x_d\in\mathbb{R}^n$ tal que $y_d = C_2x_d$. Es decir,
-necesitamos la condición de que $C_2$ sea de rango máximo para poder imponer sin
+necesitamos que $C_2$ sea de rango máximo para poder imponer sin
 problemas un $y_d$ arbitrario.
 \end{remark}
 
 \paragraph{}
-Considera el cambio de variable $\tilde x(t) = x(t) - x_d$, entonces el sistema
+Sea el cambio de variable $\tilde x(t) = x(t) - x_d$, entonces el sistema
 (\ref{eq: linsys2}) se puede reescribir como
 
 \begin{equation}
@@ -1041,11 +1040,11 @@ Considera el cambio de variable $\tilde x(t) = x(t) - x_d$, entonces el sistema
 		\dot{\tilde x}(t) &= A\tilde x(t) + Bu(t) + Ax_d \\
 	\tilde y_1(t) &= \tilde x(t)  \\
 	\tilde y_2(t) &= C_2\tilde x(t)
-	\end{cases},
+	\end{cases};
 	\label{eq: linsys3}
 \end{equation}
 
-y si existe una solución $u^*$ tal que $Bu^* = -Ax_d$, entonces con una entrada
+si existe una solución $u^*$ tal que $Bu^* = -Ax_d$, entonces con una entrada
 $u = \tilde u + u^*$ tenemos que
 
 \begin{equation}
@@ -1059,10 +1058,10 @@ $u = \tilde u + u^*$ tenemos que
 
 para el cual podemos encontrar una matriz $K\in\mathbb{R}^{n\times n}$ tal que
 $u(t) = K (x(t) - x_d) + u^*$ haga el origen de (\ref{eq: linsys4})
-asintóticamente estable. Observa que si $\tilde y_2 \to 0$ cuando $t\to\infty$,
-entonces $y_2(t) \to y_d$ cuando $t\to\infty$. También observa que para el diseño de $K$,
+asintóticamente estable. Nótese que si $\tilde y_2 \to 0$ cuando $t\to\infty$,
+entonces $y_2(t) \to y_d$ cuando $t\to\infty$; para el diseño de $K$,
 las matrices $A$ y $B$ de (\ref{eq: linsys4}) son las mismas que en (\ref{eq:
-linsys2}). Vamos a resumir este resultado en el siguiente teorema
+linsys2}). Resumimos este resultado en el siguiente teorema.
 
 \begin{theorem}
 	Dado el sistema lti (\ref{eq: linsys2}) con $C_1 = I$, entonces $y_2(t) \to
@@ -1082,38 +1081,37 @@ $$
 \subsubsection{Control integral}
 El Teorema (\ref{thm: ff}) se basa fundamentalmente en que hay que conocer con
 exactitud las matrices $A$ y $B$ para poder calcular una señal en \emph{lazo
-abierto} $u^*$. Cualquier error de modelado puede hacernos calcular la $u^*$
+abierto} $u^*$. Cualquier error de modelado puede hacernos calcular una $u^*$
 equivocada y consecuentemente $y_2(t)$ puede no converger al valor $y_d$ deseado.
 
 \paragraph{}
-Vamos a utilizar la técnica conocida como \emph{control integral} para
-garantizar que $y_2(t) \to y_d$ aún bajo errores de modelado. Definamos la
-siguiente señal (error integral)
+Para garantizar que $y_2(t) \to y_d$, aún bajo errores de modelado, 
+vamos a utilizar una técnica conocida como \emph{control integral}. 
+Definamos la siguiente señal (que llamaremos error integral)
 
 \begin{equation}
-	e_i(t) := \int_0^t (y_2(t) - y_d) \mathrm{dt},
+	e_i(t) := \int_0^t (y_2(t) - y_d) \mathrm{dt}.
 	\label{eq: ei}
 \end{equation}
 
-cuya dinámica viene dada por
+Su dinámica viene dada por
 
 \begin{equation}
 	\dot e_i(t) = y_2(t) - y_d + e_i(0), \quad e_i(0)\in\mathbb{R}^l,
 	\label{eq: dei}
 \end{equation}
 
-donde, por conveniencia y porque tenemos esa libertad, igualamos $e_i(0) = 0$. Observa
-que cuando $y_2 = y_d$, entonces (\ref{eq: ei}) es cero, es decir, la señal $e_i(t)$
-está en equilibrio. Vamos a apilar las señales $x$ y $e_i$ y analizar su
-dinámica.
+donde, por conveniencia y porque tenemos esa libertad, elegimos $e_i(0) = 0$. Cuando $y_2 = y_d$, entonces (\ref{eq: ei}) es cero, es decir, la señal $e_i(t)$
+está en equilibrio. Apilando las señales $x$ y $e_i$ y analizar su
+dinámica,
 
 \begin{equation}
-	\begin{bmatrix}\dot x \\ \dot e_i\end{bmatrix} = \begin{bmatrix}A & 0 \\ C_2 & 0\end{bmatrix}\begin{bmatrix}x \\ e_i\end{bmatrix} + \begin{bmatrix}B \\ 0 \end{bmatrix} u + \begin{bmatrix}0 \\ -I\end{bmatrix} y_d.
+	\begin{bmatrix}\dot x \\ \dot e_i\end{bmatrix} = \begin{bmatrix}A & 0 \\ C_2 & 0\end{bmatrix}\begin{bmatrix}x \\ e_i\end{bmatrix} + \begin{bmatrix}B \\ 0 \end{bmatrix} u + \begin{bmatrix}0 \\ -I\end{bmatrix} y_d;
 	\label{eq: xei}
 \end{equation}
 
-Ahora vamos a proponer la siguiente ley de control $u = -\begin{bmatrix}K &
-K_I\end{bmatrix}\begin{bmatrix}x \\ e_i \end{bmatrix} = -Kx -K_Ie_i$, entonces
+podemos proponer la siguiente ley de control: $u = -\begin{bmatrix}K &
+K_I\end{bmatrix}\begin{bmatrix}x \\ e_i \end{bmatrix} = -Kx -K_Ie_i$. Entonces
 tenemos que
 
 \begin{equation}
@@ -1123,24 +1121,23 @@ tenemos que
 
 Si los autovalores de la matriz $\begin{bmatrix}A-BK & -BK_I \\ C_2 &
 0\end{bmatrix}$ son estables, entonces el sistema (\ref{eq: xeta2}) es
-exponencialmente estable pero el equilibrio no estará en el origen ya que
+exponencialmente estable pero el equilibrio no estará en el origen, ya que
 está forzado por el término $\begin{bmatrix}0 \\ -I\end{bmatrix} y_d$.
-Independientemente del nuevo equilibrio\footnote{Si $\begin{bmatrix}A-BK &
+Independientemente de que el nuevo equilibrio\footnote{Si $\begin{bmatrix}A-BK &
 -BK_I \\ C_2 & 0\end{bmatrix}$ es una matriz de estabilidad y $C_2$ es de
 rango máximo, el conjunto de equilibrio de (\ref{eq: xeta2}) puede
 demostrarse que vale $\mathcal{E} := \{x, e \, : \, C_2x = y_d, \, x =
 (A-BK)^{-1}K_Ie, \, y_d\in\mathbb{R}^l\}$, es decir $[x(t),e(t)] \to
-\mathcal{E}$ para $t\to\infty$. } \emph{forzado}, lo que si es cierto es
-que en el equilibrio tenemos que $\dot e_i = 0$, por lo que $y_2 = y_d$. La
-salida $y_2$ ha alcanzado el valor deseado y es tolerante a errores de
-modelado en $A$ y $B$ ya que la dinámica de $e_i(t)$ no depende de ellos. No
+\mathcal{E}$ para $t\to\infty$. } sea \emph{forzado}, tenemos de todas formas que en él $\dot e_i = 0$, por lo que $y_2 = y_d$. La
+salida $y_2$ ha alcanzado entonces el valor deseado y es tolerante a errores de
+modelado en $A$ y $B$, ya que la dinámica de $e_i(t)$ no depende de ellas. No
 obstante, grandes errores de modelado, por ejemplo para $\tilde A$ y $\tilde
 B$ podrían hacer que la matriz $\begin{bmatrix}\tilde A-\tilde BK & -BK_I \\ C_2
 & 0\end{bmatrix}$ tenga autovalores con parte real positiva.
 
 \paragraph{}
 ¿Podemos encontrar $K = \begin{bmatrix}K & K_I\end{bmatrix}$ tal que
-$\begin{bmatrix}A-BK & -BK_I \\ C_2 & 0\end{bmatrix}$ pueda tener los
+$\begin{bmatrix}A-BK & -BK_I \\ C_2 & 0\end{bmatrix}$ pueda tener sus
 autovalores donde nosotros queramos? Para ello hay que responder antes a la
 siguiente pregunta:
 
@@ -1151,8 +1148,9 @@ respuesta es afirmativa, entonces podemos encontrar una matriz
 $K\in\mathbb{R}^{(n+l)\times(n+l)}$ tal que $u = -K \begin{bmatrix}x \\ e_i
 \end{bmatrix}$ haga el sistema (\ref{eq: xeta2}) exponencialmente estable.
 
-\begin{example}[Sistema mecánico elemental amortiguado] Consideremos el sistema
-dinámico,
+\begin{example}[Sistema mecánico elemental amortiguado]
+Consideremos el sistema dinámico,
+
 \begin{equation*}
 \begin{bmatrix}
 \dot x_1 \\
@@ -1168,15 +1166,15 @@ x_2
 \end{bmatrix}+ 
 \begin{bmatrix}
 0 \\ 1
-\end{bmatrix}u
+\end{bmatrix}u.
 \end{equation*}
+
 Podemos pensar en $x_1$ como la posición de un móvil que se mueve sobre una
 línea recta y en $x_2$ como su velocidad. Supongamos que intentamos hacerle
 alcanzar una posición final $x_{1d}$ y una velocidad final $x_{2d} \neq 0$. Es
-evidente que los dos objetivos son imposibles de conseguir simultáneamente.
-Supongamos aun así que lo intentamos. Para ello, ampliamos nuestro sistema de modo que 
+evidente que los dos objetivos son imposibles de conseguir simultáneamente; supongamos aun así que lo intentamos. Para ello, ampliamos nuestro sistema de modo que 
 contenga la señal de error, empleando la ecuación (\ref{eq: xei}) con $C_2
-= I ;\,  e_i = x_i-x_{id}$ obtenemos,
+= I \ \text{y }  e_i = x_i-x_{id}$ obtenemos,
 
 \begin{equation*}
 \begin{bmatrix}
@@ -1216,10 +1214,10 @@ e_2
 \end{bmatrix}
 \begin{bmatrix}
 x_{1d}\\x_{2d}
-\end{bmatrix}
+\end{bmatrix}.
 \end{equation*}
 
-Podemos ahora comprobar si el sistema ampliado es controlable,
+Comprobemos ahora si el sistema ampliado es controlable,
 
 \begin{equation*}
 \mathcal{C} = [\bar{B},\ \bar{A} \bar{B},\ \bar{A}^2\bar{B},\ \bar{A}^3\bar{B}]  = 
@@ -1231,9 +1229,9 @@ Podemos ahora comprobar si el sistema ampliado es controlable,
 \end{bmatrix}.
 \end{equation*}
 
-Es suficiente comparar la fila primera y la última para ver que la matriz
-de controlabilidad tiene rango menor que cuatro, con lo que el sistema no es
-controlable.
+Es suficiente comparar la primera fila y la última para ver que la matriz
+de controlabilidad tiene rango menor que cuatro, por lo que, como era de esperar,
+el sistema no es controlable.
 
 \paragraph{}
 Se deja como ejercicio comprobar que si tratamos de controlar solo la posición

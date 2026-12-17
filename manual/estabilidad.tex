@@ -25,20 +25,20 @@ otra condición inicial $\hat x_0$, se verifica
 \|\hat x_0-x_0\|<r \Rightarrow \|x(t;\hat x_0) - x(t;x_0)\|<R, \forall t \geq 0.
 \end{equation}
 
-En otro caso se dice que la solución es inestable 
+Si no existieran dichos $r,\ R$, se dice entonces que la solución es inestable 
 \qed
 \end{definition}
 
 \begin{definition}[Estabilidad asintótica]
 Una solución $x(t;x_0)$ para el sistema \ref{eq: sis1} se dice que es
-asintóticamente estable si es estable y además  $\exists r>0$, tal que dada otra
+asintóticamente estable si es estable y además  $\exists r>0$ tal que, dada otra
 condición inicial $\hat x_0$, se verifica
 
 \begin{equation}
 \|\hat x_0-x_0\|<r \Rightarrow \lim_{t \to \infty}\|x(t;\hat x_0) - x(t;x_0)\|=0,
 \end{equation}
 
-es decir, cualquier solución con condición inicial próxima  a $x(t;x_0)$
+es decir, cualquier solución con condición inicial próxima a la de $x(t;x_0)$
 converge a $x(t;x_0)$
 \qed
 \end{definition}
@@ -51,9 +51,9 @@ marginalmente estable
 
 \begin{definition}[Estabilidad exponencial]
 Una solución $x(t;x_0)$ para el sistema \ref{eq: sis1} se dice que es
-exponencialmente estable si es estable y además  $\exists r>0$, tal que dada
-otra condición inicial $\hat x_0$ se verifica que existen $\alpha>0 \ \text{y} \ \lambda
->0$, tales que
+exponencialmente estable si es estable y además  $\exists r>0$ tal que, dada
+otra condición inicial $\hat x_0$, se verifica que existen $\alpha>0 \ \text{y} \ \lambda
+>0$ tales que
 
 \begin{equation}
 \|\hat x_0-x_0\|<r \Rightarrow \|x(t;\hat x_0) - x(t;x_0)\| \leq \|\hat x_0 - x_0\| \alpha e^{-\lambda t}.
@@ -61,8 +61,8 @@ otra condición inicial $\hat x_0$ se verifica que existen $\alpha>0 \ \text{y} 
 \qed
 \end{definition}
 
-Por último indicar que cuando la estabilidad se cumple para cualquier condición
-inicial, $\hat{x}_0  \in \mathbb{R}^n$, la solución $x(t;x_0)$ se denomina
+Por último, si la estabilidad se cumple para cualquier condición
+inicial $\hat{x}_0  \in \mathbb{R}^n$, la solución $x(t;x_0)$ se denomina
 \emph{globalmente} estable.
  
 \subsection{Puntos de equilibrio} 
@@ -74,7 +74,7 @@ Dado un sistema dinámico definido por las ecuaciones
 y = g(x,u), \label{eq:7}
 \end{align}
 
-donde $x \in \mathbb{R}^n$, $u \in \mathbb{R}^m$ e $y \in \mathbb{R}^l$. Se
+donde $x \in \mathbb{R}^n$, $u \in \mathbb{R}^m$ y $y \in \mathbb{R}^l$. Se
 definen como puntos de equilibrio o puntos estacionarios los valores del vector
 de estados $\overline x$ y del vector de entradas $\overline u$ para los cuales
 el estado y, consecuentemente, la salida del sistema permanecen constantes,
@@ -90,6 +90,7 @@ Si el vector de estados no cambia, su derivada será cero. Por tanto, mientras n
 se altere el valor de la entrada, el sistema permanecerá en el mismo estado y el
 valor del vector de salidas permanecerá también constante. 
 
+\paragraph{}
 Podemos, a partir de esta definición, obtener algunas propiedades importantes de
 los puntos de equilibrio:
 
@@ -98,7 +99,7 @@ los puntos de equilibrio:
 indefinidamente. (Todas las derivadas temporales de las componentes del vector
 de estado son cero).
 \item Desde el punto de vista del control de sistemas, los puntos de equilibrio
-juegan un papel importante ya que representan condiciones de operación
+juegan un papel muy importante, ya que representan condiciones de operación
 constante.
 \item Un sistema dinámico puede tener uno o más puntos de equilibrio, o no tener
 ninguno. 
@@ -108,7 +109,7 @@ ninguno.
 Para simplificar el estudio de la estabilidad,
 podemos empezar por considerar el caso de sistemas autónomos con entrada nula
 $(u = 0, \ \forall t)$. La salida evoluciona a partir de un estado inicial
-$x_0\equiv x(t_0)$,
+$x_0 := x(t_0)$,
 
 \begin{align}
 \dot{x} = f(x) \label{eq:310}\\
@@ -117,8 +118,8 @@ y = g(x)
 
 \paragraph{Sistemas realimentados.}
 Del mismo modo, podemos considerar sistemas
-en los que la entrada es una función directa del valor de los estados;
-$\textbf{u}= \textbf{k(x)}$. Hablaremos entonces de un \emph{sistema
+en los que la entrada es una función directa del valor de los estados,
+$u= k(x)$; hablaremos entonces de un \emph{sistema
 realimentado}. A efectos de análisis de la estabilidad del sistema, no hay
 diferencia entre un sistema realimentado y un sistema autónomo, pues
 
@@ -130,7 +131,7 @@ y = g(x,k(x)) = \bar{g}(x)
 El nombre de sistema realimentado proviene de considerar que se están
 \emph{realimentando} los estados en la entrada del sistema. El concepto de
 realimentación constituye uno de los pilares de los sistemas de control, como ya vimos en teoremas
-pasados. La figura \ref{fig:rea} muestra esquemáticamente este concepto.
+pasados, y la figura \ref{fig:rea} recuerda esquemáticamente este concepto.
 
 \begin{figure}[H]
 \centering
@@ -159,8 +160,8 @@ ejemplo, qué sucede si apartamos a un sistema de su ciclo límite, a un satéli
 de su órbita o, en general, a un vehículo controlado de su trayectoria. 
 
 \paragraph{}
-Supongamos que $x_e(t;x_0)$ es una solución para el sistema, representado por
-las ecuaciones \ref{eq:310} y \ref{eq:311}, con condición inicial $x_e(0) =
+Supongamos que $x_e(t;x_0)$ es una solución para el sistema representado por
+las ecuaciones \ref{eq:310} y \ref{eq:311} con condición inicial $x_e(0) =
 x_0$. Si tomamos una condición inicial ligeramente distinta $x(0) = x_e(0) +
 \delta x_0$, obtendremos una solución distinta $x(t;x_0+\delta x_0)$. Si
 consideramos la primera de las soluciones como la solución deseada o nominal,
@@ -180,16 +181,16 @@ Pero esta diferencia es a su vez solución del siguiente sistema dinámico,
 con la condición inicial $e(0) = \delta x_0$. Como $h(0,t) = 0 \ \forall t$,
 estudiar la estabilidad del sistema original respecto a la solución nominal, es
 equivalente a estudiar la estabilidad del punto de equilibrio $e=0$ para el
-sistema  \ref{eq:315}. Por último observar que el sistema \ref{eq:315} no es un
+sistema  \ref{eq:315}. Por último, nótese que el sistema \ref{eq:315} no es un
 sistema autónomo, depende explícitamente del tiempo debido a la presencia de la
 solución nominal $x_e(t)$ en su definición.
 
-\section{Estabilidad de Lyapunov}
+\section{Estabilidad Lyapunov}
 En esta sección vamos a centrarnos en el estudio de la estabilidad de los
-puntos de equilibrio. 
+puntos de equilibrio según la teoría que desarrolló Aleksandr Lyapunov\footnote{En teoría la transcripción a español de su apellido es Liapunov, pero mantenemos la convención inglesa por coherencia con la mayoría de literatura en física.}. 
 
 \paragraph{}
-Habitualmente, cuando se trata de la estabilidad de los puntos de equilibrio se
+Habitualmente, cuando se trata la estabilidad de los puntos de equilibrio se
 suele hablar de estabilidad en el \emph{sentido} de Lyapunov. Aleksandr
 Mikhailovich Lyapunov fue un matématico ruso, de finales del siglo XIX, que
 estableció los fundamentos de la teoría de la estabilidad que ahora lleva su
@@ -197,20 +198,20 @@ nombre.
 
 \paragraph{}
 Un punto de equilibrio de un sistema dinámico es \emph{estable} si toda
-solución que comienzan cerca del punto de equilibrio permanece cercana al punto
-de equilibrio; en otro caso, el punto de equilibrio es inestable. Es
-\emph{asintóticamente estable} si toda solución que empieza próxima al punto de
-equilibrio no solo permanecen cerca del punto de equilibrio sino que tiende a
+solución que comienza cerca de dicho punto, permanece cercana a él; en otro caso, 
+el punto de equilibrio es inestable. Decimos que el punto de equilibrio es
+\emph{asintóticamente estable} si toda solución que empieza próxima al mismo no solo
+permanece cerca, sino que tiende a
 él cuando el tiempo tiende a infinito.
 
 \paragraph{}
 Podemos relacionar directamente la estabilidad de un punto de equilibrio con la
 estabilidad de las soluciones del sistema,  definida en (\ref{esttr}), si
 consideramos  un punto de equilibrio como una solución del sistema dinámico
-cuya condición inicial es el propio punto de equilibrio: $x(t;\overline x) =
+cuya condición inicial es el propio punto de equilibrio, $x(t;\overline x) =
 \overline x$.
 
-\subsection{Estabilidad de Lyapunov para sistemas autónomos}
+\subsection{Estabilidad Lyapunov para sistemas autónomos}
 Consideremos un sistema autónomo genérico,
 
 \begin{equation}\label{eq: aut}
@@ -219,15 +220,15 @@ Consideremos un sistema autónomo genérico,
 
 donde $f(x): D\rightarrow \mathbb{R}^n$ es una función localmente
 lipschitziana que va desde un domino $D \subset \mathbb{R}^n$ a $\mathbb{R}^n$.
-Supongamos además que $\overline x \in D$ es un punto de equilibrio; es decir,
-$f(\overline x) = 0$. Lo que buscamos es un método para caracterizar el tipo de
-estabilidad de $\overline x$. En lo que sigue, y sin perdida de generalidad,
+Supongamos además que $\overline x \in D$ es un punto de equilibrio, es decir,
+$f(\overline x) = 0$; Lo que buscamos es un método para caracterizar el tipo de
+estabilidad de $\overline x$. En lo que sigue, sin pérdida de generalidad,
 consideramos que el punto de equilibrio es el origen de coordenadas $\overline x
 = 0$ \footnote{Siempre es posible hacer un cambio de coordenadas tal que si
-$\overline x \neq 0$, $z = x-\overline x$; $\dot z = \dot x = f(x+\overline x)
+$\overline x \neq 0$, entonces $z = x-\overline x \implies \dot z = \dot x = f(x+\overline x)
 := g(z)$, donde $g(0)=0$.}.
 
-\begin{definition} [Estabilidad de Lyapunov, para un punto de
+\begin{definition} [Estabilidad en sentido Lyapunov para un punto de
 equilibrio]\label{def: est}
 El punto de equilibrio $x = 0$ del sistema \ref{eq:
 aut} es:
@@ -235,7 +236,7 @@ aut} es:
 \begin{itemize}
 \item Estable si $\forall \epsilon > 0$ se cumple:
 \begin{equation*}
- \exists \delta =\delta(\epsilon)>0\  \vert\  \| x(0) \| < \delta \Rightarrow \| x(t)\| < \epsilon \ \forall t \ge 0
+ \exists \delta =\delta(\epsilon)>0\  \vert\  \| x(0) \| < \delta \Rightarrow \| x(t)\| < \epsilon \ \forall t \ge 0.
 \end{equation*}
 \item Inestable si no es estable.
 \item Asintóticamente estable si es estable y además se puede elegir $\delta$
@@ -260,7 +261,7 @@ asintóticamente (o exponencialmente) estable para cualquier condición inicial.
 
 
 Para un punto de equilibrio asintóticamente estable, el entorno $\|x(0)\| <
-\delta$ es   \emph{un} dominio de atracción de punto de equilibrio $x = 0$.
+\delta$ es \emph{un} dominio de atracción de punto de equilibrio $x = 0$.
 Mientras que \emph{el} dominio de atracción del punto de equilibrio lo
 constituyen todos los puntos para los cuales las trayectorias que comienzan en ellos
 convergen al origen. Un punto de equilibrio estable, en el sentido
@@ -272,7 +273,7 @@ En 1892 Lyapunov propuso un método para analizar la estabilidad de un punto de
 equilibrio, basado en el análisis de una función $V:D\to \mathbb{R}$, continua y
 diferenciable en un entorno $D \subset \mathbb{R}^n$. En concreto, el método
 analiza la variación de la función $V$ a lo largo de las \emph{trayectorias} del
-sistema cuya estabilidad se quiere analizar, Podemos representar dicha variación
+sistema cuya estabilidad se quiere analizar. Podemos representar dicha variación
 empleando la derivada temporal de la función $V$
 
 \begin{equation} \label{eq: dlyap}
@@ -280,8 +281,8 @@ empleando la derivada temporal de la función $V$
 \end{equation}
 
 Es interesante hacer notar que, lógicamente, $\dot V$ depende del sistema que se
-desea analizar y que si $\phi(t;x)$ es una solución del sistema \ref{eq: aut} ,
-que empieza  en el estado inicial $x$ para $t=0$, entonces
+desea analizar y que si $\phi(t;x)$ es una solución del sistema \ref{eq: aut}
+que empieza en el estado inicial $x$ para $t=0$, entonces
 
 \begin{equation}
 \dot V(x) =\left. \frac{d}{dt}V(\phi (t;x))\right|_{t=0}.
@@ -300,16 +301,19 @@ que
 V(0) = 0\ y\ V(x) > 0\ \text{en}\  D-\{0\},
 \end{equation}
 
+y además
+
 \begin{equation}\label{eq: lyap2}
 \dot V(x) \leq 0\ \text{en}\ D,
 \end{equation}
 
-entonces $x=0$ es estable de forma local. Además, si
+entonces $x=0$ es estable de forma local. Si también
+
 \begin{equation}\label{eq: lyap3}
-\dot V(x) < 0 \ en\ D-\{0\}.
+\dot V(x) < 0 \ en\ D-\{0\},
 \end{equation} 
 
-Entonces $x=0$ es asintóticamente estable de forma local.
+entonces $x=0$ es asintóticamente estable de forma local.
 \end{theorem}
 
 \begin{proof}
@@ -319,16 +323,16 @@ Dado $\epsilon > 0$, elegimos $r \in (0,\epsilon]$ tal que,
 B_r = \left\{ x \in \mathbb{R}^n \ |\  \|x\| \leq r \right\} \subset D.
 \end{equation*}
 
-Sea $\alpha =  \min_{\|x\| = r}V(x)$. Donde $\alpha >0$ de acuerdo con \ref{eq:
+Sea $\alpha =  \min_{\|x\| = r}V(x)$, donde $\alpha >0$ de acuerdo con \ref{eq:
 lyap1}. Tomamos ahora $\beta \in (0,\alpha)$ y construimos un nuevo dominio 
 
 \begin{equation*}
 \Omega_\beta = \left\{ x \in B_r \ |\  V(x) \leq \beta \right\}.
 \end{equation*}
 
-Pero entonces $\Omega_\beta$ está en el interior de $B_r$.  Si no fuera así,
+Pero entonces $\Omega_\beta$ está en el interior de $B_r$; si no fuera así,
 sería posible encontrar un $p \in \Omega_\beta$ que estaría situado en la
-frontera de $B_r$. Pero en este punto $V(p) \ge \alpha > \beta$, lo que estaría
+frontera de $B_r$, claro que en este punto $V(p) \ge \alpha > \beta$, lo que estaría
 en contradicción con la definición de $\Omega_\beta$. 
 
 \paragraph{}
@@ -369,8 +373,8 @@ est}).
 
 \paragraph{}
 Si además suponemos que se cumple \ref{eq: lyap3}, para demostrar que el sistema
-es asintóticamente estable, debemos probar que $x \to 0$ cuando $t \to \infty$.
-Condición que podemos reformular como: $\forall a >0, \exists T>0\ | \ \|x(t)\|
+es asintóticamente estable debemos probar que $x \to 0$ cuando $t \to \infty$; 
+condición que podemos reformular como: $\forall a >0, \exists T>0\ | \ \|x(t)\|
 < a \ \forall t>T$. Pero, si repetimos nuestro razonamiento anterior, dado un
 valor $a>0$ siempre podremos encontrar un $b>0$ para el que se cumpla que $
 \Omega_b \subset B_a$. Por tanto, es suficiente probar que $V$ alcanza el valor
@@ -382,19 +386,19 @@ trayectorias, y que está acotada inferiormente por cero
 \lim_{t \to \infty}V(x(t))=c \geq 0.
 \end{equation}
 
-Debemos demostrar que si se cumple \ref{eq: lyap3}, entonces $c=0$. Vamos a demostrarlo
+Debemos demostrar entonces que si se cumple \ref{eq: lyap3}, entonces $c=0$. Vamos a demostrarlo
 por contradicción, suponiendo que $c>0$. Por continuidad de la función $V(x)$,
-$\exists d>0\ | \ B_d \subset \Omega_c$ pero entonces el límite $V(x(t))\to c>0$
+$\exists d>0\ | \ B_d \subset \Omega_c$, pero entonces el límite $V(x(t))\to c>0$
 implica que las trayectorias $x(t)$ se quedan fuera de la bola $B_d, \forall t
 \geq 0$. Si fijamos  un entorno $d \leq \|x\| \leq r$ exterior a $B_b$, $\dot
 V(x)$ deberá alcanzar un valor máximo $-\gamma =\max_{d \leq \| x \| \leq r}
-\dot{V}(x)$. Además, por \ref{eq: lyap3}, $-\gamma < 0$. Si integramos $\dot V$,
+\dot{V}(x)$. Además, por \ref{eq: lyap3}, $-\gamma < 0$, luego, al integrar $\dot V$,
 
 \begin{equation*}
 V(x(t)) = V(x(0)) + \int_0^t \dot V(x(\tau))d\tau \leq V(x(0)) -\gamma t.
 \end{equation*}
 
-Pero la expresión a la derecha del menor o igual, terminará por hacerse
+Pero la expresión a la derecha del menor o igual terminará por hacerse
 negativa, por lo que $c$ no puede ser mayor que 0.
 \end{proof}
 
@@ -413,7 +417,7 @@ positiva en $D$, se dice que es definida negativa/semidefinida negativa en $D$.
 Podríamos por tanto reescribir el teorema de Lyapunov (\ref{thm: lyap1})
 diciendo que el origen es un punto de equilibrio estable para un sistema
 dinámico si existe una función diferenciable definida positiva $V(x)$ tal que
-$\dot V(x)$ es semidefinida negativa y es asintóticamente estable si $\dot
+$\dot V(x)$ es semidefinida negativa y que además será asintóticamente estable si $\dot
 V(x)$ es definida negativa.
 \item El teorema de Lyapunov  puede aplicarse a un sistema siempre que
 encontremos una función $V(x)$ que satisfaga las condiciones del teorema con
@@ -424,15 +428,15 @@ para un sistema dado no implica necesariamente que este sea inestable. Solo
 muestra que no se puede establecer la estabilidad del sistema mediante la
 función elegida.
 \item Además, no es constructivo; indica que si existe una función de Lyapunov
-para el sistema, éste es estable, pero no indica cómo construir dicha función. 
+para el sistema, entonces es estable, pero no indica cómo construir dicha función. 
 \end{itemize}
 
 El hecho de que no exista un método sistemático de determinar una función de
 Lyapunov para un sistema hace que sea preciso en muchos casos probar con
-funciones ``candidatas'' y comprobar sin cumplen las condiciones del teorema. Como
+funciones ``candidatas'' y comprobar que cumplen las condiciones del teorema. Como
 idea general, en sistemas mecánicos y eléctricos, una buena función candidata
 suele ser la energía del sistema. Una clase general de funciones para las que es
-fácil comprobar si son definidas positivas o no, lo constituyen las funciones
+fácil comprobar si son definidas positivas o no, la constituyen las funciones
 cuadráticas,
 
 \begin{equation}
@@ -445,8 +449,8 @@ es equivalente, si todos los menores principales de $P$ son positivos.
 
 \begin{example}[El péndulo invertido]
 Volvamos de nuevo al ejemplo del péndulo invertido. Tomamos como punto de
-partida las ecuaciones (\ref{eq:pi1}), (\ref{eq:pi2}) propuestas en el capítulo
-anterior,
+partida las ecuaciones (\ref{eq:pi1}) y (\ref{eq:pi2}), propuestas en capítulos
+anteriores,
 
 \begin{align*}
 \dot x_1 = &x_2 \\ 
@@ -455,9 +459,9 @@ anterior,
 
 No tiene demasiado sentido estudiar la estabilidad del punto $(0,0)$, sabemos
 que no es estable y por tanto será imposible encontrar para él una función de
-Lyapunov válida. Podemos probar con el punto $(\pi,0)$ que sabemos que sí es
+Lyapunov válida. Podemos probar con el punto $(\pi,0)$, que sabemos que sí es
 estable. Para poder aplicar el método de Lyapunov necesitamos desplazar el punto
-de equilibrio al origen; $z_1=x_1-\pi,z_2=x_2$. Con lo que las ecuaciones del
+de equilibrio al origen; $z_1=x_1-\pi,z_2=x_2$; por lo que las ecuaciones del
 sistema quedan
 
 \begin{align*}
@@ -472,7 +476,7 @@ V(x) = \frac{1}{2}z_2^2 + \frac{g}{l}\left(1-\cos(z_1)\right)
 \end{equation*}
 
 Donde el término correspondiente a la ``energía potencial" se ha obtenido
-integrando el par de fuerza debido a la gravedad,
+integrando el par ejercido por la fuerza gravitatoria,
 
 \begin{equation*}
 -\int_0^{z_1}-\frac{g}{l}\sin(\zeta_1)d\zeta_1 =  \frac{g}{l}\left(1-\cos(z_1)\right)
@@ -491,15 +495,15 @@ z_2\\
 \end{bmatrix}  = -\frac{b}{lm}z_2^2
 \end{equation*}
 
-Es fácil comprobar que $\dot V(z)$ es una función semidefinida negativa, $\dot
-V(z)=0$ a lo largo de todo el eje $z_2=0$, con independencia del valor que tome
+Es fácil comprobar que $\dot V(z)$ es una función semidefinida negativa, pues $\dot
+V(z)=0$ a lo largo de todo el eje $z_2=0$ con independencia del valor que tome
 $z_1$, por tanto solo podemos afirmar que el punto de equilibrio $z=(0,0)
-\rightarrow x=(\pi,0)$ es estable. Sin embargo, si miramos el diagrama de fase
+\equiv x=(\pi,0)$ es estable. Sin embargo, si miramos el diagrama de fase
 de la figura \ref{fig:piphp} observamos que el sistema es asintóticamente
-estable. La función de Lyapunov elegida no nos permite comprobarlo.
+estable pero la función de Lyapunov elegida no nos permite comprobarlo.
 
 \paragraph{}
-Podemos probar a modificar nuestra función de Lyapunov, sustituyendo la
+Podemos probar entonces a modificar nuestra función de Lyapunov, sustituyendo la
 expresión de la energía cinética, por una forma cuadrática sobre ambas variables
 de estado:
 
@@ -524,15 +528,15 @@ Lie,
 
 Podemos aprovechar la libertad que nos da poder elegir los elementos de $P$ para
 eliminar los términos cruzados de la derivada de Lie, que contribuyen a que
-quede indefinido el signo. Si hacemos $p_{11} = \frac{b}{lm}p_{12}$ y
-$p_{22}=1$,
+quede indefinido el signo. Si elegimos $p_{11} = \frac{b}{lm}p_{12}$ y
+$p_{22}=1$, resulta
 
 \begin{equation*}
 \dot V =\left(p_{12}-\frac{b}{lm}\right)z_2^2-p_{12}\frac{g}{l} z_1\sin(z_1)
 \end{equation*}
 
 Necesitamos imponer condiciones adicionales  para asegurar que la matriz $P$ es
-definida positiva. Para ello elegimos $p_{11}>0$ y $\det(P)>0$, si sustituimos
+definida positiva. Para ello imponemos $p_{11}>0$ y $\det(P)>0$, si sustituimos
 por los valores que ya hemos elegido,
 
 \begin{equation*}
@@ -542,7 +546,7 @@ p_{12} & 1
 \end{bmatrix}, \ \det(p) = p_{12}\frac{b-lmp_{12}}{lm}
 \end{equation*}
 
-Debemos, por tanto, tomar $p_{12}$ en el intervalo,$0<p_{12}< \frac{b}{lm}$. Si
+Debemos, por tanto, tomar $p_{12}$ en el intervalo $(0,\frac{b}{lm})$. Si
 elegimos por ejemplo $p_{12} =  \frac{b}{2lm}$, obtenemos para la derivada de
 Lie,
 
@@ -561,20 +565,20 @@ de su dominio de atracción.
 
 
 \subsection{Estabilidad asintótica global.}
-El teorema \ref{thm: lyap1}, establece la estabilidad asintótica para un sistema del origen de
-coordenadas, en un entorno local incluido en $D$, si $\dot V(x)
+El teorema \ref{thm: lyap1} establece la estabilidad asintótica del origen de
+coordenadas para un sistema, en un entorno local incluido en $D$, si $\dot V(x)
 < 0$.  Una pregunta inmediata que podemos plantearnos es a qué distancia puede
-estar del origen una trayectoria sin dejar de ser asintóticamente estable; es
+estar del origen una trayectoria sin que deje de ser asintóticamente estable; es
 decir, que la trayectoria se aproxime al origen cuando $t$ tiende a $\infty$.
 Esto nos lleva a la definición de la región de atracción de un punto de
 equilibrio, en particular, del origen.
 
 \begin{definition}[Dominio de atracción.]
-Sea $\phi(t;x)$ la solución de el sistema (\ref{eq: aut}) con condición inicial
+Sea $\phi(t;x)$ la solución del sistema (\ref{eq: aut}) con condición inicial
 $x$ en el instante $t=0$ y supongamos además que el sistema tiene un punto de
 equilibrio asintóticamente estable, $\overline x$. Se define como región de
 estabilidad asintótica, dominio de atracción o cuenca de atracción de dicho
-punto al conjunto de todos los puntos $\{x\}$ tales que,
+punto al conjunto de todos los puntos $x$ tales que,
 \begin{equation}
 \lim_{t \to \infty} \phi(t;x) = \overline x
 \end{equation}
@@ -582,7 +586,7 @@ punto al conjunto de todos los puntos $\{x\}$ tales que,
 \end{definition}
 
 Determinar con exactitud la cuenca de atracción de un sistema puede resultar una
-tarea muy difícil o incluso imposible. Sin embargo el teorema de Lyapunov nos
+tarea muy difícil o incluso imposible. Sin embargo, el teorema de Lyapunov nos
 permite obtener una aproximación de la región de estabilidad asintótica; si
 tenemos una función de Lyapunov que cumple con las condiciones de estabilidad
 asintótica en un dominio $D$ y si $\Omega_c =\{x \in \mathbb{R}^n \vert V(x)
@@ -594,14 +598,16 @@ y, por  tanto, puede ser mucho menor que la cuenca de atracción real.
 
 \paragraph{}
 Una segunda pregunta interesante sería determinar bajo qué condiciones un punto
-de equilibrio es \emph{asintóticamente estable de forma global}. Es decir:
+de equilibrio es \emph{asintóticamente estable de forma global}. Es decir, 
 cuándo la cuenca de atracción de un punto de equilibrio asintóticamente estable
 es todo $\mathbb{R}^n$.  Para ello necesitamos imponer en primer lugar que el
 dominio en que se cumplen las condiciones de la función $V(x)$ sea
 $D=\mathbb{R}^n$. Además, hay que imponer que   $V(x)$ sea una función no
 acotada radialmente: $V(x) \to \infty$ cuando $\|x\| \to \infty$.
 
-\begin{theorem}\label{thm: BK} Sea $x=0$ un punto de equilibrio para el sistema
+\begin{theorem}[Teorema de Barbashin-Krasovskii]
+\label{thm: BK}
+Sea $x=0$ un punto de equilibrio para el sistema
 \ref{eq: lyap1}. Sea $V: \mathbb{R}^n \to \mathbb{R}$ una función continua y
 diferenciable tal que:
 \begin{equation}
@@ -618,27 +624,26 @@ Entonces $x=0$ es asintóticamente estable de forma global.
 \end{theorem} 
 
 \begin{proof}
-Dado un punto cualquiera $p \in \mathbb{R}^n$, sea $c = V(p)$. La condición
-\ref{eq: BK2} implica que $\forall c>0,\ \exists r>0,\ \| V(x)\| > c$ siempre
+Dado un punto cualquiera $p \in \mathbb{R}^n$, llamamos $c = V(p)$. La condición
+\ref{eq: BK2} implica que $\forall c>0,\ \exists r>0\ \text{tal que } \| V(x)\| > c$ siempre
 que $\|x\| >r$. Por lo que $\Omega_c \subset B_r$ y por tanto está acotado. El
 resto de la prueba es igual que la del teorema \ref{thm: lyap1}.
 \end{proof}
 
-El teorema \ref{thm: BK} se conoce con el nombre de teorema de
-Barbashin-Krasovskii. Es fácil observar que si un sistema posee un punto de
+Es fácil observar que si un sistema posee un punto de
 equilibrio $\overline x_1 $ asintóticamente estable de forma global, dicho punto
-de equilibrio es único. Efectivamente si el sistema tuviera un segundo punto de
-equilibrio $\overline x_2$ cualquier trayectoria que empezara en $\overline x_2$
+de equilibrio es único. Efectivamente, si el sistema tuviera un segundo punto de
+equilibrio $\overline x_2$, cualquier trayectoria que empezara en $\overline x_2$
 permanecería en dicho punto $\forall t\geq 0$, contradiciendo por tanto la
 definición de estabilidad global para $\overline x_1$.
 
 \paragraph{}
-Es importante remarcar la importancia de que $V(x)$ sea una función no acotada
+Es importante remarcar la condición de que $V(x)$ sea una función no acotada
 radialmente. La razón está en que para probar tanto el teorema de Lyapunov como
-el de Barbashin-Krasovskii necesitamos poder construir un entorno acotado
+el de Barbashin-Krasovskii, necesitamos poder construir un entorno acotado
 incluido en una bola $B_r$ en torno al origen, $\Omega_e$, en el que la función
 $V(x) \leq e$. El problema es que ahora necesitamos encontrar dicho entorno
-para cualquier valor de $x$. Eso supone que $V(x)$ debe crecer en cualquier dirección
+para cualquier valor de $x$, lo que supone que $V(x)$ debe crecer en cualquier dirección
 que escojamos para alejarnos del origen, $\|x\| \to \infty$. Veamos un ejemplo de
 una  función que no lo hace, 
 
@@ -669,19 +674,19 @@ La figura \ref{fig: lyap} muestra un caso sencillo de las condiciones de
 Lyapunov. Supongamos que elegimos la función definida positiva  $V(x) = x_1^2
 + x_2^2$ como candidata de Lyapunov para un sistema genérico $\dot x = f(x)$.
 Para que el sistema sea estable debe cumplirse que la derivada de Lie,
-ecuación  (\ref{eq: dlyap}), sea menor o igual que cero. Pero esta derivada es
-en cada punto del espacio de fases el producto escalar del gradiente de $V$ por
-el valor de campo vectorial $f$ en dicho punto. Si dicho producto es negativo
-supone que el ángulo entre el gradiente y el valor del campo en dicho punto es
+ecuación  (\ref{eq: dlyap}), sea menor o igual que cero; pero esta derivada es, 
+en cada punto del espacio de fases, el producto escalar del gradiente de $V$ veces 
+el valor del campo vectorial $f$ en dicho punto. Si dicho producto es negativo, ello 
+supone que el ángulo entre el gradiente y el valor del campo en el punto es
 mayor de $90^\circ$, tal y como se muestra en la figura. Por tanto, la dirección
-del campo, lleva al sistema a acercarse al origen. Si el valor del producto es
+del campo lleva al sistema a acercarse al origen. Si el valor del producto es
 cero, indica que la dirección del campo es tangente a la curva de nivel de
 $V(x)$ en el punto. Si en una región cerrada en torno al origen $\dot V \leq 0$,
-el sistema, una vez que entra en dicha región, no volverá a salir nunca más.
+el sistema, una vez entra en dicha región, no volverá a salir nunca más.
 Podríamos generalizar el resultado a sistemas de más dimensiones; las curvas de
-nivel  $V(x)=c,\ c \in \mathbb{R} $, pasan a ser superficies de nivel, la
+nivel  $V(x)=c,\ c \in \mathbb{R} $; pasan a ser superficies de nivel y la
 condición de Lyapunov impone por tanto que una vez cruzada una superficie de
-nivel de $V(x)$, el sistema no sale de la región limitada por dicha superficie.
+nivel de $V(x)$, el sistema no salga de la región limitada por dicha superficie.
 
 \begin{figure}[H]
 \subfigure[Función $V(x) = x_1^2+x_2^2$.]{
@@ -698,12 +703,12 @@ roja).]{\includegraphics[scale=0.25]{lyapunov_nivel.eps}}
 \begin{definition}[Conjunto límite positivo]
 Sea $x(t)$ una solución del sistema \ref{eq: aut}. Un punto $p$ se dice que es
 un punto límite positivo de $x(t)$ si existe una secuencia $\{t_n\}$, con
-$t_n\to \infty$ cuando $n\to \infty$ tal que $x(t_n) \to p$ cuando $n \to
+$t_n\to \infty$ cuando $n\to \infty$, tal que $x(t_n) \to p$ cuando $n \to
 \infty$.
 
 \paragraph{}
 Al conjunto de todos los puntos límite positivos se le denomina el conjunto
-límite positivo de $x(t)$, $L^+$.
+límite positivo de $x(t)$ y se denota $L^+$.
 
 \qed
 \end{definition}
@@ -722,10 +727,9 @@ entonces se dice que el conjunto $M$ es \emph{positivamente} invariante.
 \end{definition}
 
 Por tanto, para un conjunto invariante $M$, si una solución pertenece a $M$ en un
-instante de tiempo, entonces también pertecenece a $M$ en todo instante pasado o
-futuro. Además, podemos decir que $x(t)$ se aproxima a un conjunto $M$ cuando t
-tiende a infinito si para todo $\epsilon >0$, hay un $T>0$ de modo que se
-cumple,
+instante de tiempo, entonces también pertecenece a $M$ en todo instante \emph{pasado o
+futuro}. Además, podemos decir que $x(t)$ se aproxima a un conjunto $M$ cuando $t$
+tiende a infinito si para todo $\epsilon >0$ hay un $T>0$ de modo que se cumple que
 
 \begin{equation*}
 \text{dist}(x(t),M)<\epsilon, \forall t>T,
@@ -739,7 +743,7 @@ de $M$,
 \text{dist}(p,M) = \inf_{x\in M}\|p-x\|
 \end{equation} 
 
-Esto conceptos nos permiten describir un punto de equilibrio asintóticamente
+Estos conceptos nos permiten describir un punto de equilibrio asintóticamente
 estable como el conjunto límite positivo de cualquier solución suficientemente
 cercana a dicho punto. Un ciclo límite estable sería el conjunto límite
 positivo de cualquier solución que comienza suficientemente cerca del ciclo
@@ -748,7 +752,7 @@ invariantes, ya que toda solución que empieza en ellos, permanece en ellos
 $\forall t \in \mathbb{R}$. El conjunto $\Omega_c =\{x \in \mathbb{R}^n\ |\
 V(x)\leq c\}$ para el que se cumple $\dot V \leq 0\ \forall x \in \Omega_c$ es
 un conjunto invariante positivo, puesto que (ver teorema \ref{thm: lyap1})
-cualquier solución que empieza en $\Omega_c$ permanece en $\Omega_c, \ \forall t
+cualquier solución que empieza en $\Omega_c$, permanece en $\Omega_c \ \forall t
 \geq 0$.
 
 \begin{lemma}[Sin demostración]\label{lem: L+} Si una solución $x(t)$ de
@@ -758,7 +762,9 @@ compacto. Además, $x(t)$ se aproxima a $L^+$ cuando $t \to \infty$.
 \qed
 \end{lemma}
 
-\begin{theorem}\label{thm: LS} Sea $\Omega \subset D$ un conjunto compacto
+\begin{theorem}[Teorema de LaSalle]
+\label{thm: LS}
+Sea $\Omega \subset D$ un conjunto compacto
 positivamente invariante  con respecto al sistema \ref{eq: aut}. Sea $V:D\to
 \mathbb{R}$ una función continua y diferenciable tal que $\dot V \leq 0$ en
 $\Omega$. Sea $E$ el conjunto de todos los puntos de $\Omega$ para los cuales
@@ -767,47 +773,46 @@ solución que empieza en $\Omega$ se aproxima a $M$ cuando $t\to \infty$
 \end{theorem}
 
 \begin{proof}
-Sea $x(t)$ una solución de \ref{eq: aut} que comienza en $\Omega$,  Puesto que
-$\dot V\leq 0$ en $\Omega$, $V(x(t))$ es una función decreciente de $t$. Además,
+Sea $x(t)$ una solución de \ref{eq: aut} que comienza en $\Omega$, como 
+$\dot V\leq 0$ en $\Omega$, entonces $V(x(t))$ es una función decreciente de $t$. Además,
 dado que $V(x)$ es una función continua en el conjunto compacto $\Omega$, la
 función está acotada inferiormente en $\Omega$. Por tanto,  $V(x(t))$ tiene un
 límite $a$ cuando $t\to \infty$. Por otra parte, el conjunto límite positivo de
 $x(t)$: $L^+ \subset \Omega$, puesto que $	\Omega$ es un conjunto cerrado.
 Para cualquier $p \in L^+, \exists \{t_n\}$ con $n\to \infty \ \text{tal que} \ x(t_n)\to p$
 cuando $n\to \infty$. Pero, por continuidad de $V(x)$, $V(p)= \lim_{n\to \infty
-}V(x(t_n))=a$. Por tanto $V(x)=a$ en $L^+$; puesto que, por el lema \ref{lem:
-L+}, $L^+$ es un conjunto invariante, $\dot V(x) = 0$ en $L^+$, así que,
+}V(x(t_n))=a$. Por tanto, $V(x)=a$ en $L^+$; puesto que, por el lema \ref{lem:
+L+}, $L^+$ es un conjunto invariante; $\dot V(x) = 0$ en $L^+$, así que,
 
 \begin{equation*}
 L^+ \subset M \subset E \subset \Omega 
 \end{equation*} 
 
-Como $x(t)$ está acotada, $x(t)$ se aproxima a a $L^+$ cuando $t\to \infty$ (lema
+Como $x(t)$ está acotada, $x(t)$ se aproxima a $L^+$ cuando $t\to \infty$ (lema
 \ref{lem: L+}) y por tanto, $x(t)$ se aproxima a $M$ cuando $t\to \infty$. 
 \end{proof}
 
-El teorema \ref{thm: LS} se conoce con el nombre de teorema de LaSalle. Es
-interesante hacer notar que el teorema no exige, como en el caso del teorema de
-Lyapunov que la función $V(x)$ sea definida positiva. Si imponemos esta
+El teorema \ref{thm: LS} no exige, al contrario que el teorema de
+Lyapunov, que la función $V(x)$ sea definida positiva. Si imponemos esta
 condición, podemos obtener dos modificaciones del teorema de LaSalle que nos
 permiten determinar la estabilidad asintótica de un sistema.
 
-\begin{corollary}[Teorema de Barbashim-Krasovskii  I \protect\footnote{Hay tres teoremas debidos a los mismos autores, todos ellos relacionados con estabilidad asintótica. Los dos que se definen aquí, fueron demostrados por sus autores con anterioridad al teorema de LaSalle. Después de la demostración de éste último, quedaron como simples corolarios}]
+\begin{corollary}[Teorema de Barbashin-Krasovskii  I \protect\footnote{Hay tres teoremas debidos a los mismos autores, todos ellos relacionados con estabilidad asintótica. Los dos que se muestran aquí fueron demostrados por sus autores con anterioridad al teorema de LaSalle; después de la demostración de este, quedaron como corolarios.}]
 Sea $x=0$ un punto de equilibrio asintóticamente estable para el sistema
 \ref{eq: aut}. Sea $V:D\to 	\mathbb{R}$ una función continua, diferenciable,
-definida positiva en el dominio $D$ y que contiene al origen $x=0$, tal que $\dot
+definida positiva en el dominio $D$ y que contiene al origen $x=0$, de modo que $\dot
 V(x) \leq 0$ en $D$. Sea el conjunto $S=\{ x \in D\ |\ \dot V(x) = 0 \}$ y
 supongamos que no hay ninguna solución que pueda permanecer en $S$, excepto la
 solución trivial $x(t)= 0$. Entonces el origen es asintóticamente estable.
 \qed
 \end{corollary}
 
-\begin{corollary}[Teorema de Barbashim-Krasovskii II]
+\begin{corollary}[Teorema de Barbashin-Krasovskii II]
 Sea $x=0$ un punto de equilibrio para el sistema \ref{eq: aut}. Sea
 $V:\mathbb{R}^n \to \mathbb{R}$ una función continua, diferenciable, no acotada
-radialmente y definida positiva, tal que $\dot V(x) \leq 0\ \forall x \in
+radialmente y definida positiva, de modo que $\dot V(x) \leq 0\ \forall x \in
 \mathbb{R}^n$.  Sea el conjunto $S=\{ x \in D\ |\ \dot V(x) = 0 \}$ y supongamos
-que no hay ninguna solución que pueda permanecer en $S$, excepto la solución
+que no hay ninguna solución que pueda permanecer en $S$ excepto la solución
 trivial $x(t) = 0$. Entonces el origen es asintóticamente estable de modo
 global.
 \qed
@@ -830,7 +835,7 @@ ecuaciones en su entorno y determinar la naturaleza de dichos puntos.
 \end{align*}
 \end{enumerate}
 
-\item El modelo de Volterra-Lotka puede alterarse de la siguiente forma,
+\item El modelo de Lotka-Volterra puede alterarse de la siguiente forma,
 
 \begin{align*}
 \dot x_1 &= x_1 -x_1x_2 - \mu x_1^2\\
@@ -883,12 +888,12 @@ Encontrar el dominio de atracción de su punto de equilibrio.
 \end{align*}
 
 Emplear la función\footnote{Esta función de Lyapunov puede obtenerse a partir de
-la ecuación de Lyapunov, para el sistema linealizado en torno al punto de
-equilibrio. ver sección \ref{lyapulin}}  $V(x) = \frac{3x_1^2}{2}+x_1x_2+x_2^2$
-Como función candidata de Lyapunov para estudiar el tipo de estabilidad  del
+la ecuación de Lyapunov para el sistema linealizado en torno al punto de
+equilibrio, ver sección \ref{lyapulin}}  $V(x) = \frac{3x_1^2}{2}+x_1x_2+x_2^2$
+como función candidata de Lyapunov para estudiar el tipo de estabilidad  del
 sistema. Encontrar el dominio de atracción que determina  $V(x)$.
 
-\item Dado el sistema,
+\item Dado el sistema
 
 \begin{align*}
 \dot x_1 &= x_2\\
@@ -925,8 +930,8 @@ V_2(x) &= x_1^2-x_1x_2+\frac{3x_2^2}{2}
 \item Linealizarlo en torno al punto de equilibrio y estudiar su
 estabilidad.
 \item Empleando la función\footnote{Esta función de Lyapunov puede obtenerse a
-partir de la ecuación de Lyapunov, para el sistema linealizado en torno al punto
-de equilibrio. ver sección \ref{lyapulin}} $V(x)=\frac{3}{2}x_1^2+x_1x_2+x_2^2$
+partir de la ecuación de Lyapunov para el sistema linealizado en torno al punto
+de equilibrio, ver sección \ref{lyapulin}} $V(x)=\frac{3}{2}x_1^2+x_1x_2+x_2^2$
 como función candidata de Lyapunov, estudiar la estabilidad del punto de
 equilibrio y su dominio de atracción.
 \end{enumerate}
