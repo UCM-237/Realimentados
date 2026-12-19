@@ -2,9 +2,9 @@
 
 \section{Mapas lineales}
 
-En este capítulo nos vamos a centrar en una clase de sistemas denominada \emph{sistema lineal en el espacio de estados}. Primero, necesitamos la noción de qué es un \emph{mapa lineal}.
+En este capítulo nos vamos a centrar en una clase de sistemas denominada \emph{sistema lineal en el espacio de estados}. Pero primero necesitamos la noción de qué es un \emph{mapa lineal}.
 
-\begin{definition} Considera un mapeado $H: V \to W$. Si $H$ preserva la operación suma y la multiplicación por un escalar, i.e.,
+\begin{definition}[Mapa lineal] Considera un mapeado $H: V \to W$. Si $H$ preserva la operación suma y la multiplicación por un escalar, es decir, si
 \begin{align}
 	H(v_1+v_2) &= H(v_1) + H(v_2), \quad v_1, v_2\in\mathbb{V} \nonumber \\
 	H(\alpha v_1) &= \alpha H(v_1), \quad \alpha\in\mathbb{K} \nonumber,
@@ -13,14 +13,14 @@ En este capítulo nos vamos a centrar en una clase de sistemas denominada \emph{
 \end{definition}
 
 \subsection*{Ejercicio}
-Comprueba si los siguientes mapas son lineales
+Comprueba si los siguientes mapas son lineales:
 
 \begin{enumerate}
 	\item $H_1(v) := Av, A\in\mathbb{R}^{n\times n}, \quad v\in\mathbb{R}^n$
-	\item $H_2(v) := \frac{\mathrm{d}}{\mathrm{dt}}(v(t)), \quad v\in\mathcal{C}^1$
-	\item $H_3(v) := \int_0^T v(t) dt, \quad v\in\mathcal{C}^1, T\in\mathbb{R}_{\geq 0}$
-	\item $H_4(v) := D(v) := v(t - T), \quad v\in\mathcal{C}^1, T\in\mathbb{R}_{\geq 0}$
-	\item $H_5(v) := Av + b, \quad A\in\mathbb{R}^{n\times n}, v,b\in\mathbb{R}^n$
+	\item $H_2(v) := \frac{d}{dt}(v(t)), \quad v\in\mathcal{C}^1$
+	\item $H_3(v) := \int_0^T v(t) dt, \quad v\in\mathcal{C}^1,\ T\in\mathbb{R}_{\geq 0}$
+	\item $H_4(v) := D(v) := v(t - T), \quad v\in\mathcal{C}^1,\ T\in\mathbb{R}_{\geq 0}$
+	\item $H_5(v) := Av + b, \quad A\in\mathbb{R}^{n\times n};\ v,b\in\mathbb{R}^n$
 \end{enumerate}
 
 \section{Sistemas continuos y lineales en el espacio de estados}
@@ -29,7 +29,7 @@ El siguiente sistema define un sistema continuo y lineal en el espacio de estado
 
 \begin{equation}
 	\Sigma := \begin{cases}
-	\dot x(t) &= A(t)x(t) + B(t)u(t), \quad x\in\mathbb{R}^n, u\in\mathbb{R}^k \\
+	\dot x(t) &= A(t)x(t) + B(t)u(t), \quad x\in\mathbb{R}^n,\ u\in\mathbb{R}^k \\
 	y(t) &= C(t)x(t) + D(t)u(t), \quad y\in\mathbb{R}^m
 	\end{cases}
 	\label{eq: linsys}
@@ -41,7 +41,7 @@ El siguiente sistema define un sistema continuo y lineal en el espacio de estado
 \subsection*{Ejercicio}
 Interconecta sistemas continuos y lineales en el espacio de estados y comprueba que el sistema resultante es otro sistema continuo y lineal en el espacio de estados.
 
-Reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista ambiguedad, llamaremos sistema lineal al sistema continuo y lineal en el espacio de estados} como en (\ref{eq: linsys}):
+Después, reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista ambigüedad, llamaremos sistema lineal al sistema continuo y lineal en el espacio de estados.}, como en (\ref{eq: linsys}), los siguientes casos:
 
 \begin{enumerate}
 	\item La conexión en serie (o en cascada) de dos sistemas lineales, i.e., $y_1(t) = u_2(t)$.
@@ -49,7 +49,7 @@ Reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista 
 	\item La conexión realimentada, i.e., $u_1(t) = u(t) - y(t)$, asumiendo que $u, y, \in\mathbb{R}^k$.
 \end{enumerate}
 
-\begin{figure}
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[auto, node distance=3.5cm, >=latex']
 	\node [input, name=input] {};
@@ -66,39 +66,39 @@ Reescribe como un único sistema lineal\footnote{Por abreviar, cuando no exista 
 	\label{fig: series}
 \end{figure}
 
-\section{Solución a sistemas continuos lineales en el espacio de estados}
-La solución a una ecuación diferencial ordinaria viene dada por la suma de dos soluciones: la solución a la parte homogénea, y la solución a la parte no homogénea.
+\section{Solución a sistemas continuos y lineales en el espacio de estados}
+La solución a una ecuación diferencial ordinaria viene dada por la suma de dos soluciones: la solución a la parte homogénea y la solución a la parte no homogénea.
 
 \begin{equation}
 	\dot x(t) = \underbrace{A(t)x(t)}_{\text{homogénea}} + \underbrace{B(t)u(t)}_{\text{no homogénea}}
 	\label{eq: xdyn}
 \end{equation}
 
-\begin{theorem}{Serie de Peano-Barker.}
+\begin{theorem}[Serie de Peano-Barker]
 La solución única al sistema homogéneo $\dot x = Ax$ viene dada por
 	\begin{equation}
-		x(t) = \Phi(t,t_0)x(t_0), \quad x(t_0)\in\mathbb{R}^n, t\geq 0,
+		x(t) = \Phi(t,t_0)x(t_0), \quad x(t_0)\in\mathbb{R}^n,\ t\geq 0,
 	\end{equation}
 donde
 	\begin{align}
 		\Phi(t,t_0) := I + \int_{t_0}^t A(s_1)ds_1 + \int_{t_0}^t A(s_1) \int_{t_0}^{s_1} A(s_2)ds_2ds_1 \nonumber \\ + \int_{t_0}^t A(s_1) \int_{t_0}^{s_1} A(s_2)\int_{t_0}^{s_2} A(s_3) ds_3ds_2ds_1 + \dots . \label{eq: ser}
 	\end{align}
 \end{theorem}
-Esbozo de la prueba: \\
+\emph{Esbozo de la demostración}: \\
 Primero calculamos la siguiente derivada
 	\begin{align}
 		\frac{d}{dt}\Phi(t,t_0) &= A(t) + A(t)\int_{t_0}^{t}A(s_2)ds_2 \nonumber \\ &+ A(t)\int_{t_0}^t A(s_2) \int_{t_0}^{s_2} A(s_3)ds_3ds_2 + \dots \nonumber \\
 		&= A(t) \Phi(t,t_0).
 	\end{align}
-	Afirmamos que la solución a la parte homogénea de (\ref{eq: xdyn}) es $x(t) = \Phi(t,t_0)x_0$ cuya derivada con respecto al tiempo es
+	Afirmamos que la solución a la parte homogénea de (\ref{eq: xdyn}) es $x(t) = \Phi(t,t_0)x_0$, cuya derivada con respecto al tiempo es
 \begin{align}
 	\frac{d}{dt} x &= \frac{d}{dt}\Phi(t,t_0)x_0 \nonumber \\
 	&= A(t) \Phi(t,t_0) x_0 \nonumber \\
 	&= A(t)x(t),
 \end{align}
-lo cual prueba la identidad $\dot x = A(t)x(t)$ dado que $x(t) = \Phi(t,t_0)x_0$. Para terminar la prueba, necesitaríamos probar que la serie (\ref{eq: ser}) converge para todo $t\geq t_0$.
+lo cual prueba la identidad $\dot x = A(t)x(t)$, ya que $x(t) = \Phi(t,t_0)x_0$. Para terminar la prueba necesitaríamos probar que la serie (\ref{eq: ser}) converge para todo $t\geq t_0$.
 
-La matriz $\Phi(t,t_0)$ es llamada \textbf{\emph{matriz de transición de estados}}. Dada una condición inicial $x_0$, podemos predecir $x(t)$ en (\ref{eq: xdyn}) iterando $\Phi(t,t_0)$ en el caso de que no existiera ninguna interacción con el sistema, i.e., $u(t) = 0, t\geq t_0$.
+Llamamos a la matriz $\Phi(t,t_0)$ la \textbf{\emph{matriz de transición de estados}}. Dada una condición inicial $x_0$, podemos predecir $x(t)$ en (\ref{eq: xdyn}) iterando $\Phi(t,t_0)$ en el caso de que no existiera ninguna interacción con el sistema, es decir, $u(t) = 0\; \forall t\geq t_0$.
 \qed
 
 \subsection*{Ejercicio}
@@ -107,7 +107,7 @@ Comprobar que
 	x(t) &= \Phi(t,t_0)x_0 + \int_{t_0}^t \Phi(t,\tau)B(\tau)u(\tau)d\tau  \label{eq: solx} \\
 	y(t) &= C(t)\phi(t,t_0)x_0 + \int_{t_0}^t C(t)\Phi(t,\tau)B(\tau)u(\tau)d\tau + D(t)u(t), \label{eq: soly}
 \end{align}
-son las soluciones a
+son las soluciones al sistema
 
 \begin{align}
 	\dot x(t) &= A(t)x(t) + B(t)u(t)  \nonumber \\
@@ -116,7 +116,8 @@ son las soluciones a
 
 \section[Solución a sistemas LTI en el espacio de estados]{Solución a sistemas invariantes en el tiempo, continuos y lineales en el espacio de estados}\label{5:lti}
 
-Comunmente conocidos como sistemas \emph{lti} (linear time invariant), son los sistemas en los que nos centraremos principalmente en el resto del curso. La matriz $\Phi(t,t_0)$ puede ser hallada analíticamente cuando $A$ es una matriz de coeficientes constantes. Si $A$ es constante, entonces podemos sacarla de las integrales en (\ref{eq: ser}), quedando
+Son los sistemas en los que nos centraremos principalmente durante el resto del curso y se les 
+conoce comúnmente como sistemas \emph{lti} (linear time invariant). La matriz $\Phi(t,t_0)$ puede ser hallada analíticamente cuando $A$ es una matriz de coeficientes constantes, ya que, si $A$ es constante, entonces podemos sacarla de las integrales en (\ref{eq: ser}), quedando
 \begin{align}
 	\Phi(t,t_0) := I + A \int_{t_0}^t ds_1 + A^2 \int_{t_0}^t \int_{t_0}^{s_1} ds_2ds_1 \nonumber \\ + A^3 \int_{t_0}^t \int_{t_0}^{s_1} \int_{t_0}^{s_2} ds_3ds_2ds_1 + \dots \label{eq: phi},
 \end{align}
@@ -133,60 +134,60 @@ entonces tenemos que (\ref{eq: phi}) es calculada como
 \end{equation}
 lo cual es familiar a la serie de Taylor de una función exponencial. Por ejemplo, para un escalar $x$, tenemos que $e^x := \sum_{k=0}^{\infty}\frac{1}{k!}x^k = 1 + x + \frac{x^2}{2} + \frac{x^3}{3!} + \dots $. De hecho, la definición de la \emph{exponencial de una matriz} es
 \begin{equation}
-	exp(A) = I + A + \frac{1}{2} A^2 + \frac{1}{3!} A^3 + \dots
+	\exp(A) = I + A + \frac{1}{2} A^2 + \frac{1}{3!} A^3 + \dots
 \end{equation}
-Fijemos $t_0 = 0$ por conveniencia, entonces
+Fijando $t_0 = 0$ por conveniencia, entonces
 \begin{align}
 	\Phi(t,0) &= I + tA + \frac{t^2}{2} A^2 + \frac{t^3}{3!} A^3 + \dots \nonumber \\
-	&= exp(At),
+	&= \exp(At),
 \end{align}
-por lo tanto, la solución a la parte homogénea (\ref{eq: xdyn}) teniendo $A$ con coeficientes constantes y fijando $t_0 = 0$ es
+por tanto, la solución a la parte homogénea de (\ref{eq: xdyn}), teniendo $A$ coeficientes constantes y fijando $t_0 = 0$, es
 \begin{equation}
-	x(t) = exp(At)x_0,\quad t\geq 0.
+	x(t) = \exp(At)x_0,\quad t\geq 0.
 	\label{eq: xexp}
 \end{equation}
 
 Las siguientes propiedades de la función exponencial de una matriz son particularmente útiles para el estudio de los sistemas lineales:
 
 \begin{enumerate}
-\item La función $e^{tA}$ es la única solución de la ecuación,
+\item La función $e^{tA}$ es la solución única de la ecuación,
 \begin{equation*}
 \frac{d}{dt}e^{At} =Ae^{At}, \; e^{A0}=I
 \end{equation*}
 
-\item La columna $i$ de la matriz $e^{At}$ es la única solución del problema de condiciones iniciales:
+\item La columna $i$ de la matriz $e^{At}$ es la solución única al problema de condiciones iniciales:
 \begin{equation*}
 	\dot x(t) = Ax(t), \; x(0) = e_i
 \end{equation*}
-donde $e_i$ es el vector $i$ de la base canónica de $\mathbb{R}^n$
+donde $e_i$ es el vector $i$-ésimo de la base canónica de $\mathbb{R}^n$
 
-\item Para todo $t,\ \tau \in \mathbb{R}$,
+\item Para todo $t,\tau \in \mathbb{R}$,
 \begin{equation*}
 e^{At}e^{A\tau} = e^{A(t+\tau)}
 \end{equation*}
 Pero, en general, $e^{At}e^{Bt} \neq e^{(A+B)t}$.
 \end{enumerate}
 
-Antes de seguir con las propiedades, necesitamos introducir un teorema importante,
-\begin{theorem}{Teorema de Cayley-Hamilton.}
-Toda matriz $A$ de dimensión $n\times n$, satisface su polinomio característico.
-Es decir, si el polinomio característico de $A$ es,
+Antes de seguir con las propiedades, necesitamos introducir un teorema importante.
+
+\begin{theorem}[Teorema de Cayley-Hamilton]
+Toda matriz $A$ de dimensión $n\times n$ satisface su polinomio característico.
+Es decir, si el polinomio característico de $A$ es
 \begin{equation*}
 P_A(s) = s^n + a_1s^{n-1}+a_2s^{n-2}+ \cdots + a_{n-1}s + a_n
 \end{equation*}
-se cumple que,
+entonces se cumple que,
 \begin{equation}\label{eq:ch}
 P_A(A) = A^n + a_1A^{n-1}+a_2A^{n-2}+ \cdots + a_{n-1}A + a_nI  = 0_{n\times n}
 \end{equation}
 Se dice a menudo que $P_A$ aniquila a $A$
-\qed
 \end{theorem}
 
 Gracias a este teorema podemos definir otras dos propiedades más,
 
 \begin{enumerate}
 \setcounter{enumi}{4}
-\item Para toda matriz $A$  de dimension $n\times n$, existen n funciones escalares, $\beta_0(t),\beta_1(t)\cdots,\beta_{n-1}(t)$ tales que,
+\item Para toda matriz $A$  de dimension $n\times n$, existen $n$ funciones escalares, $\beta_0(t),\beta_1(t)\cdots,\beta_{n-1}(t)$ tales que,
 \begin{equation}\label{eq:p6}
 e^{At} = \sum_{i=0}^{n-1} \beta_i(t)A^i,\; \forall t\in \mathbb{R}
 \end{equation}
@@ -196,13 +197,13 @@ e^{At} = \sum_{i=0}^{n-1} \beta_i(t)A^i,\; \forall t\in \mathbb{R}
 Ae^{At}=e^{At}A,\; \forall t \in \mathbb{R}
 \end{equation}
 \end{enumerate}
-Estas dos propiedades se puede deducir del teorema de Cayley-Hamilton. Despejando en (\ref{eq:ch}) $A^n$ en función de todos los demás términos,
-$A^n = - a_1A^{n-1}-a_2A^{n-2}- \cdots - a_{n-1}A - a_n$. Si ahora multiplicamos a ambos lados por $A$ obtenemos $A^{n+1} = - a_1A^{n}-a_2A^{n-1}- \cdots - a_{n-1}A^2 - a_nA$, podríamos a continuación volver a sustituir $A^n$ en el primer término de este último polinomio por el valor obtenido a partir del teorema de Cayley-Hamilton, con lo que obtendríamos una expresión polinómica para $A^{n+1}$, en función de $A^{n-1},A^{n-2}, \cdots,I$. Es fácil ver, que repitiendo el mismo procedimiento, podemos expresar cualquier potencia de $A$ en función de sus primeras $n-1$ potencias,
+Estas dos propiedades se pueden deducir del teorema de Cayley-Hamilton. Despejando en (\ref{eq:ch}) $A^n$ en función de todos los demás términos,
+$A^n = - a_1A^{n-1}-a_2A^{n-2}- \cdots - a_{n-1}A - a_n$. Si ahora multiplicamos a ambos lados por $A$ obtenemos $A^{n+1} = - a_1A^{n}-a_2A^{n-1}- \cdots - a_{n-1}A^2 - a_nA$, podríamos a continuación volver a sustituir $A^n$ en el primer término de este último polinomio por el valor obtenido a partir del teorema de Cayley-Hamilton, con lo que obtendríamos una expresión polinómica para $A^{n+1}$, en función de $A^{n-1},A^{n-2}, \ldots,I$. Es fácil ver que, repitiendo el mismo procedimiento, podemos expresar cualquier potencia de $A$ en función de sus primeras $n-1$ potencias de la siguiente forma
 \begin{equation}
-A^k  = \alpha_{n-1}(k)A^{n-1}+\alpha_{n-2}(k)A^{n-2}+ \cdots + \alpha_{1}(k)A + \alpha_0(k)I 
+A^k  = \alpha_{n-1}(k)A^{n-1}+\alpha_{n-2}(k)A^{n-2}+ \cdots + \alpha_{1}(k)A + \alpha_0(k)I, 
 \end{equation}
 
-Si sustituimos en la definición de la exponencial de una matriz,
+sustituyendo en la definición de la exponencial de una matriz,
 
 \begin{equation*}
 e^{At}=\sum_{k=0}^{\infty} \frac{t^k}{k!}A^k = \sum_{k=0}^{\infty} \frac{t^k}{k!}\sum_{i=0}^{n-1} \alpha_i(k) A^i =\sum_{i=0}^{n-1}\left(  \sum_{k=0}^{\infty}   \frac{t^k}{k!}\alpha_i(k)\right) A^i =\sum_{i=0}^{n-1} \beta_i(t)A^i
@@ -212,84 +213,85 @@ Donde,
 \begin{equation*}
 \beta_i(t) = \sum_{k=0}^{\infty}   \frac{t^k}{k!}\alpha_i(k)
 \end{equation*}
-La última propiedad, puede deducirse fácilmente de( (\ref{eq:p6}).
+La última propiedad, puede deducirse fácilmente de (\ref{eq:p6}).
 
 Para continuar examinando las soluciones de los sistemas lineales, necesitamos el siguiente resultado de álgebra lineal.
-\begin{theorem}
-\textbf{Forma de Jordan}. Para una matriz cuadrada $A\in\mathbb{C}^{n \times n}$, existe un cambio de base no singular $P\in\mathbb{C}^{n \times n}$ que transforma $A$ en
+\begin{theorem}[Forma de Jordan] Para una matriz cuadrada $A\in\mathbb{C}^{n \times n}$, existe un cambio de base no singular $P\in\mathbb{C}^{n \times n}$ que transforma $A$ en
 \begin{equation}
 	J = P^{-1}AP = \begin{bmatrix}
 		J_1 & 0 & 0 & \dots & 0 \\
 		0 & J_2 & 0 & \dots & 0 \\
 		0 & 0 & J_3 & \dots & 0 \\
-		\vdots & \vdots & \vdots & \cdots & \vdots \\
+		\vdots & \vdots & \vdots & \ddots & \vdots \\
 		0 & 0 & 0 & \cdots & J_l
 	\end{bmatrix},
 \end{equation}
 donde $J_i$ es el bloque de Jordan con forma
 	\begin{equation}
 	J_i = \begin{bmatrix}
-\lambda_i & 1 & 0 & \dots & 0 \\
-		0 & \lambda_i & 1 & \dots & 0 \\
-		0 & 0 & \lambda_i & \dots & 0 \\
-		\vdots & \vdots & \vdots & \cdots & \vdots \\
+\lambda_i & 1 & 0 & \dots & 0 & 0\\
+		0 & \lambda_i & 1 & \dots & 0 & 0\\
+		0 & 0 & \lambda_i & \dots & 0 & 0\\
+		\vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
 		0 & 0 & 0 & \cdots & \lambda_i
+	& 1 \\
+		0 & 0 & 0 & \cdots & 0 & \lambda_i \\
 	\end{bmatrix}_{n_i\times n_i},
 	\end{equation}
-	en donde cada $\lambda_i$ es un autovalor de $A$, y el número $l$ de bloques de Jordan es igual al número total de autovectores independientes de $A$. La matrix $J$ es única (descontando reordenación de filas/columnas) y es llamada la \textbf{forma normal de Jordan} de $A$. Nota: el bloque de Jordan más pequeño posible es el de imensión $1\times 1$, que contiene exclusivamente el autovalor: $J_s = \lambda_s$
-	\qed
-\end{theorem}
+	cada $\lambda_i$ es un autovalor de $A$ y el número de bloques de Jordan, $l$, es igual al número total de autovectores independientes de $A$. La matriz $J$ es única (salvo reordenación de filas/columnas) y es llamada la \textbf{forma normal/canónica de Jordan} de $A$. Nota: el bloque de Jordan más pequeño posible es el de dimensión $1\times 1$, que contiene exclusivamente el autovalor $J_s = \lambda_s$
+	\end{theorem}
 
-Partiendo de la observación que $A = PJP^{-1}$ también, entonces es fácil probar que 
+Partiendo de la observación $A = PJP^{-1}$, entonces es fácil probar que 
 \begin{equation}
 	A^k = PJ^kP^{-1},
 \end{equation}
-de tal manera que podamos calcular que
+de forma que podemos calcular la exponencial de $At$ como
 \begin{align}
-	exp(At) &= P\left(\sum_{k=0}^\infty \frac{t^k}{k!} \begin{bmatrix}J_1^k & 0 & \cdots & 0 \\ 0 & J_2^k & \cdots & 0 \\ \vdots & \vdots & \cdots & \vdots \\ 0 & 0 & \cdots & J_l^k \end{bmatrix} \right) P^{-1} \nonumber \\
-		&= P \begin{bmatrix}exp(J_1t) & 0 & \cdots & 0 \\ 0 & exp(J_2t) & \cdots & 0 \\ \vdots & \vdots & \cdots & \vdots \\ 0 & 0 & \cdots & exp(J_lt) \end{bmatrix} P^{-1}
+	\exp(At) &= P\left(\sum_{k=0}^\infty \frac{t^k}{k!} \begin{bmatrix}J_1^k & 0 & \cdots & 0 \\ 0 & J_2^k & \cdots & 0 \\ \vdots & \vdots & \cdots & \vdots \\ 0 & 0 & \cdots & J_l^k \end{bmatrix} \right) P^{-1} \nonumber \\
+		&= P \begin{bmatrix}\exp(J_1t) & 0 & \cdots & 0 \\ 0 & \exp(J_2t) & \cdots & 0 \\ \vdots & \vdots & \cdots & \vdots \\ 0 & 0 & \cdots & \exp(J_lt) \end{bmatrix} P^{-1}
 \label{eq: expAJordan}
 \end{align}
 
-Observa que si $J$ es simplemente una matriz diagonal con los autovalores de $A$, i.e., $J_i = \lambda_i \in \mathbb{C}$, entonces $exp(J_it) = e^{\lambda_it} \in\mathbb{C}$ es un cálculo trivial. Es más, si $J$ es diagonal, entonces la solución (\ref{eq: xexp}) puede escribirse como
+Observa que si $J$ es simplemente una matriz diagonal con los autovalores de $A$, es decir $J_i = \lambda_i \in \mathbb{C}$, entonces $\exp(J_it) = e^{\lambda_it} \in\mathbb{C}$ es un cálculo trivial. Es más, si $J$ es diagonal, entonces la solución (\ref{eq: xexp}) puede escribirse como
 \begin{equation}
 	x(t) = \sum_{i=1}^nc_i e^{\lambda_i t}p_i,
 	\label{eq: xtdiag}
 \end{equation}
-donde $p_i\in\mathbb{R}^n$ es la columna $i$ de $P$ representando un autovector de $A$, y $c_i\in\mathbb{R}$ son coeficientes constantes acorde a la condición inicial $x(0)$.
+donde $p_i\in\mathbb{R}^n$ es la columna $i$-ésima de $P$, representando un autovector de $A$, y $c_i\in\mathbb{R}$ son coeficientes constantes acorde a la condición inicial $x(0)$.
 
-Ahora, veamos las consecuencias de las siguientes dos suposiciones
+Ahora, veamos las consecuencias de las siguientes dos suposiciones:
 \begin{enumerate}
 	\item $J$ es diagonal.
 	\item Todos los autovalores de $A$ tienen parte real negativa.
 \end{enumerate}
 
-Sabiendo que $\lim_{t\to\infty} e^{\lambda t} \to 0$ si $\lambda \in \mathbb{R}_{<0}$, entonces tenemos que $exp(At) \to 0$ según $t\to\infty$ si las dos previas suposiciones se dan. Si echamos un vistazo a (\ref{eq: xexp}) o (\ref{eq: xtdiag}), podemos concluir que 
+Sabiendo que $\lim_{t\to\infty} e^{\lambda t} \to 0$ si $\lambda \in \mathbb{R}_{<0}$, entonces tenemos que $\exp(At) \to 0$ para $t\to\infty$ si las dos suposiciones previas se dan. Si echamos un vistazo a (\ref{eq: xexp}) o (\ref{eq: xtdiag}), podemos concluir que 
 \begin{equation}
 	\lim_{t\to\infty} x(t) \to 0,
 	\label{eq: xlim}
 \end{equation}
-por tanto, podemos predecir la evolución de $x(t)$ con sólamente mirar los autovalores de $A$. Si $J$ no es diagonal, podremos concluir más resultados. Pero primero, es bueno definir algunos conceptos básicos,
+por tanto, podemos predecir la evolución de $x(t)$ con solamente mirar los autovalores de $A$. Si $J$ no es diagonal, podremos concluir más resultados. Pero primero, es bueno definir algunos conceptos básicos,
 
 \begin{definition}[Multiplicidad algebraica de un autovalor]
-Dado una matriz $A$ de dimensión $n\times n$, se define como multiplicidad algebraica de un autovalor $\lambda$ de la matriz $A$ al número de veces que dicho autovalor aparece como raíz del polinomio, $P_A(s)$, característico de $A$. 
+Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad algebraica de un autovalor $\lambda$ al número de veces que dicho autovalor aparece como raíz del polinomio característico $P_A(s)$. 
 \qed
 \end{definition}
 
 \begin{definition}[Multiplicidad geométrica de un autovalor]
-Dado una matriz $A$ de dimensión $n\times n$, se define como multiplicidad geométrica un autovalor $\lambda$ de la matriz $A$ al número de autovectores  linealmente independientes asociados a dicho autovector $\lambda$. 
+Dada una matriz $A$ de dimensión $n\times n$, se define como multiplicidad geométrica de un autovalor $\lambda$ al número de autovectores  linealmente independientes asociados a dicho autovalor. 
 \qed
 \end{definition}
 
-Podemos ahora determinar los bloques de Jordan que tendrá la forma normal de Jordan de una matriz,
+Podemos determinar ahora los bloques de Jordan que tendrá la forma normal de Jordan de una matriz:
 \begin{itemize}
-\item El numero de bloques de Jordan asociados con un autovalor $\lambda$ debe ser igual a la multiplicidad geométrica de $\lambda$
-\item Autovalores con multiplicidad algebráica 1 dan lugar a siempre a bloques de Jordan de tamaño $1\times 1$.
-\item Autovalores con multiplicidad algebráica dos dan lugar a un bloque $2\times 2$ si su multiplicidad geométrica es 1, o a dos bloques $1\times 1$ si su multiplicidad geométrica es 2
-\item Autovalores con multiplicidad algebráica tres pueden dar lugar a 1 bloque $3\times 3$ si su multiplicidad geométrica es 1, o un bloque $2\times 2$ y otro bloque $1\times 1$ si su multiplicidad geométrica es 2, o a un tres bloques $1\times 1$ si su multiplicidad geométrica 3, etc, etc....
+\item El número de bloques de Jordan asociados a un autovalor $\lambda$ debe ser igual a la multiplicidad geométrica de $\lambda$
+\item Autovalores con multiplicidad algebraica 1 dan lugar a siempre a bloques de Jordan de tamaño $1\times 1$.
+\item Autovalores con multiplicidad algebraica dos dan lugar a un bloque $2\times 2$ si su multiplicidad geométrica es 1, o a dos bloques $1\times 1$ si su multiplicidad geométrica es 2
+\item Autovalores con multiplicidad algebraica tres pueden dar lugar a 1 bloque $3\times 3$ si su multiplicidad geométrica es 1, o un bloque $2\times 2$ y otro bloque $1\times 1$ si su multiplicidad geométrica es 2, o a un tres bloques $1\times 1$ si su multiplicidad geométrica es 3, y así sucesivamente.
 \end{itemize}
 
-Podemos volver ahora al cálculo de $exp(At)$ para el caso en que su forma de Jordan no es una matriz diagonal. De acuerdo con la ecuación (\ref{eq: expAJordan}),  deberíamos calcular la exponencial de cada unos de su bloques $exp(J_it)$. El cálculo es tedioso; implica obtener una expresión para las potencias $J^k$ de los bloques de Jordan, sustituir los valores en la serie de Taylor de  $exp(J_i)t$ y simplificar el resultado. A continuación tenéis el resultado de la expresión de $exp(J_it)$ para un bloque de Jordan genérico $J_i$,
+Podemos volver ahora al cálculo de $\exp(At)$ para el caso en que su forma de Jordan no es una matriz diagonal. De acuerdo con la ecuación (\ref{eq: expAJordan}),  deberíamos calcular la exponencial de cada uno de su bloques,
+$\exp(J_it)$. El cálculo es tedioso, pues implica obtener una expresión para las potencias $J_i^k$ de los bloques de Jordan, sustituir dichos valores en la serie de Taylor de  $\exp(J_i t)$ y simplificar el resultado. A continuación mostramos el resultado de la expresión de $\exp(J_it)$ para un bloque de Jordan genérico $J_i$,
 
 \begin{equation}
 	J_i = \begin{bmatrix}
@@ -308,19 +310,19 @@ Podemos volver ahora al cálculo de $exp(At)$ para el caso en que su forma de Jo
 	\end{bmatrix}_{n_i\times n_i}
 \end{equation}
 
-So observamos los elementos de $e^{J_it}$, es fácil sacar conclusiones sobre la estabilidad del sistema $\dot x = Ax$. 
+Si observamos los elementos de $e^{J_it}$, es fácil sacar conclusiones sobre la estabilidad del sistema $\dot x = Ax$: 
 \begin{enumerate}
-\item Cuando todos los autovalores de $A$ tienen parte real estrictamente negativa, todos los $e^{J_it} \rightarrow 0$ cuando $t \rightarrow \infty$. Por tanto, el sistema es estable
-\item Cuando todos los autovalores de $A$ tiene parte real negativa o cero y todos los bloque de Jordan correspondientes a autovalores con parte real cero tienen tamaño $1\times 1$, $e^{J_it}$ permanece acotado cuando $t \rightarrow \infty$. Se dice entonces que el sistema es marginalmente estable
-\item Cuando al menos un autovalor de $A$ tiene parte real positiva, o parte real cero con un bloque de Jordan y tamaño mayor que $1\times 1$ entonces $e^{J_it} \rightarrow \infty$ cuando $t \rightarrow \infty$. Por tanto, el sistema es inestable.
+\item Cuando todos los autovalores de $A$, $\lambda_i$, tienen parte real estrictamente negativa, todos los $e^{J_it} \rightarrow 0$ cuando $t \rightarrow \infty$. Por tanto, el sistema es estable.
+\item Cuando todos los autovalores de $A$ tiene parte real negativa o cero y todos los bloques de Jordan correspondientes a autovalores con parte real cero tienen tamaño $1\times 1$, $e^{J_it}$ permanece acotado cuando $t \rightarrow \infty$. Se dice entonces que el sistema es marginalmente estable.
+\item Cuando al menos un autovalor de $A$ tiene parte real positiva, o parte real cero con un bloque de Jordan de tamaño mayor que $1\times 1$, entonces $e^{J_it} \rightarrow \infty$ cuando $t \rightarrow \infty$. Por tanto, el sistema es inestable.
 \end{enumerate}
 
-\section{Linearización de sistemas en el espacio de estados}\label{sec: linear}
-Desafortunadamente, es realmente difícil (cuando no imposible) calcular una solución analítica para $x(t)$ e $y(t)$ para un sistema arbitrario $\Sigma$ como en (\ref{eq: sigma}). No obstante, hemos visto que sí se puede calcular una solución analítica para $x(t)$ e $y(t)$ cuando $\Sigma$ es un sistema invariante en el tiempo, continuo y lineal en el espacio de estados.
+\section{Linealización de sistemas en el espacio de estados}\label{sec: linear}
+Desafortunadamente, es realmente difícil (cuando no imposible) calcular una solución analítica para $x(t)$ e $y(t)$ para un sistema arbitrario $\Sigma$, como el de (\ref{eq: sigma}). No obstante, hemos visto que sí se puede calcular una solución analítica para $x(t)$ e $y(t)$ cuando $\Sigma$ es un sistema invariante en el tiempo, continuo y lineal en el espacio de estados.
 
-Será de gran utilidad encontrar una relación entre ambos sistemas.
+Será de gran utilidad entonces encontrar una relación entre ambos tipos de sistemas.
 
-Si $f(x,u)$ y $g(x,u)$ son reales analíticas en un entorno a un punto específico $(x^*,u^*)$, entonces podemos trabajar con aproximaciones de Taylor de $f(x,u)$ y $g(x,u)$ en ese mismo entorno. Cuando nos quedamos en orden uno en la aproximación es lo que se conoce como \emph{linearización}.
+Si $f(x,u)$ y $g(x,u)$ son reales y analíticas en un entorno de un punto específico $(x^*,u^*)$, entonces podemos trabajar con aproximaciones de Taylor de $f$ y $g$ en ese mismo entorno. Cuando nos quedamos a primer orden en la aproximación, se dice que estamos \emph{linealizando el sistema}.
 \begin{equation}
 	\Sigma := \left.\begin{cases}
 	\dot x(t) =& f(x(t),u(t)) \\ y(t) =& g(x(t),u(t))
@@ -333,6 +335,8 @@ Si $f(x,u)$ y $g(x,u)$ son reales analíticas en un entorno a un punto específi
 	\end{cases}, \nonumber
 \end{equation}
 donde
+las matrices que aparecen en el sistema \emph{linealizado} son los jacobianos de los campos vectoriales:
+
 \begin{align}
 	A &= \begin{bmatrix}
 		\frac{\partial f_1}{\partial x_1} & \dots & \frac{\partial f_1}{\partial x_n} \\
@@ -355,18 +359,18 @@ donde
 		\frac{\partial g_m}{\partial u_1} & \dots & \frac{\partial g_m}{\partial u_k}
 	\end{bmatrix}_{|_{x=x^*, u=u^*}}. \nonumber
 \end{align}
-Informalmente, estamos calculando la sensibilidad (hasta primer orden) de $f$ y $g$ cuando hacemos una variación pequeña de $x$ y $u$ alrededor de $(x^*,u^*)$. Como de pequeña ha de ser esa variación depende del sistema $\Sigma$. En particular, cuando diseñemos controladores basados en linearizar alrededor de un punto, daremos cotas para $\delta x$ y $\delta u$ de tal manera que el controlador pueda garantizar estabilidad.
+Informalmente, estamos calculando la sensibilidad (hasta primer orden) de $f$ y $g$ cuando hacemos una variación pequeña de $x$ y $u$ alrededor de $(x^*,u^*)$. Cómo de pequeña ha de ser esa variación depende del sistema $\Sigma$. En particular, cuando diseñemos controladores basados en linealizar alrededor de un punto, daremos cotas para $\delta x$ y $\delta u$ tales que el controlador pueda garantizar estabilidad.
 
-\begin{example}[Linearización del péndulo invertido]
-Más adelante, veremos que podemos diseñar una entrada de control $u(t)$, i.e., una señal que ha de seguir el torque $T$ en (\ref{eq: f}) de tal manera que $\theta$ y $\dot\theta$ converjan a unos valores constantes o trayectorias deseadas.
+\begin{example}[Linealización del péndulo invertido]
+Más adelante, veremos que podemos diseñar una entrada de control $u(t)$, es decir, una señal que ha de seguir el torque $T$ en (\ref{eq: f}), de tal manera que $\theta$ y $\dot\theta$ converjan a unos valores constantes o trayectorias deseadas.
 
-Por ejemplo, vamos a fijar un punto constante de interés $x^* = \begin{bmatrix}\theta^* \\ 0\end{bmatrix}$, por lo que la velocidad angular se marca a cero. Esta situación corresponde a una situación de equilibrio para el ángulo $\theta$. Para hallar el $u^*(t)$ en (\ref{eq: f}) necesario para tal equilibrio necesitamos que $\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\theta \\ \dot\theta \end{bmatrix}\right) = \begin{bmatrix}0 \\ 0 \end{bmatrix}$. Una inspección a la dinámica (\ref{eq: dyn}) nos responde que
+Por ejemplo, vamos a fijar un punto constante de interés $x^* = \begin{bmatrix}\theta^* \\ 0\end{bmatrix}$, por lo que la velocidad angular se marca a cero. Esta situación corresponde a una situación de equilibrio para el ángulo $\theta$. Para hallar el $u^*(t)$ en (\ref{eq: f}) necesario para tal equilibrio, necesitamos que $\frac{d}{dt}\left(\begin{bmatrix}\theta \\ \dot\theta \end{bmatrix}\right) = \begin{bmatrix}0 \\ 0 \end{bmatrix}$. Una inspección a la dinámica (\ref{eq: dyn}) nos responde que
 \begin{equation}
 	u^* = T^* = -\frac{g}{l}\sin\theta^*,
 \end{equation}
-por ejemplo, para una posición totalmente vertical correspondiente a $\theta^* = 0$ tenemos que $T^*=0$, i.e., $x^* = \begin{bmatrix}0\\0\end{bmatrix}$ y $u^* = 0$.
+por ejemplo, para una posición totalmente vertical correspondiente a $\theta^* = 0$ tenemos que $T^*=0$ y entonces $x^* = \begin{bmatrix}0\\0\end{bmatrix}$ y $u^* = 0$.
 
-El cálculo de las matrices $A,B,C,$ y $D$ son los Jacobianos de $(\ref{eq: f})$ y $(\ref{eq: g})$, i.e.,
+Las matrices $A$, $B$, $C$ y $D$ son los jacobianos de $(\ref{eq: f})$ y $(\ref{eq: g})$, es decir,
 
 \begin{align}
 \frac{\partial f_1}{\partial x_1} &= 0 \nonumber \\
@@ -379,12 +383,13 @@ El cálculo de las matrices $A,B,C,$ y $D$ son los Jacobianos de $(\ref{eq: f})$
 \frac{\partial g_1}{\partial x_2} &= 0 \nonumber \\
 \frac{\partial g_1}{\partial u_1} &= 0, \nonumber
 \end{align}
-por lo que podemos llegar a
+con lo que obtenemos las ecuaciones
+
 \begin{align}
-	\frac{\mathrm{d}}{\mathrm{dt}}\left(\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix}\right) &= \begin{bmatrix}0 & 1 \\ \frac{g}{l}\cos\theta & -\frac{b}{ml^2} \end{bmatrix}_{|_{\theta=\theta^*}} \begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + \begin{bmatrix}0 \\ 1 \end{bmatrix} \delta T \nonumber \\
+	\frac{d}{dt}\left(\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix}\right) &= \begin{bmatrix}0 & 1 \\ \frac{g}{l}\cos\theta & -\frac{b}{ml^2} \end{bmatrix}_{|_{\theta=\theta^*}} \begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + \begin{bmatrix}0 \\ 1 \end{bmatrix} \delta T \nonumber \\
 		\delta y &= \begin{bmatrix}1 & 0\end{bmatrix}\begin{bmatrix}\delta\theta \\ \dot\delta\theta \end{bmatrix} + 0 \, \delta T,
 \end{align}
-para modelar una aproximación a la dinámica de $x(t)$ y la salida $y(t)$ alrededor de los puntos $x^*$ y $u^*$.
+que modelan una aproximación a la dinámica de $x(t)$ y la salida $y(t)$ alrededor de los puntos $x^*$ y $u^*$.
 
 \qed
 \end{example}
@@ -425,7 +430,7 @@ Uno puede probar (\ref{eq: lya}) si considera
 	P:= \int_0^\infty e^{A^Tt}Qe^{At}dt.
 	\label{eq: P}
 \end{equation}
-Pista: Primero, sustituye $P$ en (\ref{eq: lya}), y después verifica el cálculo  $\frac{\mathrm{d}}{\mathrm{dt}}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que $P$ es única, entonces $P$ ha de ser positiva definida acorde a su definición (\ref{eq: P}).
+Pista: Primero, sustituye $P$ en (\ref{eq: lya}), y después verifica el cálculo  $\frac{d}{dt}\left(e^{A^Tt}Qe^{At}\right)$. Si uno prueba que $P$ es única, entonces $P$ ha de ser positiva definida acorde a su definición (\ref{eq: P}).
 
 Ahora vamos a considerar un sistema continuo, autónomo y no lineal en general
 \begin{equation}
