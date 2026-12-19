@@ -7,15 +7,16 @@ syms x1 x2 s real
 
 f = [x2 - x1*abs(x1);
      1 - x1];
-% la derivada de x1*|x1| es 2*|x1|. |x1| no es derivable en x1 = 0, pero
-% aquí no importa porque el equilibrio no está en x1 = 0
+% Aunque |x1| no es derivable en x1 = 0, el producto x1*|x1| sí lo es, y su
+% derivada 2*|x1| es continua: el jacobiano existe en todo el plano.
+% MATLAB la muestra sin simplificar, como abs(x1) + x1*sign(x1)
 J = jacobian(f, [x1 x2])
 
 [x10, x20] = solve(f, [x1 x2])
 
 for i = 1:length(x10)
     Je = subs(J, [x1 x2], [x10(i) x20(i)])
-    E = double(eig(Je))
+    E = eig(Je)
     D = charpoly(Je, s)
 end
 % Único equilibrio (1,1). Polinomio s^2 + 2s + 1 = (s+1)^2: autovalor

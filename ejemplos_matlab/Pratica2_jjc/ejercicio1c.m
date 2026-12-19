@@ -14,23 +14,17 @@ J = jacobian(f, [x1 x2])
 
 for i = 1:length(x10)
     Je = subs(J, [x1 x2], [x10(i) x20(i)])
-    E = double(eig(Je))
+    E = eig(Je)
     D = charpoly(Je, s)
 end
-% (0,0): autovalores +-1 -> PUNTO DE SILLA (sus variedades son los ejes).
-% (1,1): autovalores +-j -> la linealización es un centro, pero el punto
-% NO es hiperbólico y la linealización no decide.
-% Buscamos una magnitud conservada: H = x1 - log(x1) + x2 - log(x2)
-H = x1 - log(x1) + x2 - log(x2);
-Hdot = simplify(diff(H, x1)*f(1) + diff(H, x2)*f(2))
-% Hdot = 0: H es constante sobre las trayectorias y tiene un mínimo en
-% (1,1), así que las órbitas del primer cuadrante son curvas cerradas:
-% (1,1) es un CENTRO también en el sistema no lineal (estable, pero no
-% asintóticamente estable; no hay ciclo límite).
+% (0,0): autovalores 1 y -1, reales de signo contrario -> PUNTO DE SILLA,
+% inestable.
+% (1,1): autovalores +-j, con parte real nula -> la linealización NO permite
+% concluir nada sobre la estabilidad de este punto en el sistema no lineal.
 
 % Diagrama de fases. Fuera del primer cuadrante hay soluciones que divergen
 % muy deprisa y hacen inestable al integrador, así que simulamos por
-% cuadrantes con tiempos distintos (los ejes son invariantes).
+% cuadrantes con tiempos distintos.
 options = odeset('MaxStep', 1e-3);
 cuadrantes = {0:0.5:3,  0.001:0.5:3, 10;
               -3:0.5:0, 0:0.5:3,     1;
@@ -49,7 +43,7 @@ for k = 1:size(cuadrantes, 1)
 end
 plot([0 1], [0 1], 'ko')
 xlabel('x_1'); ylabel('x_2')
-title('Ejercicio 1c: silla en (0, 0) y centro en (1, 1)')
+title('Ejercicio 1c: diagrama de fases')
 
 function dx = sistema(t, x)
 dx = [x(1)*(1 - x(2));

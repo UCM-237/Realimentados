@@ -15,7 +15,7 @@ J = jacobian(f, [x1 x2])
 
 for i = 1:length(x10)
     Je = subs(J, [x1 x2], [x10(i) x20(i)])
-    E = double(eig(Je))
+    E = eig(Je)
     D = charpoly(Je, s)
 end
 % Único equilibrio, el origen. Polinomio s^2 + s + 1: FOCO ASINTÓTICAMENTE
@@ -24,12 +24,27 @@ end
 %
 % Método: si V es definida positiva y Omega_c = {V < c} es acotado y está
 % contenido (salvo el origen) en la región donde dV/dt < 0, Omega_c es
-% positivamente invariante y toda trayectoria que empiece en él va al
+% positivamente invariante (toda solución que empieza en Omega_c permanece
+% en Omega_c para todo t >= 0) y toda trayectoria que empiece en él va al
 % origen. El mayor c válido es el menor valor de V donde dV/dt > 0 (los
 % puntos con dV/dt = 0 se tratan con LaSalle).
+%
+% ¿Y la bola B_r de la demostración del teorema (Khalil)? Allí V es una
+% función definida positiva cualquiera: {V <= c} podría no estar acotado,
+% tener varios trozos o salirse de la región donde dV/dt < 0. Por eso se
+% toma una bola B_r dentro de esa región y beta menor que el mínimo de V
+% sobre su borde: Omega_beta queda dentro de B_r, acotado y sin poder
+% escaparse. Aquí (y en los ejercicios 6, 8 y 9) no hace falta: V = x'*P*x
+% es CUADRÁTICA con P definida positiva, y sus conjuntos de nivel son
+% ELIPSES centradas en el origen, siempre acotadas y de una sola pieza.
+% Solo hay que comprobar que la elipse cabe en la región donde dV/dt < 0,
+% que es lo que hace el método. Con V no cuadrática hay que tener cuidado
+% (ejercicio 7).
 
 % Primera candidata
 V1 = x1^2 + x2^2;
+% derivada de Lyapunov: dV/dt = dV/dx1*f1 + dV/dx2*f2. Equivalente, como
+% producto escalar grad(V)'*f: gradient(V1, [x1 x2]).' * f
 V1dot = simplify(diff(V1, x1)*f(1) + diff(V1, x2)*f(2))
 % V1dot = 2*x2^2*(x1^2 - 1) <= 0 en la franja |x1| < 1 y se anula en x2 = 0.
 % El mayor círculo dentro de la franja es el círculo unidad (c = 1).
@@ -44,18 +59,14 @@ P = lyap(A', eye(2))
 V2 = expand([x1 x2]*P*[x1; x2])
 V2dot = expand(diff(V2, x1)*f(1) + diff(V2, x2)*f(2))
 % V2dot = -(x1^2 + x2^2) + x1^2*x2*(x1 + 2*x2). La parte cuadrática
-% (-x'Qx con Q = I) asegura V2dot < 0 cerca del origen; el término de
-% cuarto grado la estropea lejos. Buscamos el mayor c numéricamente: el
-% mínimo de V2 en los puntos de una malla donde V2dot > 0 (aproximación
-% de malla: el valor exacto es algo menor).
-V2f = matlabFunction(V2, 'Vars', [x1 x2]);
-V2dotf = matlabFunction(V2dot, 'Vars', [x1 x2]);
-[X1, X2] = meshgrid(linspace(-3, 3, 601));
-V2g = V2f(X1, X2);
-V2dotg = V2dotf(X1, X2);
-c2 = min(V2g(V2dotg > 0))
-% c ~ 2.3: la elipse 3/2*x1^2 + x1*x2 + x2^2 < 2.3 es otra estimación,
-% bastante mayor que el círculo unidad.
+% (-x'Qx con Q = I) asegura V2dot < 0 cerca del origen: V2 también
+% demuestra que el origen es asintóticamente estable. El término de cuarto
+% grado la estropea lejos.
+% Pero la región donde V2dot < 0 ya no tiene una forma sencilla, y
+% encontrar a mano la mayor elipse V2 < c dentro de ella es difícil. No
+% seguimos con V2: nos quedamos con el círculo unidad de V1. La región de
+% atracción real se obtiene de forma más directa por simulación, integrando
+% hacia atrás en el tiempo, como se hace a continuación.
 
 % Comparación con la región de atracción real. El ciclo límite estable de
 % Van der Pol pasa a ser INESTABLE al invertir el tiempo y es exactamente
@@ -69,14 +80,13 @@ for i = -4:0.5:4
         plot(x(:,1), x(:,2), 'Color', [0.6 0.6 0.6])
     end
 end
-contour(X1, X2, X1.^2 + X2.^2, [1 1], 'b', 'LineWidth', 2)
-contour(X1, X2, V2g, [c2 c2], 'g', 'LineWidth', 2)
-contour(X1, X2, V2dotg, [0 0], 'r--')
+theta = linspace(0, 2*pi, 200);
+plot(cos(theta), sin(theta), 'b', 'LineWidth', 2)
 axis([-4 4 -4 4]); axis square; grid on
 xlabel('x_1'); ylabel('x_2')
-title('Ciclo límite (gris), V_1 < 1 (azul), V_2 < c (verde), dV_2/dt = 0 (rojo)')
-% Las dos estimaciones quedan dentro del ciclo límite: son válidas pero
-% conservadoras. La de V2, tangente a la curva dV2/dt = 0, es mejor.
+title('Ciclo límite (gris) y estimación V_1 < 1 (azul)')
+% El círculo unidad queda dentro del ciclo límite: es una estimación
+% válida pero conservadora.
 
 % Comprobación hacia delante: trayectorias durante 1 s y círculo unidad
 figure
@@ -88,7 +98,6 @@ for i = -1.5:0.2:1.5
         plot(x(:,1), x(:,2))
     end
 end
-theta = linspace(0, 2*pi, 200);
 plot(cos(theta), sin(theta), 'b', 'LineWidth', 2)
 axis([-2 2 -2 2]); axis square; grid on
 xlabel('x_1'); ylabel('x_2')

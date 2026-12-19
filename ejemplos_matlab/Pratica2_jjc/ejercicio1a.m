@@ -18,7 +18,7 @@ J = jacobian(f, [x1 x2])
 % linealización en cada punto de equilibrio
 for i = 1:length(x10)
     Je = subs(J, [x1 x2], [x10(i) x20(i)])
-    E = double(eig(Je))
+    E = eig(Je)
     D = charpoly(Je, s)
 end
 % Solo hay un equilibrio, el origen. Polinomio s^2 - s + 1, autovalores

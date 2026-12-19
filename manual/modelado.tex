@@ -205,7 +205,7 @@ y sustituimos en (\ref{eq:vdp2}),
 
 Podemos representarla finalmente en variables de estado, tomando $x_1=v$ y $x_2=\dot{v}$,
 \begin{align}
-\dot{x}_1 &= x_2 \label{eq:vpst1} \\
+\dot{x}_1 &= x_2 \label{eq:vdpst1} \\
 \dot{x}_2 &= -\frac{1}{LC}x_1 - m\frac{1}{C}(x_1^2-1)x_2 \label{eq:vdpst2}
 \end{align}
 Podemos ahora hacer un primer análisis cualitativo. El primer término a la derecha del igual en  la ecuación (\ref{eq:vdpst2}) representa una fuerza recuperadora proporcional al desplazamiento, el segundo término, crecerá con la velocidad para $x_1 < 1$, alejando así al sistema del origen  y representará un término disipativo para $x_1 > 1$ acercándolo por tanto de nuevo al origen. Es por tanto esperable, que se alcance
@@ -303,7 +303,7 @@ Dado un punto inicial $x(0)$, podemos predecir o calcular numéricamente $x(t)$.
 
 Este algoritmo rinde bien cuando $\Delta T$ es suficientemente pequeño en función de como de rápido varíe $f$ en el tiempo. Por ahora hemos considerado $u=0$, es decir, no hay control o interacción alguna con el sistema.
 
-Existen métodos más robustos para obtener la solución numérica de un sistema. Entre ellos destacan los métodos de Runge-Kutta y, en particular, el uso de los llamados 'pares encajados' de dichos métodos. Describir los detalles de cálculo de dichos métodos queda fuera del alcance de estas notas. Hay muchos paquetes de software como Matlab o Python que incluyen funciones que implementan dichos métodos. En el apéndice \ref{apend1} se incluyen códigos de Matlab con ejemplos y explicaciones de cómo construirlos.
+Existen métodos más robustos para obtener la solución numérica de un sistema. Entre ellos destacan los métodos de Runge-Kutta y, en particular, el uso de los llamados 'pares encajados' de dichos métodos. Describir los detalles de cálculo de dichos métodos queda fuera del alcance de estas notas. Hay muchos paquetes de software como Matlab o Python que incluyen funciones que implementan dichos métodos. En el repositorio de la asignatura (\url{https://github.com/UCM-237/Realimentados}), en la carpeta \texttt{ejemplos\_matlab}, se incluyen ejemplos de código en Python y en MATLAB para simular sistemas dinámicos, con explicaciones de cómo construirlos.
 
 \section{Sistemas autónomos de segundo orden}
 Los sistemas autónomos de segundo orden son especialmente atractivos para el estudio de los fenómenos no lineales porque sus soluciones se pueden representar fácilmente en el llamado plano de fases.
@@ -321,7 +321,7 @@ El conjunto de todas las trayectorias en el plano de fases de un sistema se deno
 
 \subsection{Algunos ejemplos}
 Las representaciones en el plano de fases, nos ofrecen un camino sencillo para observar algunos de los fenómenos propios de los sistemas no lineales. A continuación, vamos a emplearlas con algunos de los ejemplos de la sección \ref{sec: ejem}
-\begin{example}[Diagrama de fases para el péndulo invertido \ref{Apinv}]
+\begin{example}[Diagrama de fases para el péndulo invertido]
 Podemos obtener un sistema autónomo para el péndulo invertido, eliminando la tensión $T$ de las ecuaciones \ref{eq: f},
 \begin{figure}
 \includegraphics[scale=0.8]{resp_p_inv.eps}
@@ -357,7 +357,7 @@ Por último podemos obtener una información aún más completa si cabe, si repr
 \qed
 \end{example}
 
-\begin{example}[Ciclo límite del oscilador de Van der Pol \ref{AVdP}.] De modo análogo a lo que hemos hecho en el ejemplo anterior, empezamos por determinar los puntos de equilibrio del sistema. Para ello igualamos a cero las ecuaciones del sistema (\ref{eq:vdpst1}, \ref{eq:vdpst2})y resolvemos el sistema resultante,
+\begin{example}[Ciclo límite del oscilador de Van der Pol.] De modo análogo a lo que hemos hecho en el ejemplo anterior, empezamos por determinar los puntos de equilibrio del sistema. Para ello igualamos a cero las ecuaciones del sistema (\ref{eq:vdpst1}, \ref{eq:vdpst2})y resolvemos el sistema resultante,
 \begin{align}
 0 &= x_2\\
 0 &= -\frac{1}{LC}x_1 - m\frac{1}{C}(x_1^2-1)x_2 
