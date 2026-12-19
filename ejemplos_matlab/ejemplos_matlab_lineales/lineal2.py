@@ -1,6 +1,6 @@
 """
 Cálculo de sistemas lineales: estables, inestables, asintóticamente
-estables, etc. Version en Python de lineal2.m (numpy + scipy + matplotlib).
+estables, etc. (numpy + scipy + matplotlib).
 """
 
 import numpy as np
