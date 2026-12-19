@@ -5,7 +5,7 @@ xm =-1:0.2:1;
 t = [0 1];
 
 real_menos = [-3 -2; 1 0];
-cpl_mas = [-3 -2; 1 0];
+cpl_mas = [1 -3; 4 2];
 cpl_menos = [-1 -3;4 -2];
 real_mas = [3 -2; 1 0];
 silla = [0 1; 1 0];

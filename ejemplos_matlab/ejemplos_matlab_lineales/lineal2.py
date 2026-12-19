@@ -12,7 +12,7 @@ t_span = (0, 1)
 
 # Ejemplos de los tipos de matrices 2x2 que vimos en clase
 real_menos = np.array([[-3, -2], [1, 0]])
-cpl_mas = np.array([[-3, -2], [1, 0]])
+cpl_mas = np.array([[1, -3], [4, 2]])
 cpl_menos = np.array([[-1, -3], [4, -2]])
 real_mas = np.array([[3, -2], [1, 0]])
 silla = np.array([[0, 1], [1, 0]])
