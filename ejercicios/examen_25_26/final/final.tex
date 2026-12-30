@@ -1,0 +1,192 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{eurosym}
+\usepackage{tikz}
+\usetikzlibrary {arrows.meta}
+\usetikzlibrary{calc}
+%\usepackage[includehead=true,includefoot=true,portrait,top = 1cm]{geometry}
+\usepackage[left=4cm,right=4cm,top=2cm,bottom=5cm]{geometry}
+\graphicspath{{./FIGURAS/}}
+
+%\fancyhf{}
+\headsep = 2cm
+\lhead{Nombre:}
+%\lhead{{\huge\textbf{B}} Nombre:}
+\chead{}
+\rhead{\includegraphics[scale=0.05]{gallinita.pdf}}
+\lfoot{}
+\cfoot{}
+\rfoot{18 de diciembre de 2025}
+\def\labelitemi{$\square$}
+\begin{document}
+\thispagestyle{fancy}
+
+\section*{Examen final de Sistemas Dinámicos y Realimentación\footnote{Las respuestas pueden subirse al Campus Virtual en un \emph{live script}, pdf o similar, incluyendo los códigos utilizados. Si alguien prefiere entregar las explicaciones y deducciones en papel, también puede hacerlo.}}
+
+\subsection*{Primer parcial}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.]%, >=Stealth]
+	
+
+	
+	% =====================
+	% Aircraft body
+	% =====================
+
+	\node[inner sep=0pt] (image_node) at (0,0) {
+		\includegraphics[width=0.5\textwidth, angle=-10]{avioneta.png}
+	};
+
+%	% Fuselage
+%	\draw[thick] (1,0) -- (4,0);
+%	\draw[thick] (1,0.15) -- (4,0.15);
+%	\draw[thick] (1,-0.15) -- (4,-0.15);
+%	
+%	% Wing
+%	\draw[thick] (2.5,0.15) -- (3.6,0.5);
+%	
+%	% Tail
+%	\draw[thick] (1,0.15) -- (0.6,0.4);
+	
+		% =====================
+	% Inertial frame
+	% =====================
+	\draw[- Latex, thick] (1.5,-0.25) -- (4,-0.25) node[right] {$X$};
+	\draw[- Latex, thick] (0.5,-1) -- (0.5,-3) node[below] {$Z$};
+	
+	\node at (-0.3,-2.5) {$h$};
+	% =====================
+	% Body axes
+	% =====================
+	\draw[- Latex, thick, blue] (0.5,-0.25) -- ++({3*cos(-10)},{3*sin(-10)} ) node[right] {$x_b$};
+	\draw[- Latex, thick, blue] (0.5,-0.25) -- ++({-3*sin(-10)},{3*cos(-10)} ) node[right] {$z_b$};
+	
+	% =====================
+	% Velocity vector u
+	% =====================
+	\draw[- Latex, thick, red] (0.5,-0.25) -- ++(1.2,-0.2)
+	node[right] {$\vec{u}$};
+	
+	% =====================
+	% Pitch angle theta
+	% =====================
+	\draw[- Latex] (2.5,-0.25)
+	arc[start angle= 0.0,end angle=-10,radius=2.2];
+	\node at (3.0,-0.4) {$\theta \approx \alpha$};
+	
+	% =====================
+	% Angle of attack alpha
+	% =====================
+%	\draw[- Latex] (3.6,-0.2)
+%	arc[start angle=-10,end angle=-20,radius=0.8];
+%	\node at (3.75,-0.45) {$\alpha$};
+	
+	% =====================
+	% Pitch rate q
+	% =====================
+	\draw[- Latex, thick, teal] (0.5,0.35) arc[start angle=90,end angle=450,radius=0.7];
+	\node at (0,-1.2) {$q$};
+	
+\end{tikzpicture}
+\caption{Cessna 172}
+\label{fig1}
+\end{figure}
+
+Ethan Hunt (Tom Cruise) trata de escapar de una muerte segura a manos de Gabriel (Esai Morales), pilotando una Cessna 172 (ver figura \ref{fig1}). Las siguientes ecuaciones representan un modelo longitudinal linealizado del movimiento de la avioneta en el plano $X,Z$: 
+
+
+\begin{equation}\label{eq1}
+\begin{bmatrix}
+	\dot u\\ \dot \alpha \\ \dot q \\ \dot \theta \\ \dot h
+	 
+\end{bmatrix} =
+\begin{bmatrix}
+	-0.02 & -0.6 & 0 & -9.81 & 0\\
+	0 & -0.30 & 1& 0 & 0\\
+	0 & -8.5  & -1.6 & 0 & 0 \\
+	0 & 0 & 1 & 0 & 0 \\
+	0 & -55 & 0 & 55 & 0 
+\end{bmatrix} 
+\begin{bmatrix}
+	u\\ \alpha \\ q \\  \theta \\ h
+	
+\end{bmatrix}
+ +
+\begin{bmatrix}
+	0 & 5\\
+	0.23 & 0\\
+	-22 & 0\\
+	0 & 0\\
+	0 & 0  
+\end{bmatrix}
+\begin{bmatrix}
+	\delta_e \\ \delta_t  
+\end{bmatrix}
+\end{equation}
+
+Donde $u$ representa la velocidad de avance en la dirección $x_b$ en ejes cuerpo de la avioneta. $\alpha$ es el ángulo de ataque, que forma el eje $x_b$ con la velocidad del avión. $q$ es la velocidad angular del ángulo de inclinación o cabeceo del avión. $\theta$ es el ángulo de cabeceo y $h$ la altura respecto al suelo. (Es importante notar que en aeronáutica el eje $z$ se suele tomar positivo hacia abajo; la altura $h$, en cambio, aumenta cuando la avioneta sube).
+
+En cuanto a las entradas, $\delta_e$ representa el ángulo de inclinación del timón de profundidad (elevador) y $\delta_t$ representa el \emph{throttle} (palanca de aceleración).
+
+El modelo longitudinal lineal se ha obtenido mediante la linealización de las ecuaciones no lineales alrededor de un vuelo rectilíneo y nivelado caracterizado por  $u_0=55$ m/s, 
+$\alpha_0 \approx 0.05$ rad, $q_0=0$, $\theta_0 \approx \alpha_0$ y altura constante 
+$h_0 = 3200$ m. Todas las variables de la ecuación \ref{eq1} representan desviaciones respecto a este punto. El modelo es válido para pequeñas perturbaciones alrededor de este punto de operación.
+
+Como siempre, y para desesperación de Grace (Hayley Atwell) que está harta de tantas tonterías, Ethan no puede resistir la tentación de salir de la cabina, pasear por encima de las alas, pelearse con Gabriel colgando de la cola de la avioneta, etc. Pero para ello, necesita diseñar un buen piloto automático y aquí comienza vuestra misión.
+
+Good Flight!  
+
+\begin{enumerate}
+
+\item (\textbf{2 puntos}) Discute la estabilidad del sistema representado por la ecuación \ref{eq1}. Comprueba si el sistema es controlable. Simula la evolución del vuelo, sin actuar sobre las entradas, si la avioneta parte del punto de equilibrio con una perturbación en el ángulo de cabeceo (\emph{pitch}) de $0.5$ rad.
+
+\item (\textbf{2 puntos}) Para controlar la avioneta, solo se tiene acceso a la altura, al ángulo de cabeceo (\emph{pitch}) y a la velocidad. Comprueba que el sistema es observable. Diseña un sistema, por realimentación de estados estimados, para controlar la estabilidad de la avioneta. Coloca los autovalores del controlador en $\lambda = [-4, -3, -2, -1, -1]$ y elige razonadamente los del observador.
+
+\item (\textbf{2 puntos}) Simula el sistema, para las mismas condiciones iniciales del apartado 1, y comprueba que la avioneta se estabiliza sola.
+
+\item (\textbf{2 puntos}) Añade control integral para poder cambiar la altura de vuelo. Comprueba que el sistema ampliado es controlable y simula una subida de 20 m. Coloca el autovalor adicional en $-10$.
+
+\item (\textbf{2 puntos}) Durante la pelea puede resultar dañado alguno de los tres sensores: el de altura (altímetro), el de \emph{pitch} o el de velocidad (tubo de Pitot). Discute qué ocurre si se pierde cada uno de ellos. ¿Qué sensor debe proteger Grace a toda costa para que se pueda seguir controlando la avioneta?
+
+\end{enumerate}
+
+\newpage
+\thispagestyle{fancy}
+\subsection*{Segundo parcial}
+
+Dado el sistema
+\begin{equation}\label{eq:mu}
+ \begin{split}
+		\dot{x}_1 &= 2x_2 -\mu\frac{x_1}{(x_1^2+1)^2} \\
+		\dot{x}_2 &= -2\frac{x_1+x_2}{(x_1^2+1)^2}
+ \end{split}
+\end{equation}
+donde $x_1(t),x_2(t), \mu \in\mathbb{R}$. Se pide:
+\begin{enumerate}
+	\item (\textbf{2 puntos}) Encontrar los puntos de equilibrio del sistema. Indicar las condiciones de validez de los resultados obtenidos en función del valor de $\mu$.
+
+	\item (\textbf{2 puntos}) Linealizar el sistema en torno al punto de equilibrio $\bar x = (0,0)$. Emplear el sistema linealizado para estudiar la estabilidad de $\bar x$, con respecto al sistema no lineal, en función de los valores del parámetro $\mu$.\footnote{Puede simplificar el análisis examinar el polinomio característico en lugar de los autovalores. Tened en cuenta que, para que las raíces de un polinomio de segundo grado tengan parte real negativa, es necesario que todos los coeficientes del polinomio tengan el mismo signo (criterio de Routh-Hurwitz).}
+
+	\item (\textbf{2 puntos}) Tomando la siguiente función candidata de Lyapunov
+\begin{equation}
+	V\Big(x_1(t), x_2(t)\Big) = \frac{x_1^2}{1+x_1^2} + x_2^2,
+\end{equation}
+estudiar la estabilidad del punto de equilibrio $\bar x = (0,0)$ para el sistema (\ref{eq:mu}). Comparar los resultados con los obtenidos en el apartado anterior. ¿Permite la función de Lyapunov elegida demostrar la estabilidad asintótica global del punto de equilibrio en algún caso? Razonar la respuesta.
+
+	\item (\textbf{2 puntos}) \label{eje:4}Dibujar el diagrama de fases del sistema (\ref{eq:mu}) para un valor de $\mu$ en el que exista un único punto de equilibrio. Repetir el diagrama de fases, pero ahora para un valor de $\mu$ en el que existan tres puntos de equilibrio.
+
+	\item (\textbf{2 puntos}) A la vista de los resultados del apartado \ref{eje:4} y teniendo en cuenta el estudio de la estabilidad realizado en el resto de los apartados, indicar si es razonable pensar que existe una bifurcación para el sistema. En caso afirmativo, indicar qué clase de bifurcación sería y para qué valor de $\mu$ se obtendría.
+
+	\item (\textbf{Punto extra}) Examinando los autovalores del sistema linealizado, caracterizar el punto de equilibrio $\bar x =(0,0)$ ---como foco, nodo, punto de silla, etc.--- en función de los valores del parámetro $\mu$. ¿Cabría hablar de una segunda bifurcación del sistema? Si es así, indicar para qué valor se obtendría.
+\end{enumerate}
+
+\end{document}
